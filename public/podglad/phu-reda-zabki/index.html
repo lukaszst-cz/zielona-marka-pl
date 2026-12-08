@@ -87,6 +87,23 @@ footer{background:#0e0f12;color:#8a8f99;font-size:13.5px;padding:24px 0 100px}fo
 .shop .note{color:var(--mut);font-size:13px;margin:22px 0 0}
 @media(max-width:1000px){.sh{grid-template-columns:1fr}.bag{position:static}.filters{flex-direction:row;flex-wrap:wrap}.filters b,.acc{width:100%}.hact .ico{display:none}}
 @media(max-width:600px){.prods{grid-template-columns:1fr}}
+
+.cz{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 75% 26%,#0f4c7a 0%,#06213a 47%,#030d1a 100%);padding:92px 0}
+.cz:before{content:"";position:absolute;width:700px;height:700px;left:-320px;top:-190px;border:1px solid rgba(30,167,228,.18);border-radius:50%;box-shadow:0 0 0 60px rgba(30,167,228,.05),0 0 0 120px rgba(30,167,228,.03)}
+.cz-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:56px;align-items:center;position:relative}
+.cz-k{display:inline-block;font-weight:800;letter-spacing:.18em;font-size:11px;padding:9px 12px;color:#fff;background:#e41e2b;transform:skewX(-7deg)}
+.cz h2{color:#fff;font:800 clamp(40px,4.8vw,66px)/1.04 Poppins;letter-spacing:-.04em;margin:20px 0}.cz h2 em{font-style:normal;color:#5fd0ff}
+.cz-l p{color:#c4d8e8;max-width:460px}.cz-f{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 30px}.cz-f span{font-size:11px;letter-spacing:.08em;color:#cfe6f5;border:1px solid rgba(95,208,255,.4);border-radius:50px;padding:8px 13px}
+.cz .bk{background:#fff;color:#0f1720}.cz .bk:hover{background:#5fd0ff}
+.cz-n{font-size:10.5px!important;color:#7fa3bd!important;margin-top:18px}
+.cz-art{position:relative}.cz-art img{display:block;width:100%;min-height:470px;object-fit:cover;border-radius:20px;border:1px solid rgba(211,229,255,.22);box-shadow:0 30px 60px rgba(0,0,0,.55);transition:transform .55s,filter .55s}.cz-art:hover img{transform:scale(1.015) rotate(-.6deg);filter:saturate(1.12)}
+.cz-g{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:20px;mix-blend-mode:screen;opacity:.35;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);background-size:250% 100%;animation:czg 6s ease-in-out infinite}
+@keyframes czg{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
+.fc{padding:0!important;overflow:hidden}.fc .fp{position:relative;height:190px;background-size:cover;background-position:center}.fc .fp .ic{position:absolute;left:20px;bottom:-26px;width:56px;height:56px;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:28px;box-shadow:0 12px 26px rgba(11,134,191,.25)}
+.fc h3{margin:40px 28px 8px!important}.fc p{margin:0 28px 30px!important}
+.wa{position:relative;z-index:1;display:flex;align-items:center;gap:14px;margin-top:22px;background:#25d366;color:#06301a;border-radius:16px;padding:14px 18px;font-size:14px;transition:transform .25s}.wa:hover{transform:translateY(-2px)}.wa svg{flex:none;width:30px;height:30px;color:#fff}.wa b{display:block;font-size:16px;color:#fff}.wa small{color:#e6ffef}
+.wa-f{position:fixed;right:22px;bottom:22px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px rgba(37,211,102,.45)}.wa-f svg{width:30px;height:30px}
+@media(max-width:900px){.cz-grid{grid-template-columns:1fr}.cz-art img{min-height:300px}.wa-f{bottom:84px;right:14px;width:50px;height:50px}}
 </style>
 </head>
 <body>
@@ -107,6 +124,7 @@ footer{background:#0e0f12;color:#8a8f99;font-size:13.5px;padding:24px 0 100px}fo
 <h3>Aktualne promocje w jednym miejscu</h3><p>Przeglądasz od razu na telefonie, bez pobierania pliku. PDF do wydruku nadal jest dostępny.</p><a class="b br" href="#">Otwórz gazetkę</a></div>
 </div></div>
 
+<section class="cz" id="napoje"><div class="w cz-grid"><div class="cz-l rv"><span class="cz-k">HURTOWNIA PARTNERSKA COCA-COLA</span><h2>Zimne napoje<br><em>prosto z hurtowni.</em></h2><p>Pełna oferta napojów gazowanych, wód i soków dla sklepów i gastronomii. Promocje z gazetki widać od razu na stronie, a zamówienie składa się w kilka sekund.</p><div class="cz-f"><span>NAPOJE</span><span>ZGRZEWKI</span><span>B2B</span><span>OD 5:00</span></div><a class="b bk" href="#sklep">Zobacz produkty ↗</a><p class="cz-n">Coca-Cola jest znakiem towarowym jego właściciela. Zdjęcie poglądowe.</p></div><div class="cz-art rv"><i class="cz-g"></i><img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=1400&q=80&fm=jpg" alt="Schłodzone puszki napoju w lodzie"></div></div></section>
 <section id="oferta"><div class="w">
 <div class="hd rv"><div><span class="k">Asortyment</span><h2>Co znajdziesz<br>w hurtowni</h2></div><p>Na gotowej stronie każda kategoria może prowadzić do listy produktów albo do aktualnej gazetki.</p></div>
 <div class="cats">
@@ -135,9 +153,9 @@ footer{background:#0e0f12;color:#8a8f99;font-size:13.5px;padding:24px 0 100px}fo
 <section class="for"><div class="w">
 <div class="hd rv"><div><span class="k">Dla kogo</span><h2>Zaopatrujemy<br>lokalny biznes</h2></div></div>
 <div class="fg">
-<div class="fc rv"><div class="ic">🏪</div><h3>Sklepy</h3><p>Stały towar na półki i lodówki, z promocjami z gazetki co miesiąc.</p></div>
-<div class="fc rv"><div class="ic">🍽️</div><h3>Gastronomia</h3><p>Napoje, kawa i mleko dla restauracji, barów i kawiarni z okolicy.</p></div>
-<div class="fc rv"><div class="ic">🏢</div><h3>Firmy</h3><p>Zaopatrzenie biur i wydarzeń firmowych w hurtowych ilościach.</p></div>
+<div class="fc rv"><div class="fp" style="background-image:url(https://images.unsplash.com/photo-1506617420156-8e4536971650?w=900&q=75&fm=jpg)"><span class="ic">🏪</span></div><h3>Sklepy</h3><p>Stały towar na półki i lodówki, z promocjami z gazetki co miesiąc.</p></div>
+<div class="fc rv"><div class="fp" style="background-image:url(https://images.unsplash.com/photo-1746720828889-5b20ee16ef30?w=900&q=75&fm=jpg)"><span class="ic">🍽️</span></div><h3>Gastronomia</h3><p>Napoje, kawa i mleko dla restauracji, barów i kawiarni z okolicy.</p></div>
+<div class="fc rv"><div class="fp" style="background-image:url(https://images.unsplash.com/photo-1755551631947-b6357779d627?w=900&q=75&fm=jpg)"><span class="ic">🏢</span></div><h3>Firmy</h3><p>Zaopatrzenie biur i wydarzeń firmowych w hurtowych ilościach.</p></div>
 </div></div></section>
 
 <section id="zamow"><div class="w order">
@@ -151,7 +169,7 @@ footer{background:#0e0f12;color:#8a8f99;font-size:13.5px;padding:24px 0 100px}fo
 <div class="msg out">Dzień dobry, na jutro rano 10 zgrzewek wody i 5 skrzynek piwa z gazetki. Odbiór o 6:00.<small>WhatsApp</small></div>
 <div class="msg in">Dzień dobry, przyjęte. Będzie gotowe na 6:00, hala A3.<small>PHU Reda</small></div>
 <div class="msg out">Dziękuję!<small>WhatsApp</small></div>
-</div><p style="color:#9da2ab;font-size:13px;margin:18px 0 0;position:relative;z-index:1">Przykładowa rozmowa. Przycisk WhatsApp na stronie otwiera czat z hurtownią jednym kliknięciem.</p></div>
+</div><a class="wa" href="#" title="Tu będzie link do WhatsApp hurtowni"><svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.7-.4z"/></svg><span><b>Napisz na WhatsApp</b><small>tu będzie link do czatu z hurtownią</small></span></a><p style="color:#9da2ab;font-size:13px;margin:14px 0 0;position:relative;z-index:1">Przykładowa rozmowa. Na gotowej stronie przycisk WhatsApp otworzy czat z hurtownią jednym kliknięciem.</p></div>
 </div></section>
 
 <div class="dark" id="kontakt"><div class="w" style="padding:80px 0">
@@ -160,7 +178,7 @@ footer{background:#0e0f12;color:#8a8f99;font-size:13.5px;padding:24px 0 100px}fo
 <div class="hours rv"><div><span>Od poniedziałku do piątku</span><b>5:00 do 14:00</b></div><div><span>Telefon</span><b>532 604 347</b></div><div><span>Telefon</span><b>600 986 402</b></div><div><span>E-mail</span><b>biuro.reda@op.pl</b></div></div>
 </div></div>
 <footer><div class="w"><span>© 2026 PHU Reda, Ząbki</span><span>Makieta strony: Zielona Marka</span></div></footer>
-<div class="mob"><a href="#sklep" style="background:var(--red);color:#fff">Sklep</a><a href="tel:532604347" style="background:var(--ink);color:#fff">Zadzwoń</a></div>
+<a class="wa-f" href="#" title="Tu będzie link do WhatsApp"><svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.7-.4z"/></svg></a><div class="mob"><a href="#sklep" style="background:var(--red);color:#fff">Sklep</a><a href="tel:532604347" style="background:var(--ink);color:#fff">Zadzwoń</a></div>
 <script>
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});

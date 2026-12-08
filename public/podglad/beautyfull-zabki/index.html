@@ -24,7 +24,7 @@ nav{display:flex;gap:34px;font:400 11.5px Jost;letter-spacing:.2em;text-transfor
 .hero .tx{display:flex;flex-direction:column;justify-content:center;padding:70px 60px 70px max(20px,calc((100vw - 1240px)/2))}
 h1{font:300 clamp(48px,5.6vw,84px)/1 'Cormorant Garamond';text-transform:uppercase;letter-spacing:.02em;margin:22px 0 26px}
 .hero p{color:var(--mut);max-width:420px;margin:0 0 34px}
-.hero .ph{position:relative;background:url(https://images.unsplash.com/photo-1681028555129-2d00915fd96b?w=1800&q=80&fm=jpg) 30% 32%/cover}
+.hero .ph{position:relative;background:url(https://images.unsplash.com/photo-1681028555129-2d00915fd96b?w=2400&q=90&fm=jpg) 30% 32%/cover}
 .seal{position:absolute;left:-62px;bottom:70px;width:124px;height:124px;border-radius:50%;background:var(--cream);display:grid;place-items:center;text-align:center;box-shadow:0 20px 40px rgba(255,61,154,.12)}
 .seal svg{position:absolute;inset:6px;width:112px;height:112px;animation:spin 24s linear infinite}
 .seal div{font:400 34px/1 'Cormorant Garamond'}.seal small{display:block;font:400 8.5px Jost;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-top:4px}
@@ -103,6 +103,23 @@ h1 em{font:400 1.05em/1 'Great Vibes';text-transform:none;letter-spacing:0;backg
 footer{border-top:1px solid rgba(226,187,114,.25)}
 .mob a{border-radius:999px}
 @media(max-width:900px){.seal{left:auto;right:18px;bottom:-50px;width:120px;height:120px}.hero .ph{min-height:380px!important}.hero .ph:before{background:linear-gradient(0deg,#0c090c 0%,rgba(12,9,12,0) 35%)}}
+
+/* czytelnosc: wiecej bieli na rozu */
+:root{--taupe:#e8197f;--taupe2:#c80d6a}
+.b{color:#fff!important;font-weight:600;font-size:12.5px;letter-spacing:.18em;text-shadow:0 1px 2px rgba(80,0,40,.35);box-shadow:0 8px 22px rgba(232,25,127,.35)}
+.b.o{color:#fff!important;border:1.5px solid var(--gold);text-shadow:none;box-shadow:none}
+.hero p{color:#f3e4ec;font-size:17.5px;font-weight:400;line-height:1.75}
+.hero .ph{filter:contrast(1.1) saturate(1.06)}
+.hero .ph:before{background:linear-gradient(90deg,#0c090c 0%,rgba(12,9,12,.25) 12%,rgba(12,9,12,0) 26%)}
+.tc a,.days .on,.days .on b{color:#fff;font-weight:600}
+.tc a{color:#ff7fbf}
+.cal h4{color:#fff;font-weight:500}.cal .sel{color:#f3e4ec}.cal .sel b{color:#fff}.days div{color:#e0cad5}.days b{color:#fff}.hrs div{color:#f3e4ec}
+.hrs .on{color:#1a0d12;font-weight:700}
+.days .on{background:var(--taupe);border-color:var(--taupe)}
+.cal .note,.note{color:#d8c3ce}
+#rezerwacja p{color:#efdde6!important}
+.band p{color:#f6e8ef}
+.mob a{font-weight:600}
 </style>
 </head>
 <body>

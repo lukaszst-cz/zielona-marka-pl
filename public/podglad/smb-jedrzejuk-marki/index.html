@@ -99,6 +99,32 @@ footer{background:#071227;color:#7f8fa8;font-size:13.5px;padding:24px 0 100px}fo
 .hc small{display:block;font-weight:800;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}.hc b{display:block;font-size:18px;margin:4px 0 2px}.hc span{font-size:13.5px;color:var(--mut)}
 .hc2{background:var(--red);color:#fff;border-left:0;text-align:center;padding:18px 20px}.hc2 b{font-size:28px;margin:0}.hc2 small{color:#ffe1e2}
 @media(max-width:900px){.hero:before{width:100%;height:330px;-webkit-mask-image:linear-gradient(0deg,transparent,#000 45%);mask-image:linear-gradient(0deg,transparent,#000 45%)}.hero .w{grid-template-columns:1fr!important;padding:240px 0 70px!important}.hcards{justify-self:stretch;flex-wrap:wrap}}
+
+/* hero: wyrazniejszy budynek i dluzsze przejscie */
+.hero:before{width:70%!important;filter:brightness(1.1) contrast(1.12) saturate(1.12)}
+.hero:after{height:320px!important;background:linear-gradient(0deg,#0b1a33 0%,rgba(11,26,51,.75) 35%,rgba(11,26,51,0) 100%)!important}
+.strip:before{content:"";position:absolute;left:50%;transform:translateX(-50%);width:100vw;top:0;height:300px;background:linear-gradient(180deg,#0b1a33 0%,#13294b 18%,rgba(19,41,75,.35) 60%,rgba(19,41,75,0) 100%);z-index:-1}
+/* karty startowe */
+.strip .sc{position:relative;overflow:hidden;padding:26px 26px 24px!important;background:linear-gradient(180deg,rgba(255,255,255,.98),#fff);border:1px solid rgba(255,255,255,.6)!important;box-shadow:0 26px 60px rgba(5,15,35,.35)!important;border-radius:20px}
+.strip .sc:after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:var(--ph) center/cover;opacity:.16;transition:opacity .4s,transform .4s}
+.strip .sc:hover:after{opacity:.32;transform:scale(1.08)}
+.strip .sc:hover{transform:translateY(-6px);box-shadow:0 0 0 2px var(--red),0 30px 70px rgba(5,15,35,.45)!important}
+.sci{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;margin-bottom:14px;color:#fff;background:linear-gradient(135deg,#ff3b43,#b8141b);box-shadow:0 10px 22px rgba(227,35,43,.35)}
+.strip .sc p{display:block!important;padding-right:40px}.strip .sc em{position:absolute;right:22px;bottom:22px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:var(--navy);color:#fff;transition:background .3s}.strip .sc:hover em{background:var(--red)}
+/* pasek przewag */
+.proof{border:0!important;padding:40px 0 10px}
+.proof .w{gap:16px}
+.proof .w>div{border:1px solid var(--line)!important;border-radius:18px;background:linear-gradient(180deg,#fff,#f6f8fc);padding:22px!important;transition:transform .3s,box-shadow .3s}
+.proof .w>div:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(19,41,75,.12)}
+.proof svg{width:54px;height:54px;padding:13px;border-radius:50%;color:#fff!important;background:linear-gradient(135deg,var(--navy),#2a4f8a);box-shadow:0 0 0 5px rgba(227,35,43,.12)}
+.proof .w>div:nth-child(2) svg,.proof .w>div:nth-child(4) svg{background:linear-gradient(135deg,#ff3b43,#b8141b);box-shadow:0 0 0 5px rgba(19,41,75,.1)}
+/* uslugi tartaku z grafika */
+.svt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.svt div{position:relative;min-height:118px;border-radius:16px;overflow:hidden;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(0deg,rgba(11,26,51,.92) 10%,rgba(11,26,51,.25) 75%),var(--ph) center/cover;box-shadow:0 14px 30px rgba(19,41,75,.18);transition:transform .3s}
+.svt div:hover{transform:translateY(-4px)}
+.svt div:before{content:"";position:absolute;left:16px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px rgba(227,35,43,.3)}
+.svt b{font-size:15.5px}.svt span{font-size:12.5px;color:#d7e0ec}
+@media(max-width:700px){.svt{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -116,7 +142,7 @@ footer{background:#071227;color:#7f8fa8;font-size:13.5px;padding:24px 0 100px}fo
 <a class="b br" href="#dzialy">Zobacz ofertę →</a> <a class="b bw" href="#wycena" style="margin-left:6px">Zapytaj o wycenę →</a>
 <div class="bul"><span>Własny tartak</span><span>Transport na budowę</span><span>Fachowe doradztwo</span></div></div>
 <div class="hcards rv"><div class="hc hc1"><small>Market budowlany i skład</small><b>al. Piłsudskiego 146, Marki</b><span>pon. do pt. 7:00 do 17:00</span></div><div class="hc hc2"><b>od 1991</b><small>rodzinna firma</small></div></div></div></div>
-<div class="w strip"><a class="sc rv" href="#dzialy"><small>01 / ASORTYMENT</small><h3>Wszystko w jednym miejscu</h3><p>Od fundamentów po dach i wykończenie <b>→</b></p></a><a class="sc rv" href="#transport"><small>02 / TRANSPORT</small><h3>Z dostawą na budowę</h3><p>Własne auta, także z dźwigiem HDS <b>→</b></p></a><a class="sc rv" href="#wycena"><small>03 / WYCENA</small><h3>Lista zamiast wielu telefonów</h3><p>Jedno zapytanie o cały etap budowy <b>→</b></p></a></div>
+<div class="w strip"><a class="sc rv" href="#dzialy" style="--ph:url(img/plac.webp)"><span class="sci"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><small>01 / ASORTYMENT</small><h3>Wszystko w jednym miejscu</h3><p>Od fundamentów po dach i wykończenie</p><em>→</em></a><a class="sc rv" href="#transport" style="--ph:url(img/hds.webp)"><span class="sci"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="1" y="6" width="14" height="11" rx="1"/><path d="M15 10h4l3 4v3h-7"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg></span><small>02 / TRANSPORT</small><h3>Z dostawą na budowę</h3><p>Własne auta, także z dźwigiem HDS</p><em>→</em></a><a class="sc rv" href="#wycena" style="--ph:url(img/drewno.webp)"><span class="sci"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><small>03 / WYCENA</small><h3>Lista zamiast wielu telefonów</h3><p>Jedno zapytanie o cały etap budowy</p><em>→</em></a></div>
 <div class="proof"><div class="w">
 <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6"/></svg><span><b>Materiały budowlane</b>fundamenty, ściany, dachy</span></div>
 <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 20h16zM12 9v11"/></svg><span><b>Własny tartak</b>tarcica i więźba na wymiar</span></div>
@@ -140,7 +166,7 @@ footer{background:#071227;color:#7f8fa8;font-size:13.5px;padding:24px 0 100px}fo
 
 <section class="calc" id="wycena"><div class="w cg">
 <div class="rv"><span class="k">Wycena online</span><h2>Wycena drewna<br>bez dzwonienia.</h2><p style="color:var(--mut);max-width:470px">Klient wpisuje przekrój, długość, ilość i adres budowy. Do biura trafia gotowe zapytanie, więc odpowiedź jest szybsza, a telefon rzadziej dzwoni z tymi samymi pytaniami.</p>
-<ul class="svc"><li><i>🪵</i>Cięcie pod wymiar</li><li><i>🛡️</i>Impregnacja 48 h</li><li><i>🪚</i>Heblowanie</li><li><i>🚚</i>Transport na budowę</li></ul></div>
+<div class="svt"><div style="--ph:url(img/drewno2.webp)"><b>Cięcie pod wymiar</b><span>więźba, kantówki, łaty</span></div><div style="--ph:url(img/tartak.webp)"><b>Impregnacja 48 h</b><span>ochrona przed wilgocią i szkodnikami</span></div><div style="--ph:url(img/drewno.webp)"><b>Heblowanie</b><span>gładka, czterostronna obróbka</span></div><div style="--ph:url(img/hds.webp)"><b>Transport na budowę</b><span>własne auta z HDS</span></div></div></div>
 <div class="form rv"><h3>Zapytanie o więźbę dachową</h3><p>Widok poglądowy formularza.</p>
 <div class="tabs"><span class="on">Więźba</span><span>Kantówki</span><span>Łaty i kontrłaty</span><span>Tarcica</span></div>
 <div class="fr"><div class="f"><label>Przekrój</label><div>8 × 16 cm</div></div><div class="f"><label>Długość</label><div>6,0 m</div></div></div>

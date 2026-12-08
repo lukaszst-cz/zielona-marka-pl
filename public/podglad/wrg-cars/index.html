@@ -86,6 +86,30 @@ footer{background:#060709;color:#8696aa;font-size:13.5px;padding:26px 0 100px}fo
 .season .pill{position:absolute;right:40px;top:40px;background:#fff;color:var(--ink);border-radius:14px;padding:16px 20px;font-size:14px;box-shadow:0 20px 40px rgba(0,0,0,.3)}.season .pill b{display:block;font:800 26px/1 'Barlow Condensed';color:var(--orange)}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
 @media(max-width:900px){.tl{grid-template-columns:1fr;gap:44px}.tl:before{display:none}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div{border-bottom:1px solid rgba(255,255,255,.12)}.season .in{padding:36px 24px}.season .pill{position:static;margin:0 24px 30px;display:inline-block}}
+
+/* cala strona czarna, wiecej niebieskiego */
+body{background:#07080b;color:#e8ebf1}
+section{background:#07080b}
+.hd p,.card p,.st p,.ticks span{color:#a7afbd}
+h2{color:#fff}.bl{color:var(--blue2)}
+.card{background:#10131a;border:1px solid #1d2433}
+.card h3{color:#fff}.card li{color:#d5dae4}
+.card:hover{box-shadow:0 0 0 1px var(--blue),0 26px 50px rgba(31,86,214,.28)}
+.why .ticks li{border-color:#1d2433}.ticks b{color:#fff}
+.ticker{background:linear-gradient(90deg,#0d2f7a,#1f56d6 50%,#0d2f7a)!important;border-top:0!important}.ticker span:before{color:#fff!important}
+.cats{background:var(--orange);box-shadow:inset 0 -4px 0 var(--blue)}
+.how{background:radial-gradient(60% 80% at 10% 90%,rgba(31,86,214,.35),transparent 60%),radial-gradient(50% 60% at 90% 10%,rgba(227,22,30,.18),transparent 60%),#090b11!important}
+.stats{border-color:rgba(91,141,255,.35)!important}.stats div{border-color:rgba(91,141,255,.25)!important}
+.stats div:nth-child(2) b,.stats div:nth-child(4) b{color:var(--blue2)}
+.em{border-color:rgba(91,141,255,.75)!important}.tl:before{border-top-color:rgba(91,141,255,.6)!important}
+.season{box-shadow:0 0 0 1px #1d2433,0 30px 60px rgba(0,0,0,.5)}.season .pill b{color:var(--blue)}
+.why .img{box-shadow:0 0 0 1px #1d2433,0 30px 60px rgba(31,86,214,.18)}
+.b2{border-color:var(--blue2)!important;color:#fff}.b2:hover{background:var(--blue)}
+.cta{background:linear-gradient(135deg,#0a0c12,#0d1a3a)!important;border-top:3px solid var(--blue)}
+.hours{background:#10131a!important;border:1px solid #1d2433}
+footer{background:#040507!important}
+.book{background:#10131a;color:#e8ebf1;border:1px solid #243049}.book p,.row{color:#c6ccd8}.row{border-top-color:#243049}.stars{background:#0b0e15;color:#e8ebf1}.book h3{color:#fff}
+.hero{background:linear-gradient(90deg,rgba(7,8,11,.97) 0%,rgba(7,8,11,.82) 42%,rgba(13,40,110,.35) 75%),url(https://images.unsplash.com/photo-1599082267768-4815b2ea6bd2?w=1800&q=70&fm=jpg) center 35%/cover}
 </style>
 </head>
 <body>
@@ -109,7 +133,7 @@ footer{background:#060709;color:#8696aa;font-size:13.5px;padding:26px 0 100px}fo
 </div></div>
 <div class="ticker"><div><span>Wymiana opon</span><span>Wyważanie</span><span>Naprawa przebić</span><span>Serwis klimatyzacji</span><span>Odgrzybianie</span><span>Wymiana oleju</span><span>Klocki i tarcze</span><span>Diagnostyka</span><span>Zawieszenie</span><span>Czujniki TPMS</span><span>Wymiana opon</span><span>Wyważanie</span><span>Naprawa przebić</span><span>Serwis klimatyzacji</span><span>Odgrzybianie</span><span>Wymiana oleju</span><span>Klocki i tarcze</span><span>Diagnostyka</span><span>Zawieszenie</span><span>Czujniki TPMS</span></div></div>
 <section id="uslugi"><div class="w">
-<div class="hd"><div><span class="kick">Usługi</span><h2>Z czym przyjeżdżają<br>kierowcy z Marek</h2></div><p>Jasne ceny i krótkie terminy. Przy większych naprawach koszt znasz przed rozpoczęciem pracy.</p></div>
+<div class="hd"><div><span class="kick">Usługi</span><h2>Z czym przyjeżdżają<br>kierowcy <span class="bl">z Marek</span></h2></div><p>Jasne ceny i krótkie terminy. Przy większych naprawach koszt znasz przed rozpoczęciem pracy.</p></div>
 <div class="grid">
 <div class="card rv"><span class="tag">Najczęściej</span><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1571335746824-742511d49bce?w=900&q=70&fm=jpg)"></div><div class="tx"><h3>Opony i koła</h3><p>Sezonowa wymiana, wyważanie i naprawa przebić.</p><ul><li>Kontrola czujników ciśnienia TPMS</li><li>Montaż nowego ogumienia</li></ul></div></div>
 <div class="card rv"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1771340742493-52fbd5476ccb?w=900&q=70&fm=jpg)"></div><div class="tx"><h3>Olej i hamulce</h3><p>Ekspresowa wymiana oleju, także na Twoim oleju i filtrze.</p><ul><li>Klocki i tarcze hamulcowe</li><li>Płyny eksploatacyjne</li></ul></div></div>
@@ -127,7 +151,7 @@ footer{background:#060709;color:#8696aa;font-size:13.5px;padding:26px 0 100px}fo
 <section style="padding-bottom:0"><div class="w"><div class="season rv"><div class="in"><span class="kick">Sezon na opony</span><h2>Zmieniasz koła?<br>Umów godzinę, nie kolejkę</h2><p>Wymiana, wyważanie i kontrola ciśnienia w jednym terminie. Zadzwoń, a dobierzemy godzinę, która Ci pasuje.</p><div class="btns"><a class="b b1" href="tel:508040834">Zarezerwuj termin</a><a class="b b2" href="https://www.google.com/maps/search/?api=1&query=WRG-CARS%20Marki">Wyznacz trasę</a></div></div><div class="pill"><b>od ręki</b>lub na umówioną godzinę</div></div></div></section>
 <section><div class="w why">
 <div class="img rv"><span>4,9 ★<small>226 opinii w Google</small></span></div>
-<div><span class="kick">Dlaczego WRG-CARS</span><h2>Uczciwie, szybko,<br>bez dopisywania napraw</h2>
+<div><span class="kick">Dlaczego WRG-CARS</span><h2>Uczciwie, szybko,<br><span class="bl">bez dopisywania napraw</span></h2>
 <ul class="ticks">
 <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l4 4 10-10"/></svg><div><b>Uczciwa diagnoza</b><span>Zamiast drogiej wymiany czujników często wystarczy sprawdzenie ciśnienia.</span></div></li>
 <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l4 4 10-10"/></svg><div><b>Bez kolejek</b><span>Wymiana oleju i opon zwykle bez długiego czekania.</span></div></li>
