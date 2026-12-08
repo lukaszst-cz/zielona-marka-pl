@@ -18,10 +18,10 @@ nav{display:flex;gap:34px;font:400 12px Inter;letter-spacing:.22em;text-transfor
 .hero{position:relative;min-height:760px;display:flex;align-items:center;overflow:hidden;background:radial-gradient(60% 70% at 72% 50%,rgba(245,196,0,.10),transparent 70%),var(--bg)}
 .hero .ph{position:absolute;right:-4%;top:0;bottom:0;width:62%;background:url(https://images.unsplash.com/photo-1608248086047-12d70e2cd870?w=1800&q=75&fm=jpg) center/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}
 .hero .w{position:relative;z-index:2;padding-top:60px}
-.tag{font:400 12px Inter;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);display:flex;gap:14px;align-items:center}.tag:after{content:"";width:60px;height:1px;background:var(--y)}
+.tag{font:400 12px Inter;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);display:flex;gap:14px;align-items:center}
 h1{font:300 clamp(56px,8vw,112px)/.95 Oswald;text-transform:uppercase;margin:22px 0 10px;letter-spacing:.01em}
 h1 b{font-weight:600;color:var(--y)}
-.under{width:120px;height:2px;background:var(--y);margin:26px 0}
+.under{height:26px}
 .lead{max-width:470px;color:#c4c6ca;font-size:17px;margin:0 0 34px}
 .feat{display:flex;gap:34px;flex-wrap:wrap;margin-top:56px;font-size:13.5px;color:#cfd0d2}
 .feat div{display:flex;gap:10px;align-items:flex-start;max-width:200px}.feat i{color:var(--y);font-style:normal;font-weight:600}
@@ -29,10 +29,9 @@ h1 b{font-weight:600;color:var(--y)}
 .b.f{background:var(--y);color:#111}
 section{padding:110px 0}.lbl{font:400 12px Inter;letter-spacing:.3em;text-transform:uppercase;color:var(--y)}
 h2{font:300 clamp(40px,5vw,66px)/1 Oswald;text-transform:uppercase;margin:16px 0 0}h2 b{font-weight:600}
-.svc{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:56px}
-.s{padding:38px 30px 40px 0;border-bottom:1px solid var(--line)}.s+.s{padding-left:30px;border-left:1px solid var(--line)}
-.s:nth-child(4){padding-left:0;border-left:0}
-.s span{font:300 15px Oswald;color:var(--y);letter-spacing:.2em}.s h3{font:400 28px/1.1 Oswald;text-transform:uppercase;margin:14px 0 10px;letter-spacing:.03em}.s p{margin:0;color:var(--mut);font-size:15px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px}
+.s{background:var(--bg2);border:1px solid var(--line)}.s .sp{height:220px;background-size:cover;background-position:center;filter:grayscale(.25) contrast(1.05)}
+.s span{display:block;font:300 15px Oswald;color:var(--y);letter-spacing:.2em;padding:24px 26px 0}.s h3{font:400 28px/1.1 Oswald;text-transform:uppercase;margin:10px 26px 10px;letter-spacing:.03em}.s p{margin:0 26px 28px;color:var(--mut);font-size:15px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--bg2)}
 .split .ph{min-height:560px;background:url(https://images.unsplash.com/photo-1599082267768-4815b2ea6bd2?w=1400&q=75&fm=jpg) center/cover;filter:grayscale(.35) contrast(1.05)}
 .split .tx{padding:90px 70px}.q{font:300 30px/1.35 Oswald;margin:26px 0 30px}.q b{color:var(--y);font-weight:400}
@@ -43,7 +42,7 @@ h2{font:300 clamp(40px,5vw,66px)/1 Oswald;text-transform:uppercase;margin:16px 0
 footer{border-top:1px solid var(--line);color:#6f7378;font-size:13px;padding:26px 0 100px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .mob{display:none}
 @media(max-width:900px){nav{display:none}.hero{min-height:680px;align-items:flex-end}.hero .ph{width:100%;right:0;opacity:.55;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}.hero .w{padding:0 0 60px}
-.svc,.split,.contact{grid-template-columns:1fr}.s,.s+.s{padding:30px 0;border-left:0}.split .tx{padding:50px 22px}.split .ph{min-height:320px}section{padding:72px 0}
+.svc,.split,.contact{grid-template-columns:1fr}.split .tx{padding:50px 22px}.split .ph{min-height:320px}section{padding:72px 0}
 .mob{display:flex;position:fixed;left:12px;right:12px;bottom:12px;gap:10px;z-index:9}.mob a{flex:1;text-align:center;padding:15px;font:600 13px Inter;letter-spacing:.14em;text-transform:uppercase}}
 </style>
 </head>
@@ -52,7 +51,7 @@ footer{border-top:1px solid var(--line);color:#6f7378;font-size:13px;padding:26p
 <div style="position:relative">
 <header><div class="w"><a class="logo" href="#">MOTO<b>LIDER</b></a><nav><a href="#uslugi">Usługi</a><a href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a></nav><a class="b" href="tel:797616763" style="padding:12px 20px">797 616 763</a></div></header>
 <section class="hero"><div class="ph"></div><div class="w">
-<div class="tag">Marki · Kołłątaja 3</div>
+<div class="tag">Marki, ul. Kołłątaja 3</div>
 <h1>Wulkanizacja<br><b>na czas.</b></h1>
 <div class="under"></div>
 <p class="lead">Umawiasz godzinę i o tej godzinie zmieniamy opony. Ponad 20 lat doświadczenia, nowe maszyny i śruby dokręcane kluczem dynamometrycznym.</p>
@@ -61,22 +60,15 @@ footer{border-top:1px solid var(--line);color:#6f7378;font-size:13px;padding:26p
 </div></section></div>
 <section id="uslugi"><div class="w">
 <div class="lbl">Usługi</div><h2>Wszystko <b>wokół koła</b></h2>
-<div class="svc">
-<div class="s"><span>01</span><h3>Wymiana opon</h3><p>Sezonowa wymiana osobowych, SUV i dostawczych. Bez stania w kolejce.</p></div>
-<div class="s"><span>02</span><h3>Naprawa przebić</h3><p>Szybka pomoc, także gdy złapiesz gumę pod koniec dnia.</p></div>
-<div class="s"><span>03</span><h3>Prostowanie felg</h3><p>Felgi po spotkaniu z krawężnikiem wracają do formy.</p></div>
-<div class="s"><span>04</span><h3>Geometria</h3><p>Auto nie ściąga, a opony zużywają się równo.</p></div>
-<div class="s"><span>05</span><h3>Wyważanie</h3><p>Koniec z drganiem kierownicy przy wyższych prędkościach.</p></div>
-<div class="s"><span>06</span><h3>Przechowalnia</h3><p>Twój komplet czeka u nas bezpiecznie do kolejnego sezonu.</p></div>
-</div></div></section>
+<div class="svc"><div class="s"><div class="sp" style="background-image:url(https://images.unsplash.com/photo-1785764684037?w=800&q=70&fm=jpg)"></div><span>01</span><h3>Wymiana opon</h3><p>Sezonowa wymiana o umówionej godzinie. Bez stania w kolejce.</p></div><div class="s"><div class="sp" style="background-image:url(https://images.unsplash.com/photo-1645445522156?w=800&q=70&fm=jpg)"></div><span>02</span><h3>Naprawa przebić</h3><p>Szybka pomoc, także gdy złapiesz gumę pod koniec dnia.</p></div><div class="s"><div class="sp" style="background-image:url(https://images.unsplash.com/photo-1611633235555?w=800&q=70&fm=jpg)"></div><span>03</span><h3>Prostowanie felg</h3><p>Felgi po spotkaniu z krawężnikiem wracają do formy.</p></div><div class="s"><div class="sp" style="background-image:url(https://images.unsplash.com/photo-1593699199342?w=800&q=70&fm=jpg)"></div><span>04</span><h3>Geometria</h3><p>Nowe urządzenie: auto nie ściąga, a opony zużywają się równo.</p></div><div class="s"><div class="sp" style="background-image:url(https://images.unsplash.com/photo-1760836395760?w=800&q=70&fm=jpg)"></div><span>05</span><h3>Wyważanie</h3><p>Koniec z drganiem kierownicy przy wyższych prędkościach.</p></div><div class="s"><div class="sp" style="background-image:url(https://images.unsplash.com/photo-1477823986828?w=800&q=70&fm=jpg)"></div><span>06</span><h3>Przechowalnia opon</h3><p>Twój komplet czeka u nas bezpiecznie do kolejnego sezonu.</p></div></div></div></section>
 <div class="split" id="o-nas"><div class="ph"></div><div class="tx">
 <div class="lbl">Dlaczego Motolider</div>
 <p class="q">Klienci wracają do nas od lat, bo <b>zaczynamy o umówionej godzinie</b> i traktujemy ich felgi jak własne.</p>
 <div class="nums"><div><strong>4,9</strong><small>średnia ocena w Google</small></div><div><strong>20+</strong><small>lat w wulkanizacji</small></div><div><strong>6</strong><small>dni w tygodniu</small></div></div>
 </div></div>
 <section id="kontakt"><div class="w contact">
-<div><div class="lbl">Kontakt</div><h2>Umów <b>wizytę</b></h2><a class="big" href="tel:797616763">797 616 763</a><p style="color:var(--mut);margin:0 0 28px">ul. Kołłątaja 3, 05-270 Marki · motolider.marki@gmail.com</p><a class="b" href="https://www.google.com/maps/search/?api=1&query=Motolider%20Marki">Wyznacz trasę →</a></div>
-<div class="hrs"><div><span>Poniedziałek - piątek</span><b>8:00-18:00</b></div><div><span>Sobota</span><b>9:00-15:00</b></div><div><span>Niedziela</span><b>nieczynne</b></div></div>
+<div><div class="lbl">Kontakt</div><h2>Umów <b>wizytę</b></h2><a class="big" href="tel:797616763">797 616 763</a><p style="color:var(--mut);margin:0 0 28px">ul. Kołłątaja 3, 05-270 Marki, motolider.marki@gmail.com</p><a class="b" href="https://www.google.com/maps/search/?api=1&query=Motolider%20Marki">Wyznacz trasę →</a></div>
+<div class="hrs"><div><span>Od poniedziałku do piątku</span><b>8:00 do 18:00</b></div><div><span>Sobota</span><b>9:00 do 15:00</b></div><div><span>Niedziela</span><b>nieczynne</b></div></div>
 </div></section>
 <footer><div class="w"><span>© 2026 Motolider Marki</span><span>Koncepcja strony: Zielona Marka</span></div></footer>
 <div class="mob"><a href="tel:797616763" style="background:var(--y);color:#111">Zadzwoń</a><a href="#kontakt" style="border:1px solid var(--y);color:var(--y);background:#0a0a0b">Dojazd</a></div>

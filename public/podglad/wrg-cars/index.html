@@ -22,7 +22,7 @@ nav a{opacity:.85}.tel{font:700 15px Inter;background:var(--orange);color:#111;p
 .hero{position:relative;min-height:690px;color:#fff;background:linear-gradient(90deg,rgba(13,27,46,.96) 0%,rgba(13,27,46,.82) 42%,rgba(13,27,46,.25) 75%),url(https://images.unsplash.com/photo-1599082267768-4815b2ea6bd2?w=1800&q=70&fm=jpg) center 35%/cover}
 .hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;padding:170px 0 90px}
 .kick{display:inline-flex;gap:10px;align-items:center;font:700 13px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
-.kick:before{content:"";width:34px;height:2px;background:var(--orange)}
+.kick:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--orange)}
 h1{font:800 clamp(52px,7vw,92px)/.92 'Barlow Condensed';text-transform:uppercase;margin:18px 0 22px;letter-spacing:.005em}
 h1 span{color:var(--orange)}
 .lead{font-size:18.5px;max-width:520px;color:#d5dde8;margin:0 0 30px}
@@ -44,10 +44,10 @@ section{padding:100px 0}h2{font:800 clamp(38px,4.6vw,58px)/.95 'Barlow Condensed
 .card .tx{padding:24px 26px 28px}.card h3{font:800 26px/1 'Barlow Condensed';text-transform:uppercase;margin:0 0 10px}.card p{margin:0;color:var(--muted);font-size:15px}
 .card ul{margin:14px 0 0;padding:0;list-style:none;font-size:14.5px}.card li{padding:5px 0 5px 22px;position:relative}.card li:before{content:"";position:absolute;left:0;top:13px;width:10px;height:2px;background:var(--orange)}
 .how{background:var(--bg)}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.st{background:#fff;border-radius:14px;padding:30px;border:1px solid var(--line)}.st b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--navy);color:var(--orange);font:800 22px 'Barlow Condensed';margin-bottom:18px}
+.st{background:#fff;border-radius:14px;padding:30px;border:1px solid var(--line)}.st b{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--navy);color:var(--orange);font:800 22px 'Barlow Condensed';margin-bottom:18px}
 .st h3{font:800 24px/1 'Barlow Condensed';text-transform:uppercase;margin:0 0 8px}.st p{margin:0;color:var(--muted);font-size:15px}
 .why{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-.why .img{height:480px;border-radius:16px;background:url(https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=1200&q=70&fm=jpg) center/cover;position:relative}
+.why .img{height:480px;border-radius:16px;background:url(https://images.unsplash.com/photo-1625047509248-ec889cbff17f?w=1200&q=70&fm=jpg) center/cover;position:relative}
 .why .img span{position:absolute;left:24px;bottom:24px;background:var(--orange);color:#111;border-radius:12px;padding:18px 22px;font:800 46px/1 'Barlow Condensed'}
 .why .img span small{display:block;font:600 13px Inter;letter-spacing:.02em}
 .ticks{margin:26px 0 0;padding:0;list-style:none}.ticks li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -66,7 +66,7 @@ footer{background:#08121f;color:#8696aa;font-size:13.5px;padding:26px 0 100px}fo
 <div style="position:relative">
 <header><div class="w"><a class="logo" href="#"><i>WRG</i>WRG-CARS</a><nav><a href="#uslugi">Usługi</a><a href="#jak">Jak działamy</a><a href="#kontakt">Kontakt</a></nav><a class="tel" href="tel:508040834">508 040 834</a></div></header>
 <section class="hero" style="padding:0"><div class="w">
-<div><span class="kick">Marki · 11 Listopada 28A</span>
+<div><span class="kick">Marki, ul. 11 Listopada 28A</span>
 <h1>Opony, klima<br>i mechanika <span>bez czekania</span></h1>
 <p class="lead">Wymiana opon, serwis klimatyzacji, olej i hamulce. Najpierw sprawdzamy, co naprawdę trzeba zrobić. Potem mówimy, ile to kosztuje.</p>
 <div class="btns"><a class="b b1" href="tel:508040834">Umów wizytę: 508 040 834</a><a class="b b2" href="#uslugi">Zobacz usługi</a></div></div>
@@ -83,13 +83,13 @@ footer{background:#08121f;color:#8696aa;font-size:13.5px;padding:26px 0 100px}fo
 <section id="uslugi"><div class="w">
 <div class="hd"><div><span class="kick">Usługi</span><h2>Z czym przyjeżdżają<br>kierowcy z Marek</h2></div><p>Jasne ceny i krótkie terminy. Przy większych naprawach koszt znasz przed rozpoczęciem pracy.</p></div>
 <div class="grid">
-<div class="card"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1578844251758-2f71da64c96f?w=900&q=70&fm=jpg)"></div><div class="tx"><h3>Opony i koła</h3><p>Sezonowa wymiana, wyważanie i naprawa przebić.</p><ul><li>Kontrola czujników ciśnienia TPMS</li><li>Montaż nowego ogumienia</li></ul></div></div>
-<div class="card"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=900&q=70&fm=jpg)"></div><div class="tx"><h3>Olej i hamulce</h3><p>Ekspresowa wymiana oleju, także na Twoim oleju i filtrze.</p><ul><li>Klocki i tarcze hamulcowe</li><li>Płyny eksploatacyjne</li></ul></div></div>
+<div class="card"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1571335746824-742511d49bce?w=900&q=70&fm=jpg)"></div><div class="tx"><h3>Opony i koła</h3><p>Sezonowa wymiana, wyważanie i naprawa przebić.</p><ul><li>Kontrola czujników ciśnienia TPMS</li><li>Montaż nowego ogumienia</li></ul></div></div>
+<div class="card"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1771340742493-52fbd5476ccb?w=900&q=70&fm=jpg)"></div><div class="tx"><h3>Olej i hamulce</h3><p>Ekspresowa wymiana oleju, także na Twoim oleju i filtrze.</p><ul><li>Klocki i tarcze hamulcowe</li><li>Płyny eksploatacyjne</li></ul></div></div>
 <div class="card"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=900&q=70&fm=jpg)"></div><div class="tx"><h3>Klima i mechanika</h3><p>Napełnianie i odgrzybianie klimatyzacji, bieżące naprawy.</p><ul><li>Zawieszenie i przeglądy przed trasą</li><li>Diagnostyka usterek</li></ul></div></div>
 </div></div></section>
 <section class="how" id="jak"><div class="w">
 <div class="hd"><div><span class="kick">Jak działamy</span><h2>Trzy kroki do sprawnego auta</h2></div></div>
-<div class="steps"><div class="st"><b>1</b><h3>Dzwonisz</h3><p>Ustalamy termin. Proste usługi często robimy od ręki.</p></div><div class="st"><b>2</b><h3>Sprawdzamy</h3><p>Mówimy wprost, co trzeba zrobić teraz, a co może poczekać.</p></div><div class="st"><b>3</b><h3>Odbierasz</h3><p>Płacisz tylko za to, co uzgodniliśmy. Bez niespodzianek.</p></div></div>
+<div class="steps"><div class="st"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></b><small style="color:var(--orange);font-weight:700;letter-spacing:.1em">KROK 1</small><h3>Dzwonisz</h3><p>Ustalamy termin. Proste usługi często robimy od ręki.</p></div><div class="st"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></b><small style="color:var(--orange);font-weight:700;letter-spacing:.1em">KROK 2</small><h3>Sprawdzamy</h3><p>Mówimy wprost, co trzeba zrobić teraz, a co może poczekać.</p></div><div class="st"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></b><small style="color:var(--orange);font-weight:700;letter-spacing:.1em">KROK 3</small><h3>Odbierasz</h3><p>Płacisz tylko za to, co uzgodniliśmy. Bez niespodzianek.</p></div></div>
 </div></section>
 <section><div class="w why">
 <div class="img"><span>4,9 ★<small>226 opinii w Google</small></span></div>
@@ -100,8 +100,8 @@ footer{background:#08121f;color:#8696aa;font-size:13.5px;padding:26px 0 100px}fo
 <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l4 4 10-10"/></svg><div><b>Rozsądne ceny</b><span>Klienci w opiniach podkreślają uczciwe stawki za wymianę i wyważanie.</span></div></li>
 </ul></div></div></section>
 <div class="cta" id="kontakt"><div class="w">
-<div><span class="kick">Kontakt</span><h2>Podjedź albo zadzwoń</h2><p>ul. 11 Listopada 28A, 05-270 Marki · wrgcars@gmail.com</p><div class="btns" style="margin-top:22px"><a class="b b1" href="tel:508040834">508 040 834</a><a class="b b2" href="https://www.google.com/maps/search/?api=1&query=WRG-CARS%20Marki">Wyznacz trasę</a></div></div>
-<div class="hours"><div><span>Poniedziałek - piątek</span><b>9:00-17:00</b></div><div><span>Sobota</span><b>nieczynne</b></div><div style="border:0"><span>Niedziela</span><b>nieczynne</b></div></div>
+<div><span class="kick">Kontakt</span><h2>Podjedź albo zadzwoń</h2><p>ul. 11 Listopada 28A, 05-270 Marki, wrgcars@gmail.com</p><div class="btns" style="margin-top:22px"><a class="b b1" href="tel:508040834">508 040 834</a><a class="b b2" href="https://www.google.com/maps/search/?api=1&query=WRG-CARS%20Marki">Wyznacz trasę</a></div></div>
+<div class="hours"><div><span>Od poniedziałku do piątku</span><b>9:00 do 17:00</b></div><div><span>Sobota</span><b>nieczynne</b></div><div style="border:0"><span>Niedziela</span><b>nieczynne</b></div></div>
 </div></div>
 <footer><div class="w"><span>© 2026 WRG-CARS Robert Waśniewski, Marki</span><span>Koncepcja strony: Zielona Marka</span></div></footer>
 <div class="mob"><a href="tel:508040834" style="background:var(--orange);color:#111">Zadzwoń</a><a href="#kontakt" style="background:var(--navy);color:#fff">Dojazd</a></div>
