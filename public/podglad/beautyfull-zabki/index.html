@@ -8,150 +8,145 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#f6eee5;--sand:#eadccd;--gold:#b8915a;--gold2:#d6b483;--brown:#4a3326;--deep:#2a1c15;--ink:#2f2119;--mut:#8b7565}
+:root{--cream:#f6f0e9;--blush:#efe5db;--sand:#e4d6c8;--taupe:#a7876f;--taupe2:#8d6f59;--ink:#3a2e28;--mut:#8a7769;--deep:#2e2420}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:300 16px/1.75 Jost,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}.w{width:min(1240px,100% - 40px);margin:0 auto}
 .rib{background:#163a24;color:#dff0e3;font-size:12.5px;text-align:center;padding:7px 12px}.rib a{color:#9fe0ad;text-decoration:underline}
-header{background:var(--cream);border-bottom:1px solid var(--sand);position:sticky;top:0;z-index:20}
-header .w{display:flex;justify-content:space-between;align-items:center;height:84px}
-.logo{display:flex;align-items:center;gap:12px}.logo svg{color:var(--gold)}
-.logo b{display:block;font:400 22px/1 'Cormorant Garamond';letter-spacing:.24em;text-transform:uppercase;font-weight:400}.logo small{display:block;font:400 9px Jost;letter-spacing:.3em;margin-top:5px;color:var(--mut);text-transform:uppercase}
-nav{display:flex;gap:30px;font:400 12px Jost;letter-spacing:.16em;text-transform:uppercase}nav a:hover{color:var(--gold)}
-.b{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font:400 12px Jost;letter-spacing:.18em;text-transform:uppercase;background:var(--gold);color:#fff;transition:background .3s,transform .3s}
-.b:hover{background:var(--brown);transform:translateY(-1px)}
-.b.l{background:transparent;color:#f3e6d6;border:1px solid rgba(214,180,131,.6)}
-.hero{position:relative;margin-top:22px;border-radius:26px;overflow:hidden;min-height:600px;display:flex;align-items:center;color:#fff;
-background:linear-gradient(90deg,var(--brown) 0%,rgba(74,51,38,.96) 34%,rgba(74,51,38,.55) 52%,rgba(74,51,38,0) 70%),url(https://images.unsplash.com/photo-1552693673-1bf958298935?w=2000&q=75&fm=jpg) 75% 30%/cover}
-.hero .in{padding:70px 64px;max-width:600px}
-.k{display:inline-flex;align-items:center;gap:12px;font:400 11.5px Jost;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-.k:before{content:"";width:6px;height:6px;transform:rotate(45deg);background:currentColor}
-.hero .k{color:var(--gold2)}
-h1{font:300 clamp(46px,5.4vw,76px)/1.03 'Cormorant Garamond';margin:18px 0 22px}h1 i{color:var(--gold2)}
-.hero p{color:#eadccd;max-width:430px;margin:0 0 32px}
-.seal{position:absolute;right:54px;bottom:54px;width:148px;height:148px;border-radius:50%;background:var(--cream);color:var(--brown);display:grid;place-items:center;text-align:center;border:1px solid var(--gold2);box-shadow:0 0 0 8px rgba(246,238,229,.35)}
-.seal div{font:400 40px/1 'Cormorant Garamond'}.seal small{display:block;font:400 9px Jost;letter-spacing:.2em;text-transform:uppercase;margin-top:6px;color:var(--mut)}
-.icons{display:grid;grid-template-columns:repeat(5,1fr);padding:50px 0 20px;text-align:center}
-.icons div{font:400 14.5px Jost;color:var(--ink);padding:0 10px;border-right:1px solid var(--sand)}.icons div:last-child{border:0}
-.icons svg{display:block;margin:0 auto 12px;color:var(--gold)}.icons small{display:block;color:var(--mut);font-size:12px}
-section{padding:96px 0}
-h2{font:300 clamp(36px,4vw,54px)/1.08 'Cormorant Garamond';margin:12px 0 0}h2 i{color:var(--gold)}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.about .ph{height:440px;border-radius:22px;background:url(https://images.unsplash.com/photo-1626383137804-ff908d2753a2?w=1400&q=75&fm=jpg) center/cover;position:relative}
-.about .ph:after{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid var(--gold2);border-radius:22px;z-index:-1}
-.about ul{list-style:none;padding:0;margin:24px 0 30px}.about li{display:flex;gap:12px;padding:8px 0}.about li:before{content:"";width:8px;height:8px;margin-top:10px;transform:rotate(45deg);border:1px solid var(--gold);flex:none}
-.hd{display:flex;justify-content:space-between;align-items:end;margin-bottom:40px}.hd a{font:400 12px Jost;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-.pop{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.pc{background:#fff;border-radius:18px;overflow:hidden;transition:transform .4s,box-shadow .4s}.pc:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(42,28,21,.12)}
-.pc .im{height:230px;background-size:cover;background-position:center}
-.pc .tx{padding:20px 22px 22px;display:flex;justify-content:space-between;align-items:end;gap:10px}.pc h3{font:400 22px/1.2 'Cormorant Garamond';margin:0 0 2px}.pc p{margin:0;color:var(--mut);font-size:13.5px}
-.pc .ar{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--gold2);display:grid;place-items:center;color:var(--gold)}
-.menu{display:grid;grid-template-columns:.8fr 1.2fr;background:#fff;border-radius:26px;overflow:hidden}
-.menu .ph{background:url(https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1200&q=75&fm=jpg) center/cover;min-height:500px}
-.menu .tx{padding:56px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 44px;margin-top:26px}
-.cols h4{font:400 11px Jost;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:16px 0 6px}
-.it{display:flex;align-items:baseline;gap:10px;padding:9px 0}.it b{font:400 21px 'Cormorant Garamond';white-space:nowrap}.it i{flex:1;border-bottom:1px dotted var(--gold2);transform:translateY(-4px)}.it span{font-size:13px;color:var(--mut);white-space:nowrap}
-.dark{background:var(--deep);color:#eadccd;position:relative}
-.wave{display:block;width:100%;height:70px}
-.dark h2{color:#fff}.dark .k{color:var(--gold2)}
-.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
-.rv{border:1px solid rgba(214,180,131,.25);border-radius:18px;padding:30px;background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,0))}
-.rv .st{color:var(--gold2);letter-spacing:4px}.rv h3{font:400 24px 'Cormorant Garamond';color:#fff;margin:12px 0 8px}.rv p{margin:0;color:#c9b6a6;font-size:14.5px}
-.book{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
-.cal{background:#fff;border-radius:24px;padding:30px;box-shadow:0 30px 60px rgba(42,28,21,.1)}
-.cal h4{font:400 26px 'Cormorant Garamond';margin:0 0 4px}.cal .sel{border:1px solid var(--sand);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;margin:16px 0;font-size:14.5px}
-.days{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.days div{border:1px solid var(--sand);border-radius:12px;padding:10px 0;text-align:center;font-size:12.5px;color:var(--mut)}.days b{display:block;font:400 22px 'Cormorant Garamond';color:var(--ink)}
-.days .on{background:var(--brown);color:#e8d8cc;border-color:var(--brown)}.days .on b{color:#fff}
-.hrs2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 20px}.hrs2 div{border:1px solid var(--sand);border-radius:999px;padding:8px 0;text-align:center;font-size:13.5px}.hrs2 .on{background:var(--gold);color:#fff;border-color:var(--gold)}
+header{position:sticky;top:0;z-index:20;background:rgba(246,240,233,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--sand)}
+header .w{display:flex;justify-content:space-between;align-items:center;height:80px}
+.logo b{display:block;font:400 25px/1 'Cormorant Garamond';letter-spacing:.28em;text-transform:uppercase}.logo small{display:block;font:400 9px Jost;letter-spacing:.34em;margin-top:6px;color:var(--mut);text-transform:uppercase}
+nav{display:flex;gap:34px;font:400 11.5px Jost;letter-spacing:.2em;text-transform:uppercase}nav a{transition:color .3s}nav a:hover{color:var(--taupe)}
+.b{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;font:400 11.5px Jost;letter-spacing:.22em;text-transform:uppercase;background:var(--taupe);color:#fff;transition:background .3s,transform .3s}
+.b:hover{background:var(--taupe2);transform:translateY(-1px)}
+.b.o{background:transparent;color:var(--ink);border:1px solid var(--taupe)}.b.o:hover{background:var(--taupe);color:#fff}
+.k{display:block;font:400 11px Jost;letter-spacing:.32em;text-transform:uppercase;color:var(--taupe)}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;min-height:680px;background:linear-gradient(90deg,var(--cream) 0%,var(--blush) 100%)}
+.hero .tx{display:flex;flex-direction:column;justify-content:center;padding:70px 60px 70px max(20px,calc((100vw - 1240px)/2))}
+h1{font:300 clamp(48px,5.6vw,84px)/1 'Cormorant Garamond';text-transform:uppercase;letter-spacing:.02em;margin:22px 0 26px}
+.hero p{color:var(--mut);max-width:420px;margin:0 0 34px}
+.hero .ph{position:relative;background:url(https://images.unsplash.com/photo-1681028555129-2d00915fd96b?w=1800&q=80&fm=jpg) 30% 32%/cover}
+.seal{position:absolute;left:-62px;bottom:70px;width:124px;height:124px;border-radius:50%;background:var(--cream);display:grid;place-items:center;text-align:center;box-shadow:0 20px 40px rgba(58,46,40,.12)}
+.seal svg{position:absolute;inset:6px;width:112px;height:112px;animation:spin 24s linear infinite}
+.seal div{font:400 34px/1 'Cormorant Garamond'}.seal small{display:block;font:400 8.5px Jost;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-top:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+section{padding:100px 0}
+h2{font:300 clamp(34px,3.8vw,52px)/1.06 'Cormorant Garamond';text-transform:uppercase;letter-spacing:.03em;margin:14px 0 0}
+.center{text-align:center}.center p{color:var(--mut);max-width:560px;margin:16px auto 0}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:54px}
+.tc{background:#fbf8f4;border:1px solid var(--sand);transition:transform .45s,box-shadow .45s}.tc:hover{transform:translateY(-8px);box-shadow:0 30px 50px rgba(58,46,40,.1)}
+.tc .im{height:300px;background-size:cover;background-position:center;overflow:hidden}
+.tc .bd{display:flex;gap:18px;padding:26px 26px 30px}.tc svg{flex:none;color:var(--taupe);margin-top:4px}
+.tc h3{font:400 13px Jost;letter-spacing:.26em;text-transform:uppercase;margin:0 0 6px}.tc p{margin:0 0 14px;color:var(--mut);font-size:14.5px}
+.tc a{font:400 11px Jost;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe)}
+.band{position:relative;min-height:440px;display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(46,36,32,.82) 0%,rgba(46,36,32,.55) 40%,rgba(46,36,32,.05) 75%),url(https://images.unsplash.com/photo-1763873993447-1d0be71a96d9?w=2000&q=75&fm=jpg) center 55%/cover}
+.band .in{padding:0 max(20px,calc((100vw - 1240px)/2))}.band h2{color:#fff;max-width:520px}.band p{color:#eadfd5;max-width:420px;margin:18px 0 30px}
+.band .b{background:var(--cream);color:var(--ink)}.band .b:hover{background:#fff}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--sand)}
+.trust div{display:flex;gap:16px;align-items:center;justify-content:center;padding:34px 16px;font:400 12px Jost;letter-spacing:.2em;text-transform:uppercase;border-right:1px solid var(--sand)}.trust div:last-child{border:0}
+.trust svg{flex:none;color:var(--taupe)}.trust small{display:block;letter-spacing:.04em;text-transform:none;color:var(--mut);font-size:13px;margin-top:2px}
+.menu{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:center}
+.menu .ph{height:620px;background:url(https://images.unsplash.com/photo-1761718209835-c8586b7dcac0?w=1200&q=75&fm=jpg) center/cover;position:relative}
+.menu .ph:after{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid var(--taupe);z-index:-1}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 44px;margin-top:30px}
+.cols h4{font:400 11px Jost;letter-spacing:.26em;text-transform:uppercase;color:var(--taupe);margin:14px 0 4px}
+.it{display:flex;align-items:baseline;gap:10px;padding:10px 0}.it b{font:400 22px 'Cormorant Garamond';white-space:nowrap}.it i{flex:1;border-bottom:1px dotted var(--taupe);transform:translateY(-4px)}.it span{font-size:13px;color:var(--mut);white-space:nowrap}
 .note{font-size:13px;color:var(--mut)}
-.cta{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(90deg,rgba(42,28,21,.95) 0%,rgba(74,51,38,.75) 45%,rgba(74,51,38,.2) 100%),url(https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=1800&q=70&fm=jpg) center 40%/cover;color:#fff}
-.cta .in{padding:60px 64px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}.cta h2{color:#fff;margin:6px 0 4px}.cta p{margin:0;color:#e2d2c4}
-footer{background:var(--deep);color:#bfa996;margin-top:-1px}
-footer .grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;padding:64px 0 40px;border-bottom:1px solid rgba(214,180,131,.2)}
-footer h5{font:400 11px Jost;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);margin:0 0 14px}footer p{margin:0 0 6px;font-size:14px}
+.rev{background:var(--blush)}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px}
+.rc{background:var(--cream);padding:36px 32px;border:1px solid var(--sand)}
+.rc .st{color:var(--taupe);letter-spacing:5px}.rc h3{font:400 26px/1.2 'Cormorant Garamond';margin:14px 0 8px}.rc p{margin:0;color:var(--mut);font-size:14.5px}
+.book{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+.cal{background:#fbf8f4;border:1px solid var(--sand);padding:34px;box-shadow:0 30px 60px rgba(58,46,40,.08)}
+.cal h4{font:400 28px 'Cormorant Garamond';margin:0 0 4px}.cal .sel{border:1px solid var(--sand);padding:12px 16px;display:flex;justify-content:space-between;margin:16px 0;font-size:14.5px}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.days div{border:1px solid var(--sand);padding:10px 0;text-align:center;font-size:12.5px;color:var(--mut)}.days b{display:block;font:400 22px 'Cormorant Garamond';color:var(--ink)}
+.days .on{background:var(--taupe);color:#f6ede4;border-color:var(--taupe)}.days .on b{color:#fff}
+.hrs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 20px}.hrs div{border:1px solid var(--sand);padding:9px 0;text-align:center;font-size:13.5px}.hrs .on{background:var(--ink);color:#fff;border-color:var(--ink)}
+footer{background:var(--deep);color:#c2ad9c}
+footer .grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;padding:70px 0 44px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer h5{font:400 11px Jost;letter-spacing:.26em;text-transform:uppercase;color:#e0cdbd;margin:0 0 14px}footer p{margin:0 0 6px;font-size:14px}
 footer .logo b{color:#fff}footer .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px;padding:22px 0 100px}
-.rv,.pc,.about>div,.menu,.cal,.cta{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
-.show{opacity:1!important;transform:none!important}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}.rv.on{opacity:1;transform:none}
 .mob{display:none}
-@media(max-width:900px){nav,header .b{display:none}.hero{margin-top:0;border-radius:0;min-height:600px;align-items:flex-end;background:linear-gradient(0deg,var(--brown) 15%,rgba(74,51,38,.25) 70%),url(https://images.unsplash.com/photo-1552693673-1bf958298935?w=1000&q=75&fm=jpg) 60% 20%/cover}.hero .in{padding:40px 22px}.seal{width:100px;height:100px;right:18px;top:18px;bottom:auto}.seal div{font-size:28px}
-.icons{grid-template-columns:repeat(3,1fr);row-gap:24px}.icons div{border:0}.pop,.menu,.cols,.book,.about,.rev,footer .grid{grid-template-columns:1fr}.menu .tx{padding:36px 22px}.menu .ph{min-height:260px}.cta .in{padding:40px 22px}section{padding:64px 0}.hd{display:block}
-.mob{display:flex;position:fixed;left:12px;right:12px;bottom:12px;gap:10px;z-index:30}.mob a{flex:1;text-align:center;padding:15px;border-radius:999px;font:400 12px Jost;letter-spacing:.18em;text-transform:uppercase}}
+@media(max-width:900px){nav,header .b{display:none}
+.hero{grid-template-columns:1fr}.hero .ph{order:-1;min-height:460px;background-position:35% 30%}.hero .tx{padding:44px 22px 50px}.seal{left:auto;right:18px;bottom:-40px;width:100px;height:100px}.seal svg{width:90px;height:90px}.seal div{font-size:26px}
+.tre,.menu,.cols,.book,.rg,footer .grid{grid-template-columns:1fr}.trust{grid-template-columns:1fr 1fr}.trust div{border-right:0;border-bottom:1px solid var(--sand);justify-content:flex-start}
+.menu .ph{height:340px}.menu .ph:after{display:none}section{padding:66px 0}.band{min-height:380px}
+.mob{display:flex;position:fixed;left:12px;right:12px;bottom:12px;gap:10px;z-index:30}.mob a{flex:1;text-align:center;padding:15px;font:400 11.5px Jost;letter-spacing:.2em;text-transform:uppercase}}
 </style>
 </head>
 <body>
 <div class="rib">Bezpłatna koncepcja strony przygotowana przez <a href="https://zielona-marka.pl">Zielona Marka</a> dla BeautyFull. Podgląd poglądowy, niewidoczny w Google.</div>
-<header><div class="w"><a class="logo" href="#"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 30c-4-4-6-9-6-14 3 2 5 5 6 9 1-4 3-7 6-9 0 5-2 10-6 14z"/><path d="M20 30c-6 0-11-3-13-8 4 0 7 1 10 3M20 30c6 0 11-3 13-8-4 0-7 1-10 3"/></svg><span><b>BeautyFull</b><small>by Małgorzata Bliwert</small></span></a>
-<nav><a href="#zabiegi">Zabiegi</a><a href="#menu">Oferta</a><a href="#opinie">Opinie</a><a href="#rezerwacja">Rezerwacja</a><a href="#kontakt">Kontakt</a></nav><a class="b" href="http://beautyfullbybliwert.booksy.com/a/">Umów wizytę</a></div></header>
-<div class="w"><section class="hero" style="padding:0"><div class="in">
-<div class="k">Salon urody w Ząbkach</div>
-<h1>Twój salon piękna<br><i>dla naturalnego blasku</i></h1>
-<p>Pielęgnacja twarzy, depilacja laserowa i manicure w cichym salonie przy Wojska Polskiego 34. Wolne terminy sprawdzisz online o każdej porze.</p>
-<a class="b" href="http://beautyfullbybliwert.booksy.com/a/">Zarezerwuj wizytę</a> <a class="b l" href="#menu" style="margin-left:8px">Zobacz ofertę</a>
-</div><div class="seal"><span><div>4,9</div><small>84 opinie Google</small></span></div></section>
-<div class="icons">
-<div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="11" r="7"/><path d="M9.5 10h.01M14.5 10h.01M9.5 13.5c1.4 1.2 3.6 1.2 5 0"/></svg>Twarz<small>oczyszczanie, peelingi</small></div>
-<div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 20 14 10"/><path d="m14 10 2-6 4 4-6 2z"/></svg>Laser<small>depilacja laserowa</small></div>
-<div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M9 21V10a3 3 0 0 1 6 0v11"/><path d="M9 14h6"/></svg>Paznokcie<small>manicure</small></div>
-<div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>Dermaplaning<small>gładkość i blask</small></div>
-<div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>Solarium<small>nowoczesne lampy</small></div>
-</div></div>
-<section><div class="w about">
-<div class="ph"></div>
-<div><div class="k">O salonie</div><h2>Więcej niż <i>salon urody</i></h2>
-<p style="color:var(--mut)">W BeautyFull każdy zabieg zaczyna się od rozmowy. Dobieramy pielęgnację do skóry, a nie skórę do zabiegu. W nowym salonie w Ząbkach jest ciszej i spokojniej, żeby wizyta była chwilą tylko dla Ciebie.</p>
-<ul><li>Konsultacja przed każdym zabiegiem</li><li>Sprawdzone kosmetyki i nowoczesny sprzęt</li><li>Rezerwacja online przez całą dobę</li></ul>
-<a class="b" href="#menu">Poznaj ofertę</a></div>
-</div></section>
-<section id="zabiegi" style="padding-top:0"><div class="w">
-<div class="hd"><div><div class="k">Najczęściej wybierane</div><h2>Ulubione <i>zabiegi</i></h2></div><a href="#menu">Całe menu →</a></div>
-<div class="pop">
-<a class="pc" href="http://beautyfullbybliwert.booksy.com/a/"><div class="im" style="background-image:url(https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=700&q=70&fm=jpg)"></div><div class="tx"><div><h3>Oczyszczanie twarzy</h3><p>odświeżenie i blask</p></div><span class="ar">→</span></div></a>
-<a class="pc" href="http://beautyfullbybliwert.booksy.com/a/"><div class="im" style="background-image:url(https://images.unsplash.com/photo-1544717304-a2db4a7b16ee?w=700&q=70&fm=jpg)"></div><div class="tx"><div><h3>Depilacja laserowa</h3><p>trwały efekt</p></div><span class="ar">→</span></div></a>
-<a class="pc" href="http://beautyfullbybliwert.booksy.com/a/"><div class="im" style="background-image:url(https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=700&q=70&fm=jpg)"></div><div class="tx"><div><h3>Peeling chemiczny</h3><p>dobór do skóry</p></div><span class="ar">→</span></div></a>
-<a class="pc" href="http://beautyfullbybliwert.booksy.com/a/"><div class="im" style="background-image:url(https://images.unsplash.com/photo-1659391542239-9648f307c0b1?w=700&q=70&fm=jpg)"></div><div class="tx"><div><h3>Manicure</h3><p>pielęgnacja i stylizacja</p></div><span class="ar">→</span></div></a>
+<header><div class="w"><a class="logo" href="#"><b>BeautyFull</b><small>by Małgorzata Bliwert</small></a>
+<nav><a href="#zabiegi">Zabiegi</a><a href="#menu">Cennik</a><a href="#opinie">Opinie</a><a href="#rezerwacja">Rezerwacja</a><a href="#kontakt">Kontakt</a></nav>
+<a class="b" href="http://beautyfullbybliwert.booksy.com/a/">Umów wizytę</a></div></header>
+
+<div class="hero">
+<div class="tx">
+<span class="k">Salon urody w Ząbkach</span>
+<h1>Twoje piękno.<br>Twój czas.<br>Twój rytuał.</h1>
+<p>Pielęgnacja twarzy, depilacja laserowa i manicure w nowym, spokojnym salonie przy Wojska Polskiego 34. Wolne terminy sprawdzisz online o każdej porze.</p>
+<div><a class="b" href="http://beautyfullbybliwert.booksy.com/a/">Zarezerwuj wizytę</a> <a class="b o" href="#zabiegi" style="margin-left:8px">Poznaj zabiegi</a></div>
+</div>
+<div class="ph"><div class="seal"><svg viewBox="0 0 112 112"><defs><path id="c" d="M56 56m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text font-family="Jost" font-size="8.4" letter-spacing="3.2" fill="#a7876f"><textPath href="#c">BEAUTYFULL ✦ ZĄBKI ✦ OCENA GOOGLE ✦ </textPath></text></svg><span><div>4,9</div><small>w Google</small></span></div></div>
+</div>
+
+<section id="zabiegi"><div class="w">
+<div class="center"><span class="k">Ulubione zabiegi klientek</span><h2>Dopasowane do Ciebie</h2><p>Trzy obszary, w których klientki wracają do nas najczęściej. Pełną listę zabiegów i ceny znajdziesz niżej.</p></div>
+<div class="tre">
+<div class="tc rv"><div class="im" style="background-image:url(https://images.unsplash.com/photo-1761718210089-ba3bb5ccb54f?w=900&q=75&fm=jpg)"></div><div class="bd"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="12" cy="11" r="7"/><path d="M9.5 10h.01M14.5 10h.01M9.5 13.5c1.4 1.2 3.6 1.2 5 0"/></svg><div><h3>Twarz</h3><p>Oczyszczanie, peelingi i dermaplaning dla świeżej, gładkiej skóry.</p><a href="http://beautyfullbybliwert.booksy.com/a/">Zarezerwuj →</a></div></div></div>
+<div class="tc rv"><div class="im" style="background-image:url(https://images.unsplash.com/photo-1544717304-a2db4a7b16ee?w=900&q=75&fm=jpg)"></div><div class="bd"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M12 3c3 4 5 7 5 10a5 5 0 0 1-10 0c0-3 2-6 5-10z"/><path d="M10 14a2 2 0 0 0 2 2"/></svg><div><h3>Laser</h3><p>Depilacja laserowa, z którą zapominasz o maszynce na długo.</p><a href="http://beautyfullbybliwert.booksy.com/a/">Zarezerwuj →</a></div></div></div>
+<div class="tc rv"><div class="im" style="background-image:url(https://images.unsplash.com/photo-1659391542239-9648f307c0b1?w=900&q=75&fm=jpg)"></div><div class="bd"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M8 21V11a2 2 0 0 1 4 0v10M12 12V8a2 2 0 0 1 4 0v13"/></svg><div><h3>Dłonie</h3><p>Manicure i pielęgnacja dłoni w spokojnej, kameralnej atmosferze.</p><a href="http://beautyfullbybliwert.booksy.com/a/">Zarezerwuj →</a></div></div></div>
 </div></div></section>
-<div class="w" id="menu"><div class="menu"><div class="ph"></div><div class="tx">
-<div class="k">Oferta salonu</div><h2>Menu <i>zabiegów</i></h2>
+
+<div class="band"><div class="in rv"><span class="k" style="color:#e6d3c2">Nowy salon w Ząbkach</span><h2>Pewność siebie zaczyna się od chwili dla siebie</h2><p>Cicho, jasno i bez pośpiechu. Wizyta, na którą czekasz cały tydzień.</p><a class="b" href="http://beautyfullbybliwert.booksy.com/a/">Wybierz termin →</a></div></div>
+<div class="w trust">
+<div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="m12 3 2.6 5.6 6 .7-4.5 4 1.3 6L12 16.4 6.6 19.3l1.3-6-4.5-4 6-.7z"/></svg><span>4,9 w Google<small>wysoko oceniany salon</small></span></div>
+<div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Rezerwacja 24/7<small>przez Booksy</small></span></div>
+<div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Nowe miejsce<small>Wojska Polskiego 34</small></span></div>
+<div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M12 21c-5-3-8-6.5-8-10.5A4.5 4.5 0 0 1 12 8a4.5 4.5 0 0 1 8 2.5c0 4-3 7.5-8 10.5z"/></svg><span>Kameralnie<small>spokojna atmosfera</small></span></div>
+</div>
+
+<section id="menu"><div class="w menu">
+<div class="ph rv"></div>
+<div class="rv"><span class="k">Oferta salonu</span><h2>Menu zabiegów</h2>
 <div class="cols">
 <div><h4>Twarz</h4><div class="it"><b>Oczyszczanie</b><i></i><span>cena w Booksy</span></div><div class="it"><b>Peeling chemiczny</b><i></i><span>cena w Booksy</span></div><div class="it"><b>Dermaplaning</b><i></i><span>cena w Booksy</span></div><div class="it"><b>Mikrodermabrazja</b><i></i><span>cena w Booksy</span></div></div>
 <div><h4>Ciało i dłonie</h4><div class="it"><b>Depilacja laserowa</b><i></i><span>pakiety</span></div><div class="it"><b>Manicure</b><i></i><span>cena w Booksy</span></div><div class="it"><b>Solarium</b><i></i><span>za minutę</span></div><div class="it"><b>Zabieg dla mężczyzn</b><i></i><span>cena w Booksy</span></div></div>
-</div><p class="note" style="margin-top:22px">Na gotowej stronie wpiszemy tu aktualne ceny salonu.</p>
-</div></div></div>
-<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" style="margin-top:80px"><path d="M0 70V40C240 0 480 0 720 30s480 40 720 0v40z" fill="#2a1c15"/></svg>
-<section class="dark" id="opinie" style="padding-top:40px"><div class="w" style="text-align:center">
-<div class="k">Opinie klientek</div><h2>4,9 na 5 <i style="color:var(--gold2)">w Google</i></h2>
-<div class="rev" style="text-align:left">
-<div class="rv"><div class="st">★★★★★</div><h3>Profesjonalne podejście</h3><p>Klientki najczęściej chwalą fachową obsługę i życzliwość personelu.</p></div>
-<div class="rv"><div class="st">★★★★★</div><h3>Spokojna atmosfera</h3><p>Nowy salon jest cichy i przytulny, co podkreśla wiele opinii.</p></div>
-<div class="rv"><div class="st">★★★★★</div><h3>Widoczne efekty</h3><p>Szczególnie dobrze oceniane są zabiegi depilacji laserowej.</p></div>
-</div><p style="color:#9c8676;font-size:13px;margin:26px 0 0">Na gotowej stronie w tym miejscu pojawią się prawdziwe opinie z Google.</p>
+</div><p class="note" style="margin-top:24px">Na gotowej stronie wpiszemy tu aktualne ceny salonu.</p>
+<a class="b" href="http://beautyfullbybliwert.booksy.com/a/" style="margin-top:10px">Zarezerwuj zabieg</a></div>
 </div></section>
-<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 0v30c240 40 480 40 720 10S1200-10 1440 30V0z" fill="#2a1c15"/></svg>
+
+<section class="rev" id="opinie"><div class="w">
+<div class="center"><span class="k">Opinie klientek</span><h2>4,9 na 5 w Google</h2></div>
+<div class="rg">
+<div class="rc rv"><div class="st">★★★★★</div><h3>Profesjonalne podejście</h3><p>Klientki najczęściej chwalą fachową obsługę i życzliwość personelu.</p></div>
+<div class="rc rv"><div class="st">★★★★★</div><h3>Spokojna atmosfera</h3><p>Nowy salon jest cichy i przytulny, co podkreśla wiele opinii.</p></div>
+<div class="rc rv"><div class="st">★★★★★</div><h3>Widoczne efekty</h3><p>Szczególnie dobrze oceniane są zabiegi depilacji laserowej.</p></div>
+</div><p class="note center" style="margin:28px 0 0">Na gotowej stronie w tym miejscu pojawią się prawdziwe opinie z Google.</p>
+</div></section>
+
 <section id="rezerwacja"><div class="w book">
-<div><div class="k">Rezerwacja online</div><h2>Umów się <i>w minutę</i></h2><p style="color:var(--mut);max-width:440px">Wybierasz zabieg, dzień i godzinę. Rezerwacja trafia prosto do kalendarza salonu, więc nic się nie dubluje i nie trzeba niczego przepisywać.</p><a class="b" href="http://beautyfullbybliwert.booksy.com/a/">Przejdź do rezerwacji</a></div>
-<div class="cal"><h4>Wybierz termin</h4><div class="sel"><span>Zabieg</span><b style="font-weight:400">Oczyszczanie twarzy</b></div>
+<div class="rv"><span class="k">Rezerwacja online</span><h2>Umów się w minutę</h2><p style="color:var(--mut);max-width:440px">Wybierasz zabieg, dzień i godzinę. Rezerwacja trafia prosto do kalendarza salonu w Booksy, więc nic się nie dubluje.</p><a class="b" href="http://beautyfullbybliwert.booksy.com/a/">Przejdź do rezerwacji</a></div>
+<div class="cal rv"><h4>Wybierz termin</h4><div class="sel"><span>Zabieg</span><b style="font-weight:400">Oczyszczanie twarzy</b></div>
 <div class="days"><div>pon<b>14</b></div><div class="on">wt<b>15</b></div><div>śr<b>16</b></div><div>czw<b>17</b></div><div>pt<b>18</b></div><div>sob<b>19</b></div></div>
-<div class="hrs2"><div>10:00</div><div class="on">12:30</div><div>15:00</div><div>17:30</div></div>
+<div class="hrs"><div>10:00</div><div class="on">12:30</div><div>15:00</div><div>17:30</div></div>
 <a class="b" href="http://beautyfullbybliwert.booksy.com/a/" style="width:100%;justify-content:center">Potwierdź rezerwację</a>
 <p class="note" style="margin:12px 0 0">Widok poglądowy. Na gotowej stronie terminy pobiera kalendarz salonu (Booksy).</p></div>
 </div></section>
-<div class="w" style="padding-bottom:90px"><div class="cta"><div class="in">
-<div><div class="k" style="color:var(--gold2)">Nowa lokalizacja w Ząbkach</div><h2>Zarezerwuj chwilę dla siebie</h2><p>Wybierz zabieg i wolny termin w kilka sekund.</p></div>
-<a class="b" href="http://beautyfullbybliwert.booksy.com/a/">Wolne terminy</a></div></div></div>
-<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 70V35C300 5 600 0 900 25s420 30 540 10v35z" fill="#2a1c15"/></svg>
+
 <footer id="kontakt"><div class="w">
 <div class="grid">
-<div><a class="logo" href="#"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 30c-4-4-6-9-6-14 3 2 5 5 6 9 1-4 3-7 6-9 0 5-2 10-6 14z"/><path d="M20 30c-6 0-11-3-13-8 4 0 7 1 10 3M20 30c6 0 11-3 13-8-4 0-7 1-10 3"/></svg><span><b>BeautyFull</b><small>by Małgorzata Bliwert</small></span></a><p style="margin-top:16px">Salon urody w Ząbkach. Pielęgnacja twarzy, laser i manicure.</p></div>
+<div><a class="logo" href="#"><b>BeautyFull</b><small>by Małgorzata Bliwert</small></a><p style="margin-top:18px">Salon urody w Ząbkach. Pielęgnacja twarzy, laser i manicure.</p></div>
 <div><h5>Kontakt</h5><p>ul. Wojska Polskiego 34</p><p>05-091 Ząbki</p><p>tel. 509 999 513</p><p>WhatsApp 732 991 986</p></div>
 <div><h5>Godziny</h5><p>Od poniedziałku do piątku</p><p>10:00 do 19:00</p><p>Sobota 9:00 do 15:00</p><p>Niedziela nieczynne</p></div>
 <div><h5>Na skróty</h5><p><a href="http://beautyfullbybliwert.booksy.com/a/">Rezerwacja online</a></p><p><a href="https://www.google.com/maps/search/?api=1&query=BeautyFull%20Z%C4%85bki">Wyznacz trasę</a></p><p><a href="https://www.facebook.com/BeautyFullBliwert/">Facebook</a></p></div>
 </div>
 <div class="bot"><span>© 2026 BeautyFull by Małgorzata Bliwert</span><span>Koncepcja strony: Zielona Marka</span></div>
 </div></footer>
-<div class="mob"><a href="http://beautyfullbybliwert.booksy.com/a/" style="background:var(--gold);color:#fff">Rezerwuj</a><a href="tel:509999513" style="background:var(--deep);color:#f3e6d6">Zadzwoń</a></div>
+<div class="mob"><a href="http://beautyfullbybliwert.booksy.com/a/" style="background:var(--taupe);color:#fff">Rezerwuj</a><a href="tel:509999513" style="background:var(--deep);color:#f3e6d6">Zadzwoń</a></div>
 <script>
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('show');io.unobserve(x.target)}}),{threshold:.12});
-document.querySelectorAll('.rv,.pc,.about>div,.menu,.cal,.cta').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
-if(/[?&]static/.test(location.search)||!('IntersectionObserver' in window))document.querySelectorAll('.rv,.pc,.about>div,.menu,.cal,.cta').forEach(el=>el.classList.add('show'));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*110+'ms';io.observe(el)});
+if(/[?&]static/.test(location.search)||!('IntersectionObserver' in window))document.querySelectorAll('.rv').forEach(el=>el.classList.add('on'));
 </script>
 </body></html>

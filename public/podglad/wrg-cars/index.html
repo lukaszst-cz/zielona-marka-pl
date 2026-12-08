@@ -59,6 +59,33 @@ footer{background:#08121f;color:#8696aa;font-size:13.5px;padding:26px 0 100px}fo
 @media(max-width:900px){nav,.tel{display:none}.hero .w,.why,.cta .w{grid-template-columns:1fr}.hero .w{padding:130px 0 50px}.book{justify-self:stretch;max-width:none}
 .cats .w{grid-template-columns:1fr 1fr}.cat{font-size:18px;padding:18px 14px;border-bottom:1px solid rgba(0,0,0,.15)}.grid,.steps{grid-template-columns:1fr}.hd{display:block}section{padding:70px 0}.why .img{height:320px}
 .mob{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:9;gap:10px}.mob a{flex:1;text-align:center;padding:15px;border-radius:8px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.3)}}
+
+.ticker{background:var(--navy);color:#fff;overflow:hidden;white-space:nowrap;border-top:1px solid rgba(255,255,255,.08)}
+.ticker div{display:inline-flex;gap:46px;padding:16px 0;animation:tk 32s linear infinite;font:700 20px 'Barlow Condensed';letter-spacing:.06em;text-transform:uppercase}
+.ticker span:before{content:"\2726";color:var(--orange);margin-right:46px}
+@keyframes tk{to{transform:translateX(-50%)}}
+.card{transition:transform .35s,box-shadow .35s}.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(13,27,46,.14)}
+.card .ph{transition:transform .6s}.card:hover .ph{transform:scale(1.05)}.card{position:relative}.card .ph{transform-origin:center}
+.card .tag{position:absolute;top:16px;left:16px;background:var(--orange);color:#111;font:700 12px Inter;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px;z-index:2}
+.how{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.how:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(255,122,26,.18),transparent 45%),radial-gradient(circle at 10% 90%,rgba(255,255,255,.06),transparent 40%)}
+.how .w{position:relative}.how h2{color:#fff}.how .hd p{color:#b9c5d6}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:relative;margin-top:10px}
+.tl:before{content:"";position:absolute;top:58px;left:16%;right:16%;border-top:2px dashed rgba(255,122,26,.55)}
+.sx{position:relative;text-align:center;padding:0 10px}
+.em{position:relative;width:116px;height:116px;margin:0 auto 22px;border-radius:50%;background:linear-gradient(145deg,#1d3352,#13253d);border:2px solid rgba(255,122,26,.7);display:grid;place-items:center;font-size:50px;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 0 0 8px rgba(13,27,46,.6);transition:transform .4s}
+.sx:hover .em{transform:translateY(-6px) rotate(-4deg)}
+.em i{position:absolute;top:-6px;right:-6px;width:38px;height:38px;border-radius:50%;background:var(--orange);color:#111;font:800 20px/38px 'Barlow Condensed';font-style:normal}
+.sx h3{font:800 30px/1 'Barlow Condensed';text-transform:uppercase;margin:0 0 10px}.sx p{margin:0 auto;color:#b9c5d6;max-width:300px;font-size:15.5px}
+.sx .chip{display:inline-block;margin-top:16px;background:rgba(255,122,26,.14);color:#ffb37a;border:1px solid rgba(255,122,26,.35);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:70px;border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden}
+.stats div{padding:26px;text-align:center;border-right:1px solid rgba(255,255,255,.12)}.stats div:last-child{border:0}
+.stats b{display:block;font:800 46px/1 'Barlow Condensed';color:var(--orange)}.stats span{color:#b9c5d6;font-size:14px}
+.season{position:relative;border-radius:18px;overflow:hidden;color:#fff;background:linear-gradient(90deg,rgba(13,27,46,.95) 0%,rgba(13,27,46,.75) 45%,rgba(13,27,46,.1) 80%),url(https://images.unsplash.com/photo-1730743675168-fcc4ead2cf87?w=1600&q=70&fm=jpg) center 40%/cover}
+.season .in{padding:56px 54px;max-width:620px}.season h2{color:#fff}.season p{color:#d5dde8;margin:14px 0 26px}
+.season .pill{position:absolute;right:40px;top:40px;background:#fff;color:var(--ink);border-radius:14px;padding:16px 20px;font-size:14px;box-shadow:0 20px 40px rgba(0,0,0,.3)}.season .pill b{display:block;font:800 26px/1 'Barlow Condensed';color:var(--orange)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.rv.on{opacity:1;transform:none}
+@media(max-width:900px){.tl{grid-template-columns:1fr;gap:44px}.tl:before{display:none}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div{border-bottom:1px solid rgba(255,255,255,.12)}.season .in{padding:36px 24px}.season .pill{position:static;margin:0 24px 30px;display:inline-block}}
 </style>
 </head>
 <body>
@@ -80,19 +107,26 @@ footer{background:#08121f;color:#8696aa;font-size:13.5px;padding:26px 0 100px}fo
 <div class="cat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11z"/></svg>Olej i filtry</div>
 <div class="cat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Mechanika</div>
 </div></div>
+<div class="ticker"><div><span>Wymiana opon</span><span>Wyważanie</span><span>Naprawa przebić</span><span>Serwis klimatyzacji</span><span>Odgrzybianie</span><span>Wymiana oleju</span><span>Klocki i tarcze</span><span>Diagnostyka</span><span>Zawieszenie</span><span>Czujniki TPMS</span><span>Wymiana opon</span><span>Wyważanie</span><span>Naprawa przebić</span><span>Serwis klimatyzacji</span><span>Odgrzybianie</span><span>Wymiana oleju</span><span>Klocki i tarcze</span><span>Diagnostyka</span><span>Zawieszenie</span><span>Czujniki TPMS</span></div></div>
 <section id="uslugi"><div class="w">
 <div class="hd"><div><span class="kick">Usługi</span><h2>Z czym przyjeżdżają<br>kierowcy z Marek</h2></div><p>Jasne ceny i krótkie terminy. Przy większych naprawach koszt znasz przed rozpoczęciem pracy.</p></div>
 <div class="grid">
-<div class="card"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1571335746824-742511d49bce?w=900&q=70&fm=jpg)"></div><div class="tx"><h3>Opony i koła</h3><p>Sezonowa wymiana, wyważanie i naprawa przebić.</p><ul><li>Kontrola czujników ciśnienia TPMS</li><li>Montaż nowego ogumienia</li></ul></div></div>
-<div class="card"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1771340742493-52fbd5476ccb?w=900&q=70&fm=jpg)"></div><div class="tx"><h3>Olej i hamulce</h3><p>Ekspresowa wymiana oleju, także na Twoim oleju i filtrze.</p><ul><li>Klocki i tarcze hamulcowe</li><li>Płyny eksploatacyjne</li></ul></div></div>
-<div class="card"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=900&q=70&fm=jpg)"></div><div class="tx"><h3>Klima i mechanika</h3><p>Napełnianie i odgrzybianie klimatyzacji, bieżące naprawy.</p><ul><li>Zawieszenie i przeglądy przed trasą</li><li>Diagnostyka usterek</li></ul></div></div>
+<div class="card rv"><span class="tag">Najczęściej</span><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1571335746824-742511d49bce?w=900&q=70&fm=jpg)"></div><div class="tx"><h3>Opony i koła</h3><p>Sezonowa wymiana, wyważanie i naprawa przebić.</p><ul><li>Kontrola czujników ciśnienia TPMS</li><li>Montaż nowego ogumienia</li></ul></div></div>
+<div class="card rv"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1771340742493-52fbd5476ccb?w=900&q=70&fm=jpg)"></div><div class="tx"><h3>Olej i hamulce</h3><p>Ekspresowa wymiana oleju, także na Twoim oleju i filtrze.</p><ul><li>Klocki i tarcze hamulcowe</li><li>Płyny eksploatacyjne</li></ul></div></div>
+<div class="card rv"><div class="ph" style="background-image:url(https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=900&q=70&fm=jpg)"></div><div class="tx"><h3>Klima i mechanika</h3><p>Napełnianie i odgrzybianie klimatyzacji, bieżące naprawy.</p><ul><li>Zawieszenie i przeglądy przed trasą</li><li>Diagnostyka usterek</li></ul></div></div>
 </div></div></section>
 <section class="how" id="jak"><div class="w">
-<div class="hd"><div><span class="kick">Jak działamy</span><h2>Trzy kroki do sprawnego auta</h2></div></div>
-<div class="steps"><div class="st"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></b><small style="color:var(--orange);font-weight:700;letter-spacing:.1em">KROK 1</small><h3>Dzwonisz</h3><p>Ustalamy termin. Proste usługi często robimy od ręki.</p></div><div class="st"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></b><small style="color:var(--orange);font-weight:700;letter-spacing:.1em">KROK 2</small><h3>Sprawdzamy</h3><p>Mówimy wprost, co trzeba zrobić teraz, a co może poczekać.</p></div><div class="st"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></b><small style="color:var(--orange);font-weight:700;letter-spacing:.1em">KROK 3</small><h3>Odbierasz</h3><p>Płacisz tylko za to, co uzgodniliśmy. Bez niespodzianek.</p></div></div>
+<div class="hd"><div><span class="kick">Jak działamy</span><h2>Trzy kroki do sprawnego auta</h2></div><p>Bez formularzy i bez czekania na wycenę mailem. Wystarczy telefon.</p></div>
+<div class="tl">
+<div class="sx rv"><div class="em">📞<i>1</i></div><h3>Dzwonisz</h3><p>Mówisz, co się dzieje z autem. Ustalamy dogodny termin, proste usługi często od ręki.</p><span class="chip">508 040 834</span></div>
+<div class="sx rv"><div class="em">🔍<i>2</i></div><h3>Sprawdzamy</h3><p>Diagnozujemy i mówimy wprost, co trzeba zrobić teraz, a co może spokojnie poczekać.</p><span class="chip">koszt znasz przed naprawą</span></div>
+<div class="sx rv"><div class="em">🚗<i>3</i></div><h3>Odbierasz</h3><p>Płacisz tylko za to, co uzgodniliśmy. Auto wraca sprawne, bez niespodzianek na rachunku.</p><span class="chip">bez dopisywania napraw</span></div>
+</div>
+<div class="stats rv"><div><b>4,9 ★</b><span>średnia ocen w Google</span></div><div><b>226</b><span>opinii kierowców</span></div><div><b>9 do 17</b><span>od poniedziałku do piątku</span></div><div><b>Marki</b><span>ul. 11 Listopada 28A</span></div></div>
 </div></section>
+<section style="padding-bottom:0"><div class="w"><div class="season rv"><div class="in"><span class="kick">Sezon na opony</span><h2>Zmieniasz koła?<br>Umów godzinę, nie kolejkę</h2><p>Wymiana, wyważanie i kontrola ciśnienia w jednym terminie. Zadzwoń, a dobierzemy godzinę, która Ci pasuje.</p><div class="btns"><a class="b b1" href="tel:508040834">Zarezerwuj termin</a><a class="b b2" href="https://www.google.com/maps/search/?api=1&query=WRG-CARS%20Marki">Wyznacz trasę</a></div></div><div class="pill"><b>od ręki</b>lub na umówioną godzinę</div></div></div></section>
 <section><div class="w why">
-<div class="img"><span>4,9 ★<small>226 opinii w Google</small></span></div>
+<div class="img rv"><span>4,9 ★<small>226 opinii w Google</small></span></div>
 <div><span class="kick">Dlaczego WRG-CARS</span><h2>Uczciwie, szybko,<br>bez dopisywania napraw</h2>
 <ul class="ticks">
 <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l4 4 10-10"/></svg><div><b>Uczciwa diagnoza</b><span>Zamiast drogiej wymiany czujników często wystarczy sprawdzenie ciśnienia.</span></div></li>
@@ -105,4 +139,9 @@ footer{background:#08121f;color:#8696aa;font-size:13.5px;padding:26px 0 100px}fo
 </div></div>
 <footer><div class="w"><span>© 2026 WRG-CARS Robert Waśniewski, Marki</span><span>Koncepcja strony: Zielona Marka</span></div></footer>
 <div class="mob"><a href="tel:508040834" style="background:var(--orange);color:#111">Zadzwoń</a><a href="#kontakt" style="background:var(--navy);color:#fff">Dojazd</a></div>
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*110+'ms';io.observe(el)});
+if(/[?&]static/.test(location.search)||!('IntersectionObserver' in window))document.querySelectorAll('.rv').forEach(el=>el.classList.add('on'));
+</script>
 </body></html>
