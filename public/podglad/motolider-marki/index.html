@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Motolider Marki | podgląd strony</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Oswald:wght@300;400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--y:#f5c400;--bg:#0a0a0b;--bg2:#111214;--line:rgba(255,255,255,.1);--mut:#9a9da3}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f2f0;font:16px/1.65 Inter,system-ui,sans-serif}
@@ -44,23 +44,56 @@ footer{border-top:1px solid var(--line);color:#6f7378;font-size:13px;padding:26p
 @media(max-width:900px){nav{display:none}.hero{min-height:680px;align-items:flex-end}.hero .ph{width:100%;right:0;opacity:.55;-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);mask-image:linear-gradient(180deg,#000 30%,transparent)}.hero .w{padding:0 0 60px}
 .svc,.split,.contact{grid-template-columns:1fr}.split .tx{padding:50px 22px}.split .ph{min-height:320px}section{padding:72px 0}
 .mob{display:flex;position:fixed;left:12px;right:12px;bottom:12px;gap:10px;z-index:9}.mob a{flex:1;text-align:center;padding:15px;font:600 13px Inter;letter-spacing:.14em;text-transform:uppercase}}
+
+.logo img{height:88px;display:block;filter:drop-shadow(0 0 14px rgba(245,196,0,.25))}
+h1,h2{font-family:Montserrat;font-weight:800;letter-spacing:.01em}h1{font-size:clamp(48px,6.6vw,96px);line-height:.98}h1 b,h2 b{font-weight:900;color:var(--y);text-shadow:0 0 30px rgba(245,196,0,.25)}
+.stars5{display:inline-flex;align-items:center;gap:12px;margin-bottom:18px;padding:8px 16px;border-radius:999px;border:1px solid rgba(245,196,0,.45);background:rgba(245,196,0,.07)}.stars5 i{font-style:normal;color:var(--y);letter-spacing:3px;text-shadow:0 0 10px rgba(245,196,0,.6)}.stars5 span{font:600 13px Inter;color:#f2f2f0}
+.callpill{display:inline-flex;align-items:center;gap:16px;padding:12px 26px 12px 12px;border-radius:18px;border:1.5px solid var(--y);background:linear-gradient(180deg,rgba(245,196,0,.08),rgba(0,0,0,.2));box-shadow:0 0 0 1px rgba(245,196,0,.15),0 0 30px rgba(245,196,0,.18);transition:transform .3s,box-shadow .3s}
+.callpill:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(245,196,0,.3),0 0 40px rgba(245,196,0,.35)}
+.callpill .ci{width:52px;height:52px;border-radius:50%;border:2px solid var(--y);color:var(--y);display:grid;place-items:center}
+.callpill b{display:block;font:800 20px/1.1 Montserrat;color:var(--y);text-transform:uppercase}.callpill small{display:block;font:600 15px Montserrat;color:#fff;letter-spacing:.06em;text-transform:uppercase}
+.callpill.sm{padding:6px 16px 6px 6px;border-radius:14px}.callpill.sm .ci{width:38px;height:38px}.callpill.sm b{font-size:16px}.callpill.sm small{font-size:10.5px;color:#cfd0d2}
+.icons{display:flex;gap:0;margin-top:48px;max-width:560px}.icons>div{flex:1;text-align:center;font:600 13px/1.35 Montserrat;text-transform:uppercase;letter-spacing:.04em;color:#e9e9e6;padding:0 14px;border-right:1px solid rgba(245,196,0,.28)}.icons>div:last-child{border-right:0}
+.ring{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;border:2px solid var(--y);color:var(--y);display:grid;place-items:center;box-shadow:0 0 22px rgba(245,196,0,.25),inset 0 0 18px rgba(245,196,0,.12);transition:transform .35s}.icons>div:hover .ring{transform:translateY(-4px) scale(1.04)}
+.klima{position:relative;overflow:hidden;padding:0;background:#060607;min-height:720px;display:flex;align-items:center}
+.kph{position:absolute;inset:0 0 0 38%;background:url(https://images.unsplash.com/photo-1796415413373-0c30e94eb300?w=1800&q=75&fm=jpg) center/cover;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%,9% 50%)}
+.kph:before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 60% 45%,rgba(40,140,255,.35),transparent 70%),linear-gradient(90deg,rgba(6,6,7,.75),rgba(6,6,7,.05) 40%);mix-blend-mode:normal}
+.kph:after{content:"";position:absolute;inset:0;border-left:2px solid var(--y);clip-path:inherit;box-shadow:inset 6px 0 24px rgba(245,196,0,.35)}
+.kph i{position:absolute;left:-10%;height:2px;width:120%;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(120,200,255,.0) 10%,rgba(120,200,255,.95) 50%,rgba(120,200,255,0) 90%);filter:drop-shadow(0 0 8px rgba(80,170,255,.9));animation:sw 5s ease-in-out infinite;opacity:.8}
+.kph .st1{top:38%;transform:rotate(-8deg)}.kph .st2{top:46%;transform:rotate(-5deg);animation-delay:1.2s}.kph .st3{top:54%;transform:rotate(-2deg);animation-delay:2.4s}
+@keyframes sw{0%{translate:-30% 0;opacity:0}40%{opacity:.9}100%{translate:30% 0;opacity:0}}
+.kin{position:relative;z-index:2;max-width:560px;padding:90px 0}
+.kh{font:800 clamp(48px,5.4vw,76px)/1 Montserrat;text-transform:uppercase;margin:14px 0 0}.kh small{display:block;font:600 clamp(22px,2.4vw,34px)/1.2 Montserrat;margin-top:8px}
+.kg{font:800 clamp(30px,3.4vw,46px)/1.05 Montserrat;text-transform:uppercase;color:var(--y);margin:34px 0 0;padding-top:30px;border-top:1px solid rgba(245,196,0,.4);text-shadow:0 0 24px rgba(245,196,0,.25)}.kg small{display:block;font:600 22px/1.3 Montserrat;color:#fff;margin-top:8px}
+.klima .icons{margin:38px 0 38px}
+.s{transition:transform .35s,box-shadow .35s,border-color .35s}.s:hover{transform:translateY(-6px);border-color:rgba(245,196,0,.5);box-shadow:0 0 30px rgba(245,196,0,.15)}
+.nums strong{text-shadow:0 0 24px rgba(245,196,0,.3)}
+@media(max-width:900px){.logo img{height:50px}.callpill.sm small{display:none}.kph{inset:0;clip-path:none;opacity:.35}.kph:after{display:none}.kin{padding:70px 0}.icons>div{padding:0 6px;font-size:11.5px}.ring{width:68px;height:68px}}
 </style>
 </head>
 <body>
 <div class="rib">Bezpłatna koncepcja strony przygotowana przez <a href="https://zielona-marka.pl">Zielona Marka</a> dla Motolider Marki. Podgląd poglądowy, niewidoczny w Google.</div>
 <div style="position:relative">
-<header><div class="w"><a class="logo" href="#">MOTO<b>LIDER</b></a><nav><a href="#uslugi">Usługi</a><a href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a></nav><a class="b" href="tel:797616763" style="padding:12px 20px">797 616 763</a></div></header>
+<header><div class="w"><a class="logo" href="#"><img src="logo.png" alt="Motolider"></a><nav><a href="#uslugi">Usługi</a><a href="#o-nas">O nas</a><a href="#kontakt">Kontakt</a></nav><a class="callpill sm" href="tel:797616763"><span class="ci"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span><span><b>797 616 763</b><small>umów wizytę</small></span></a></div></header>
 <section class="hero"><div class="ph"></div><div class="w">
-<div class="tag">Marki, ul. Kołłątaja 3</div>
+<div class="stars5"><i>★★★★★</i><span>4,9 w Google</span></div><div class="tag">Marki, ul. Kołłątaja 3</div>
 <h1>Wulkanizacja<br><b>na czas.</b></h1>
 <div class="under"></div>
 <p class="lead">Umawiasz godzinę i o tej godzinie zmieniamy opony. Ponad 20 lat doświadczenia, nowe maszyny i śruby dokręcane kluczem dynamometrycznym.</p>
 <a class="b f" href="tel:797616763">Zarezerwuj termin →</a>
-<div class="feat"><div><i>01</i>Prostowanie felg aluminiowych i stalowych</div><div><i>02</i>Geometria na nowym urządzeniu</div><div><i>03</i>Ciepła poczekalnia i przechowalnia opon</div></div>
+<div class="icons"><div><span class="ring"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v5.8M12 15.2V21M3 12h5.8M15.2 12H21"/></svg></span>Prostowanie<br>felg</div><div><span class="ring"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.4" fill="currentColor"/></svg></span>Geometria<br>kół</div><div><span class="ring"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>Przechowalnia<br>opon</div></div>
 </div></section></div>
 <section id="uslugi"><div class="w">
 <div class="lbl">Usługi</div><h2>Wszystko <b>wokół koła</b></h2>
 <div class="svc"><div class="s"><div class="sp" style="background-image:url(https://images.unsplash.com/photo-1785764684037-a8483f977ff7?w=800&q=70&fm=jpg)"></div><span>01</span><h3>Wymiana opon</h3><p>Sezonowa wymiana o umówionej godzinie. Bez stania w kolejce.</p></div><div class="s"><div class="sp" style="background-image:url(https://images.unsplash.com/photo-1645445522156-9ac06bc7a767?w=800&q=70&fm=jpg)"></div><span>02</span><h3>Naprawa przebić</h3><p>Szybka pomoc, także gdy złapiesz gumę pod koniec dnia.</p></div><div class="s"><div class="sp" style="background-image:url(https://images.unsplash.com/photo-1611633235555-45e252fe48c8?w=800&q=70&fm=jpg)"></div><span>03</span><h3>Prostowanie felg</h3><p>Felgi po spotkaniu z krawężnikiem wracają do formy.</p></div><div class="s"><div class="sp" style="background-image:url(https://images.unsplash.com/photo-1593699199342-59b40e08f0ac?w=800&q=70&fm=jpg)"></div><span>04</span><h3>Geometria</h3><p>Nowe urządzenie: auto nie ściąga, a opony zużywają się równo.</p></div><div class="s"><div class="sp" style="background-image:url(https://images.unsplash.com/photo-1760836395760-9831facb4754?w=800&q=70&fm=jpg)"></div><span>05</span><h3>Wyważanie</h3><p>Koniec z drganiem kierownicy przy wyższych prędkościach.</p></div><div class="s"><div class="sp" style="background-image:url(https://images.unsplash.com/photo-1730743676575-0438b5b54390?w=800&q=70&fm=jpg)"></div><span>06</span><h3>Przechowalnia opon</h3><p>Twój komplet czeka u nas bezpiecznie do kolejnego sezonu.</p></div></div></div></section>
+
+<section class="klima" id="klima"><div class="kph"><i class="st1"></i><i class="st2"></i><i class="st3"></i></div><div class="w"><div class="kin">
+<div class="lbl">Sezon na klimatyzację</div>
+<h2 class="kh">Komfort<small>w każdej podróży</small></h2>
+<h3 class="kg">Nabijanie klimatyzacji<small>w Twoim aucie ❄</small></h3>
+<div class="icons k3"><div><span class="ring"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M4 6.5l16 11M20 6.5l-16 11"/><path d="m9.5 3.5 2.5 2 2.5-2M9.5 20.5l2.5-2 2.5 2"/></svg></span>Nabijanie<br>klimatyzacji</div><div><span class="ring"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.4" fill="currentColor"/></svg></span>Kontrola<br>szczelności</div><div><span class="ring"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>Pewność<br>i bezpieczeństwo</div></div>
+<a class="callpill" href="tel:797616763"><span class="ci"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span><span><b>Umów wizytę już dziś</b><small>797 616 763</small></span></a>
+</div></div></section>
 <div class="split" id="o-nas"><div class="ph"></div><div class="tx">
 <div class="lbl">Dlaczego Motolider</div>
 <p class="q">Klienci wracają do nas od lat, bo <b>zaczynamy o umówionej godzinie</b> i traktujemy ich felgi jak własne.</p>
