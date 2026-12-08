@@ -24,6 +24,11 @@ function linkCount(text) {
   return (text.match(/https?:\/\/|www\./gi) ?? []).length;
 }
 
+// Boty wpisują "google" jako firmę i dodają ciąg przypadkowych liter.
+function looksLikeKeyboardMash(text) {
+  return text.split(/[^A-Za-z]+/).some(word => word.length >= 18 && !/^(https?|www)$/i.test(word));
+}
+
 function looksLikeRandomToken(value) {
   return /[A-Z]{7,}\d{3,}[A-Z]{3,}/.test(value) || /^[A-Z]{10,}$/.test(value.replace(/\s+/g, ""));
 }
@@ -33,6 +38,9 @@ export function looksLikeFormSpam({ name = "", email = "", company = "", message
   if (MESSENGER_PATTERNS.some(pattern => pattern.test(haystack))) return true;
   if (PROMO_PATTERNS.some(pattern => pattern.test(message)) && linkCount(haystack) > 0) return true;
   if (linkCount(message) >= 2) return true;
+  if (/telegra\.ph\//i.test(haystack)) return true;
+  if (company.trim().toLowerCase() === "google") return true;
+  if (looksLikeKeyboardMash(`${name}\n${message}`)) return true;
   if (looksLikeRandomToken(name) || looksLikeRandomToken(message)) return true;
   if (/[Ѐ-ӿ]/.test(haystack)) return true;
   if (/^no[._-]?reply[._-]?/i.test(email)) return true;

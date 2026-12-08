@@ -1,5 +1,6 @@
 "use client";
 
+import TurnstileField from "./TurnstileField";
 import Link from "./SafeLink";
 import { ContactEmailHelp } from "./EmailContact";
 import { useInquirySubmission, InquirySubmissionStatus } from "./useInquirySubmission";
@@ -26,6 +27,7 @@ export default function HomeContactForm() {
       </div>
     </details>
     <label className="zmh-privacy-check"><input required type="checkbox" name="consent" value="yes" /><span>Zapoznałem/-am się z <Link href="/polityka-prywatnosci">polityką prywatności</Link> i proszę o kontakt.</span></label>
+    <TurnstileField />
     <button className="zmh-pill" type="submit" disabled={submission.disabled}>{submission.label}</button>
     <InquirySubmissionStatus state={submission.state} />
     <ContactEmailHelp draft={draft} />

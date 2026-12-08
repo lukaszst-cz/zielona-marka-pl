@@ -39,3 +39,30 @@ test("zapytanie bez linków i bez komunikatorów przechodzi", () => {
     message: "Chciałbym odświeżyć stronę salonu i dodać formularz zapisu na wizytę.",
   }), false);
 });
+
+test("zgłoszenie z firmą google i ciągiem przypadkowych liter jest odrzucane", () => {
+  assert.equal(looksLikeFormSpam({
+    name: "Derrickamaws",
+    email: "example@mail.com",
+    company: "google",
+    message: "Usługa lub obszar: CRM i obsluga klientow\nBudżet: 6 000-12 000 zl\n\nJfeuwgduwefhw fuhefyugewfhqwyfuewu",
+  }), true);
+});
+
+test("reklama z linkiem telegra.ph jest odrzucana", () => {
+  assert.equal(looksLikeFormSpam({
+    name: "Charles",
+    email: "example@gmail.com",
+    company: "Firma",
+    message: "Read the news https://telegra.ph/Read-the-latest-news-11-29",
+  }), true);
+});
+
+test("długie polskie słowa z ogonkami nie są traktowane jak ciąg liter", () => {
+  assert.equal(looksLikeFormSpam({
+    name: "Ewa Zielińska",
+    email: "ewa@gabinet.pl",
+    company: "Gabinet Ewa",
+    message: "Potrzebuję strony z możliwością natychmiastowej rezerwacji i przypomnieniami dla pacjentów.",
+  }), false);
+});

@@ -7,6 +7,7 @@ import { sendSmtpInquiry } from "../../inquiry-smtp";
 import { inquiryFormEnabled } from "../../inquiry-config.mjs";
 import { sendInquiryNotification } from "../../inquiry-notification.mjs";
 import { looksLikeFormSpam } from "../../inquiry-spam.mjs";
+import { turnstileEnabled, verifyTurnstile } from "../../turnstile.mjs";
 
 type Payload = Record<string, unknown>;
 type NotificationEnv = {
@@ -15,6 +16,8 @@ type NotificationEnv = {
   INQUIRY_NOTIFICATION_TO?: string;
   INQUIRY_NOTIFICATION_FROM?: string;
   INQUIRY_FORM_ENABLED?: string;
+  TURNSTILE_SITE_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
   DB?: unknown;
 };
 
@@ -32,6 +35,7 @@ export async function GET() {
       notificationConfigured: Boolean(runtime.SMTP_PASSWORD || (runtime.RESEND_API_KEY && runtime.INQUIRY_NOTIFICATION_FROM && runtime.INQUIRY_NOTIFICATION_TO)),
       smtpConfigured: Boolean(runtime.SMTP_PASSWORD),
       activationConfigured: runtime.INQUIRY_FORM_ENABLED === "1",
+      turnstileSiteKey: turnstileEnabled(runtime) ? runtime.TURNSTILE_SITE_KEY : null,
     }, { headers: { "Cache-Control": "no-store, max-age=0", "X-Robots-Tag": "noindex" } });
   } catch {
     return Response.json({ enabled: false, databaseConfigured: false, notificationConfigured: false, activationConfigured: false }, { headers: { "Cache-Control": "no-store, max-age=0", "X-Robots-Tag": "noindex" } });
@@ -72,6 +76,13 @@ export async function POST(request: Request) {
       return wantsJson
         ? Response.json({ ok: true }, { status: 201, headers: { "Cache-Control": "no-store" } })
         : Response.redirect(new URL("/kontakt?wyslano=1", request.url), 303);
+    }
+
+    {
+      const { env } = await import("cloudflare:workers");
+      const runtime = env as unknown as NotificationEnv;
+      const human = await verifyTurnstile(runtime, payload["cf-turnstile-response"], request.headers.get("cf-connecting-ip"));
+      if (!human) return reply("Nie udało się potwierdzić, że formularz wysyła człowiek. Odśwież stronę i spróbuj ponownie albo napisz na kontakt@zielona-marka.pl.", 400);
     }
 
     const name = plain(payload.name);

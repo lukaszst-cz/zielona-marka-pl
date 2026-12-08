@@ -1,5 +1,6 @@
 "use client";
 
+import TurnstileField from "./TurnstileField";
 import { useEffect, useRef, useState } from "react";
 import Link from "./SafeLink";
 import "./assistant-contact.css";
@@ -55,6 +56,7 @@ export default function DemoAssistant() {
             <label>Telefon <span>(opcjonalnie)</span><input name="phone" type="tel" autoComplete="tel" /></label>
             <label className="assistant-form-wide">Co jest dziś największym problemem?<textarea name="message" rows={3} /></label>
             <label className="assistant-consent assistant-form-wide"><input type="checkbox" required name="consent" value="yes" /> <span>Akceptuję <Link href="/polityka-prywatnosci">politykę prywatności</Link> i proszę o kontakt.</span></label>
+            <TurnstileField />
             <button className="button assistant-form-wide" type="submit" disabled={submission.disabled} >{submission.label}<span>↗</span></button>
             <InquirySubmissionStatus state={submission.state} />
     <ContactEmailHelp draft={draft} />
