@@ -23,8 +23,8 @@ nav.main a{padding:15px 16px}nav.main a.on{background:rgba(255,255,255,.08);colo
 .br{background:var(--red);color:#fff}.br:hover{background:var(--red2)}.bw{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.55);color:#fff;backdrop-filter:blur(4px)}.bn{background:var(--navy);color:#fff}
 .hero{position:relative;min-height:640px;color:#fff;background:linear-gradient(90deg,rgba(11,26,51,.9) 0%,rgba(11,26,51,.62) 38%,rgba(11,26,51,0) 66%),url(img/siedziba.webp) center 55%/cover}
 .hero .w{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;min-height:640px;padding:60px 0}
-.eb{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase}.eb:before{content:"";width:34px;height:3px;background:var(--red)}
-h1{font:800 clamp(48px,6.4vw,86px)/1 'Plus Jakarta Sans';letter-spacing:-.03em;margin:20px 0 22px;text-shadow:0 2px 30px rgba(0,0,0,.25)}h1 span{color:#ff4a50}
+.eb{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase}.eb:before{content:none}
+h1{font:800 clamp(48px,6.4vw,86px)/1 'Plus Jakarta Sans';letter-spacing:-.03em;margin:20px 0 22px;text-shadow:0 2px 30px rgba(0,0,0,.25)}h1 span{color:var(--red)}
 .hero p{max-width:520px;font-size:18.5px;color:#e4eaf3;margin:0 0 32px}
 .bul{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:14px;font-weight:600;color:#dfe6f1}.bul span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:8px;transform:translateY(-1px)}
 .side{display:grid;gap:16px;justify-self:end;width:330px}
@@ -33,7 +33,7 @@ h1{font:800 clamp(48px,6.4vw,86px)/1 'Plus Jakarta Sans';letter-spacing:-.03em;m
 .proof{border-bottom:1px solid var(--line)}.proof .w{display:grid;grid-template-columns:repeat(4,1fr)}
 .proof div{display:flex;gap:14px;align-items:center;padding:24px 20px;border-right:1px solid var(--line)}.proof div:last-child{border:0}.proof svg{flex:none;color:var(--red)}.proof b{display:block;font-size:15px}.proof span{color:var(--mut);font-size:13px}
 section{padding:96px 0}h2{font:800 clamp(34px,4.2vw,54px)/1.05 'Plus Jakarta Sans';letter-spacing:-.03em;margin:12px 0 0}
-.k{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}.k:before{content:"";width:26px;height:3px;background:var(--red)}
+.k{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}.k:before{content:none}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px}.sh p{max-width:430px;color:var(--mut);margin:0}
 .chip{border:1.5px solid var(--line);border-radius:10px;padding:11px 18px;font-weight:700;font-size:14px;white-space:nowrap}
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -43,7 +43,7 @@ section{padding:96px 0}h2{font:800 clamp(34px,4.2vw,54px)/1.05 'Plus Jakarta San
 .cat .ar{position:absolute;right:18px;bottom:20px;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);display:grid;place-items:center}
 .cat div{position:relative;padding:22px}.cat h3{margin:0;font-size:21px;font-weight:800}.cat p{margin:2px 0 0;font-size:13.5px;color:#cfd8e6}
 .promo{display:grid;grid-template-columns:1fr 1fr;background:var(--navy);border-radius:20px;overflow:hidden;color:#fff;position:relative}
-.promo .tx{padding:56px;position:relative;z-index:1}.promo h2 span{color:#ff4a50}.promo p{color:#c3cfe0;max-width:420px}
+.promo .tx{padding:56px;position:relative;z-index:1}.promo h2 span{color:var(--red)}.promo p{color:#c3cfe0;max-width:420px}
 .promo .ph{background:url(img/tir-koncepcja.webp) center/cover;min-height:380px;border-left:6px solid var(--red)}
 .promo .pct{position:absolute;left:44%;bottom:-40px;font:800 220px/1 'Plus Jakarta Sans';color:rgba(255,255,255,.04)}
 .calc{background:var(--bg)}.cg{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center}
@@ -140,7 +140,7 @@ footer{background:#071227;color:#7f8fa8;font-size:13.5px;padding:24px 0 100px}fo
 <a class="b br" href="#" style="width:100%;justify-content:center">Wyślij zapytanie →</a></div>
 </div></section>
 
-<section id="tartak"><div class="w"><div class="wood rv"><div class="ph"></div><div class="tx"><span class="k" style="color:#ff6a6f">Własny tartak</span><h2>Prawdziwe drewno.<br>Własne zaplecze.</h2><p>Drewno sosnowe z własnego tartaku: tarcica, kantówki, łaty, kontrłaty i więźby dachowe na wymiar. Struganie, docinanie i impregnacja na miejscu.</p><a class="b br" href="#wycena" style="margin-top:14px">Wyceń drewno →</a></div></div></div></section>
+<section id="tartak"><div class="w"><div class="wood rv"><div class="ph"></div><div class="tx"><span class="k" style="color:var(--red)">Własny tartak</span><h2>Prawdziwe drewno.<br>Własne zaplecze.</h2><p>Drewno sosnowe z własnego tartaku: tarcica, kantówki, łaty, kontrłaty i więźby dachowe na wymiar. Struganie, docinanie i impregnacja na miejscu.</p><a class="b br" href="#wycena" style="margin-top:14px">Wyceń drewno →</a></div></div></div></section>
 
 <section id="transport" style="padding-top:0"><div class="w">
 <div class="sh rv"><div><span class="k">Transport</span><h2>Dowozimy na Twoją budowę.</h2></div><p>Własne auta, w tym z dźwigiem HDS. Zamawiasz komplet na etap budowy i dostajesz go w jednym kursie.</p></div>
@@ -159,7 +159,7 @@ footer{background:#071227;color:#7f8fa8;font-size:13.5px;padding:24px 0 100px}fo
 </div></section>
 
 <div class="ct" id="kontakt"><div class="w">
-<div class="rv"><span class="k" style="color:#ff6a6f">Kontakt</span><h2>Zapraszamy na plac.</h2><p>SMB Jędrzejuk Sp. j.<br>ul. Piłsudskiego 146, 05-270 Marki<br>biuro@smbmarki.pl</p>
+<div class="rv"><span class="k" style="color:var(--red)">Kontakt</span><h2>Zapraszamy na plac.</h2><p>SMB Jędrzejuk Sp. j.<br>ul. Piłsudskiego 146, 05-270 Marki<br>biuro@smbmarki.pl</p>
 <div style="margin-top:24px"><a class="b br" href="tel:227813650">22 781 36 50</a> <a class="b bw" href="https://www.google.com/maps/search/?api=1&query=SMB%20J%C4%99drzejuk%20Marki" style="margin-left:6px">Wyznacz trasę</a></div></div>
 <div class="hours rv"><div><span>Od poniedziałku do piątku</span><b>7:00 do 17:00</b></div><div><span>Biuro</span><b>22 781 36 50</b></div><div><span>Biuro</span><b>22 771 41 32</b></div><div><span>E-mail</span><b>biuro@smbmarki.pl</b></div></div>
 </div></div>
