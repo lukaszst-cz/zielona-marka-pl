@@ -17,3 +17,7 @@
   Content-Type: application/pdf
   Content-Disposition: inline
   Cache-Control: public, max-age=3600
+
+/podglad/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=600

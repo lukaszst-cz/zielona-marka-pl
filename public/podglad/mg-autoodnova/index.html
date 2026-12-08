@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MG AutoOdnova Ząbki | podgląd strony</title>
+<style>
+:root { --bg:#f2f4f4; --ink:#0e1213; --muted:#58615f; --card:#ffffff; --line:#dfe4e3; --accent:#2ec4b6; --accent-ink:#04201d; --hero:#0b0d0e; --hero-ink:#eef3f2; --accent-strong:#13867b; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+.wrap { width:min(1120px, 100% - 40px); margin:0 auto; }
+.ribbon { background:#163a24; color:#e8f3ea; font:13px/1.45 system-ui, sans-serif; padding:9px 0; text-align:center; }
+.ribbon a { color:#b6e3bf; }
+header.top { position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--hero) 92%, transparent); backdrop-filter:blur(10px); color:var(--hero-ink); border-bottom:1px solid color-mix(in srgb, var(--hero-ink) 12%, transparent); }
+.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:66px; }
+.brand { font:700 20px/1.1 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; letter-spacing:.01em; text-decoration:none; }
+.brand small { display:block; font:500 11px/1.3 system-ui, sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.7; margin-top:3px; }
+nav.links { display:flex; gap:22px; font-size:15px; }
+nav.links a { text-decoration:none; opacity:.85; }
+nav.links a:hover { opacity:1; }
+.btn { display:inline-flex; align-items:center; gap:9px; padding:13px 20px; border-radius:6px; background:var(--accent); color:var(--accent-ink); font-weight:650; text-decoration:none; border:0; white-space:nowrap; }
+.btn.ghost { background:transparent; color:inherit; box-shadow:inset 0 0 0 1.5px currentColor; }
+.hero { background:var(--hero); color:var(--hero-ink); position:relative; overflow:hidden; }
+.hero::after { content:""; position:absolute; inset:auto -10% -45% 35%; height:120%; background:radial-gradient(closest-side, rgba(46,196,182,.22), transparent 70%); pointer-events:none; }
+.hero .wrap { position:relative; z-index:1; display:grid; grid-template-columns:1.25fr .9fr; gap:48px; align-items:center; padding:84px 0 96px; }
+.eyebrow { display:inline-flex; align-items:center; gap:8px; font:600 13px/1 system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-strong); }
+.hero .eyebrow, .contact-card .eyebrow { color:var(--accent); }
+h1 { font:750 clamp(38px, 5.6vw, 66px)/1.04 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; letter-spacing:-.02em; margin:18px 0 20px; }
+.lead { font-size:19px; max-width:560px; opacity:.86; margin:0 0 30px; }
+.cta { display:flex; flex-wrap:wrap; gap:12px; }
+.facts { display:grid; gap:14px; }
+.fact { background:color-mix(in srgb, var(--hero-ink) 7%, transparent); border:1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent); border-radius:10px; padding:20px 22px; display:flex; gap:16px; align-items:center; }
+.fact b { display:block; font:700 26px/1.1 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; }
+.fact span { font-size:14px; opacity:.75; }
+.fact .ic { color:var(--accent); flex:none; }
+.stars { color:var(--accent); letter-spacing:2px; }
+section { padding:88px 0; }
+.head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:38px; }
+h2 { font:700 clamp(30px, 3.6vw, 44px)/1.1 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; letter-spacing:-.015em; margin:10px 0 0; max-width:640px; }
+.head p { max-width:400px; color:var(--muted); margin:0; }
+.grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:28px; }
+.card .ic { width:52px; height:52px; display:grid; place-items:center; border-radius:6px; background:color-mix(in srgb, var(--accent) 16%, transparent); color:var(--accent-strong, var(--accent)); margin-bottom:18px; }
+.card h3 { margin:0 0 8px; font:650 19px/1.3 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; }
+.card p { margin:0; color:var(--muted); font-size:15.5px; }
+.band { background:var(--card); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; counter-reset:s; }
+.step { padding-top:22px; border-top:2px solid var(--accent-strong); }
+.step::before { counter-increment:s; content:"0" counter(s); font:700 14px/1 system-ui, sans-serif; color:var(--accent-strong); letter-spacing:.1em; }
+.step h3 { font:650 20px/1.3 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; margin:12px 0 8px; }
+.step p { margin:0; color:var(--muted); }
+.reviews { display:grid; grid-template-columns:.9fr 1.1fr; gap:40px; align-items:center; }
+.score { font:700 96px/1 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; letter-spacing:-.04em; }
+.score small { font-size:28px; opacity:.5; }
+.themes { display:grid; gap:12px; }
+.theme { display:flex; gap:14px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; }
+.theme .ic { color:var(--accent-strong); flex:none; margin-top:2px; }
+.theme p { margin:0; }
+.note { font-size:13px; color:var(--muted); margin-top:14px; }
+.visit { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.hours { width:100%; border-collapse:collapse; font-size:15.5px; }
+.hours td { padding:11px 0; border-bottom:1px dashed var(--line); }
+.hours td:last-child { text-align:right; font-weight:600; }
+.contact-card { background:var(--hero); color:var(--hero-ink); border-radius:10px; padding:34px; display:flex; flex-direction:column; gap:18px; }
+.contact-card .row { display:flex; gap:14px; align-items:flex-start; }
+.contact-card .row .ic { color:var(--accent); flex:none; margin-top:2px; }
+.contact-card a { text-decoration:none; }
+.big { font:700 28px/1.2 'Helvetica Neue', 'Segoe UI', Roboto, system-ui, sans-serif; }
+footer { padding:36px 0 110px; color:var(--muted); font-size:14px; }
+footer .wrap { display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:26px; }
+.callbar { display:none; }
+@media (max-width: 900px) {
+  nav.links { display:none; }
+  .hero .wrap, .reviews, .visit { grid-template-columns:1fr; }
+  .hero .wrap { padding:56px 0 64px; gap:32px; }
+  .grid, .steps { grid-template-columns:1fr; }
+  section { padding:64px 0; }
+  .head { display:block; }
+  .head p { margin-top:12px; }
+  .top .btn { display:none; }
+  .callbar { display:flex; position:fixed; left:12px; right:12px; bottom:12px; z-index:30; gap:10px; }
+  .callbar .btn { flex:1; justify-content:center; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+  .callbar .btn.ghost { background:var(--hero); color:var(--hero-ink); box-shadow:0 10px 30px rgba(0,0,0,.25); }
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Podgląd koncepcji przygotowany przez <a href="https://zielona-marka.pl" target="_blank" rel="noopener">Zielona Marka</a> dla MG AutoOdnova. To nie jest oficjalna strona firmy i nie jest widoczna w Google.</div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#start">MG <span style="color:var(--accent)">AutoOdnova</span><small>Detailing · Powłoki · Tapicerka</small></a>
+  <nav class="links"><a href="#uslugi">Usługi</a><a href="#jak">Jak pracujemy</a><a href="#opinie">Opinie</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="btn" href="tel:723376807"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> 723 376 807</a>
+</div></header>
+<main id="start">
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Ząbki, ul. Szwoleżerów 120A</span>
+    <h1>Twoje auto znów<br>wygląda jak nowe.</h1>
+    <p class="lead">Korekta i ochrona lakieru, powłoki ceramiczne, folie PPF, pranie tapicerki i czyszczenie wnętrz. Każdy etap omawiamy na bieżąco, a po odbiorze mówimy, jak dbać o efekt.</p>
+    <div class="cta"><a class="btn" href="tel:723376807"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> Zadzwoń i umów auto</a><a class="btn ghost" href="#uslugi">Zobacz zakres prac</a></div>
+  </div>
+  <div class="facts">
+    <div class="fact"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><div><b>5,0 <span class="stars">★★★★★</span></b><span>70 opinii w Google</span></div></div>
+    <div class="fact"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Pon.-sob.</b><span>W tygodniu do 19:00</span></div></div>
+    <div class="fact"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Szwoleżerów 120A</b><span>Ząbki</span></div></div>
+  </div>
+</div></section>
+
+<section id="uslugi"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Usługi</span><h2>Detailing z dbałością o najmniejszy szczegół</h2></div><p>Pracujemy na sprawdzonych preparatach i nie spieszymy się tam, gdzie liczy się efekt.</p></div>
+  <div class="grid"><article class="card"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg></div><h3>Korekta lakieru</h3><p>Usuwanie rys i hologramów, przywrócenie głębi i połysku lakieru.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Powłoki ceramiczne</h3><p>Długotrwała ochrona lakieru i łatwiejsze mycie na co dzień.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></div><h3>Folia PPF</h3><p>Ochrona miejsc narażonych na zarysowania: wnęki klamek, listwy piano black, zderzaki.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/></svg></div><h3>Pranie tapicerki</h3><p>Usuwanie plam i nieprzyjemnych zapachów z foteli i podsufitki.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4l6 6-8.5 8.5a3 3 0 0 1-4.2 0l-1.8-1.8a3 3 0 0 1 0-4.2z"/><path d="M4 20c1.5-.2 2.5-1 3-2"/></svg></div><h3>Czyszczenie wnętrza</h3><p>Kompleksowe odświeżenie kabiny, także po zakupie auta używanego.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><h3>Zaprawki lakiernicze</h3><p>Punktowe naprawy odprysków i drobnych uszkodzeń lakieru.</p></article></div>
+</div></section>
+
+<section class="band" id="jak"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Jak pracujemy</span><h2>Wiesz, co dzieje się z Twoim autem</h2></div></div>
+  <div class="steps"><div class="step"><h3>Oględziny i wycena</h3><p>Oglądamy auto, proponujemy zakres i podajemy cenę przed rozpoczęciem pracy.</p></div><div class="step"><h3>Praca z bieżącym kontaktem</h3><p>Informujemy o postępach i konsultujemy każdą decyzję po drodze.</p></div><div class="step"><h3>Odbiór z instrukcją</h3><p>Pokazujemy efekt i doradzamy, jak dbać o lakier i powłokę.</p></div></div>
+</div></section>
+
+<section id="opinie"><div class="wrap reviews">
+  <div><span class="eyebrow">Opinie klientów</span><div class="score">5,0<small> / 5</small></div><p style="color:var(--muted);margin:8px 0 0">Na podstawie 70 opinii w Google. Na gotowej stronie tutaj pojawią się prawdziwe opinie, pobierane i aktualizowane automatycznie.</p></div>
+  <div class="themes"><div class="theme"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg></span><p>Efekt jak w nowym aucie, także w kilkuletnich samochodach.</p></div><div class="theme"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><p>Świetny kontakt: każdy etap pracy omawiany na bieżąco.</p></div><div class="theme"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><p>Dokładność i dbałość o najmniejsze detale.</p></div><div class="theme"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><p>Praktyczne wskazówki, jak dbać o powłokę ceramiczną po odbiorze.</p></div><p class="note">Powyżej: tematy, które klienci najczęściej wymieniają w opiniach, opisane naszymi słowami.</p></div>
+</div></section>
+
+<section class="band" id="kontakt"><div class="wrap visit">
+  <div><span class="eyebrow">Godziny otwarcia</span><h2 style="margin-bottom:22px">Kiedy możesz zostawić auto</h2>
+    <table class="hours"><tr><td>Poniedziałek</td><td>8:00-19:00</td></tr><tr><td>Wtorek</td><td>8:00-19:00</td></tr><tr><td>Środa</td><td>8:00-19:00</td></tr><tr><td>Czwartek</td><td>8:00-19:00</td></tr><tr><td>Piątek</td><td>8:00-19:00</td></tr><tr><td>Sobota</td><td>9:00-15:00</td></tr><tr><td>Niedziela</td><td>nieczynne</td></tr></table>
+    <p class="note">Godziny według wizytówki Google. Na stronie można je zmieniać samodzielnie, także na święta.</p>
+  </div>
+  <div class="contact-card">
+    <span class="eyebrow">Kontakt</span>
+    <div class="row"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><a class="big" href="tel:723376807">723 376 807</a><div style="opacity:.75">Pon.-pt. 8:00-19:00, sob. 9:00-15:00</div></div></div>
+    
+    <div class="row"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>ul. Szwoleżerów 120A, 05-091 Ząbki</b><div><a href="https://www.google.com/maps/search/?api=1&amp;query=MG%20AutoOdnova%20Z%C4%85bki&amp;query_place_id=ChIJn78iN0PPHkcRw_uY05Ke8tw" target="_blank" rel="noopener" style="text-decoration:underline">Wyznacz trasę w Mapach Google</a></div></div></div>
+    <a class="btn" href="tel:723376807" style="align-self:flex-start">Zadzwoń i umów auto</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 MG AutoOdnova Mariusz Gołębiewski, Ząbki</span><span>Koncepcja: <a href="https://zielona-marka.pl" target="_blank" rel="noopener">Zielona Marka</a>, Marki</span></div></footer>
+<div class="callbar"><a class="btn" href="tel:723376807"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> Zadzwoń</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=MG%20AutoOdnova%20Z%C4%85bki&amp;query_place_id=ChIJn78iN0PPHkcRw_uY05Ke8tw" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Dojazd</a></div>
+</body>
+</html>

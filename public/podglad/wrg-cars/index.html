@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>WRG-CARS Marki | podgląd strony</title>
+<style>
+:root { --bg:#f3f3f0; --ink:#16181b; --muted:#5c6168; --card:#ffffff; --line:#e2e2dc; --accent:#ff7a1a; --accent-ink:#16181b; --hero:#15181c; --hero-ink:#f4f4f1; --accent-strong:#d95f00; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+.wrap { width:min(1120px, 100% - 40px); margin:0 auto; }
+.ribbon { background:#163a24; color:#e8f3ea; font:13px/1.45 system-ui, sans-serif; padding:9px 0; text-align:center; }
+.ribbon a { color:#b6e3bf; }
+header.top { position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--hero) 92%, transparent); backdrop-filter:blur(10px); color:var(--hero-ink); border-bottom:1px solid color-mix(in srgb, var(--hero-ink) 12%, transparent); }
+.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:66px; }
+.brand { font:700 20px/1.1 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', system-ui, sans-serif; letter-spacing:.02em; text-decoration:none; }
+.brand small { display:block; font:500 11px/1.3 system-ui, sans-serif; letter-spacing:.14em; text-transform:uppercase; opacity:.7; margin-top:3px; }
+nav.links { display:flex; gap:22px; font-size:15px; }
+nav.links a { text-decoration:none; opacity:.85; }
+nav.links a:hover { opacity:1; }
+.btn { display:inline-flex; align-items:center; gap:9px; padding:13px 20px; border-radius:8px; background:var(--accent); color:var(--accent-ink); font-weight:650; text-decoration:none; border:0; white-space:nowrap; }
+.btn.ghost { background:transparent; color:inherit; box-shadow:inset 0 0 0 1.5px currentColor; }
+.hero { background:var(--hero); color:var(--hero-ink); position:relative; overflow:hidden; }
+.hero::after { content:""; position:absolute; inset:auto -10% -45% 35%; height:120%; background:radial-gradient(closest-side, rgba(255,122,26,.22), transparent 70%); pointer-events:none; }
+.hero .wrap { position:relative; z-index:1; display:grid; grid-template-columns:1.25fr .9fr; gap:48px; align-items:center; padding:84px 0 96px; }
+.eyebrow { display:inline-flex; align-items:center; gap:8px; font:600 13px/1 system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-strong); }
+.hero .eyebrow, .contact-card .eyebrow { color:var(--accent); }
+h1 { font:800 clamp(38px, 5.6vw, 66px)/1.04 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', system-ui, sans-serif; letter-spacing:-.02em; margin:18px 0 20px; }
+.lead { font-size:19px; max-width:560px; opacity:.86; margin:0 0 30px; }
+.cta { display:flex; flex-wrap:wrap; gap:12px; }
+.facts { display:grid; gap:14px; }
+.fact { background:color-mix(in srgb, var(--hero-ink) 7%, transparent); border:1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent); border-radius:12px; padding:20px 22px; display:flex; gap:16px; align-items:center; }
+.fact b { display:block; font:700 26px/1.1 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', system-ui, sans-serif; }
+.fact span { font-size:14px; opacity:.75; }
+.fact .ic { color:var(--accent); flex:none; }
+.stars { color:var(--accent); letter-spacing:2px; }
+section { padding:88px 0; }
+.head { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:38px; }
+h2 { font:800 clamp(30px, 3.6vw, 44px)/1.1 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', system-ui, sans-serif; letter-spacing:-.015em; margin:10px 0 0; max-width:640px; }
+.head p { max-width:400px; color:var(--muted); margin:0; }
+.grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:28px; }
+.card .ic { width:52px; height:52px; display:grid; place-items:center; border-radius:8px; background:color-mix(in srgb, var(--accent) 16%, transparent); color:var(--accent-strong, var(--accent)); margin-bottom:18px; }
+.card h3 { margin:0 0 8px; font:650 19px/1.3 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', system-ui, sans-serif; }
+.card p { margin:0; color:var(--muted); font-size:15.5px; }
+.band { background:var(--card); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; counter-reset:s; }
+.step { padding-top:22px; border-top:2px solid var(--accent-strong); }
+.step::before { counter-increment:s; content:"0" counter(s); font:700 14px/1 system-ui, sans-serif; color:var(--accent-strong); letter-spacing:.1em; }
+.step h3 { font:650 20px/1.3 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', system-ui, sans-serif; margin:12px 0 8px; }
+.step p { margin:0; color:var(--muted); }
+.reviews { display:grid; grid-template-columns:.9fr 1.1fr; gap:40px; align-items:center; }
+.score { font:700 96px/1 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', system-ui, sans-serif; letter-spacing:-.04em; }
+.score small { font-size:28px; opacity:.5; }
+.themes { display:grid; gap:12px; }
+.theme { display:flex; gap:14px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+.theme .ic { color:var(--accent-strong); flex:none; margin-top:2px; }
+.theme p { margin:0; }
+.note { font-size:13px; color:var(--muted); margin-top:14px; }
+.visit { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.hours { width:100%; border-collapse:collapse; font-size:15.5px; }
+.hours td { padding:11px 0; border-bottom:1px dashed var(--line); }
+.hours td:last-child { text-align:right; font-weight:600; }
+.contact-card { background:var(--hero); color:var(--hero-ink); border-radius:12px; padding:34px; display:flex; flex-direction:column; gap:18px; }
+.contact-card .row { display:flex; gap:14px; align-items:flex-start; }
+.contact-card .row .ic { color:var(--accent); flex:none; margin-top:2px; }
+.contact-card a { text-decoration:none; }
+.big { font:700 28px/1.2 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', system-ui, sans-serif; }
+footer { padding:36px 0 110px; color:var(--muted); font-size:14px; }
+footer .wrap { display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:26px; }
+.callbar { display:none; }
+@media (max-width: 900px) {
+  nav.links { display:none; }
+  .hero .wrap, .reviews, .visit { grid-template-columns:1fr; }
+  .hero .wrap { padding:56px 0 64px; gap:32px; }
+  .grid, .steps { grid-template-columns:1fr; }
+  section { padding:64px 0; }
+  .head { display:block; }
+  .head p { margin-top:12px; }
+  .top .btn { display:none; }
+  .callbar { display:flex; position:fixed; left:12px; right:12px; bottom:12px; z-index:30; gap:10px; }
+  .callbar .btn { flex:1; justify-content:center; box-shadow:0 10px 30px rgba(0,0,0,.25); }
+  .callbar .btn.ghost { background:var(--hero); color:var(--hero-ink); box-shadow:0 10px 30px rgba(0,0,0,.25); }
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Podgląd koncepcji przygotowany przez <a href="https://zielona-marka.pl" target="_blank" rel="noopener">Zielona Marka</a> dla WRG-CARS. To nie jest oficjalna strona firmy i nie jest widoczna w Google.</div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#start">WRG<span style="color:var(--accent)">·</span>CARS<small>Wulkanizacja · Klimatyzacja · Mechanika</small></a>
+  <nav class="links"><a href="#uslugi">Usługi</a><a href="#jak">Jak pracujemy</a><a href="#opinie">Opinie</a><a href="#kontakt">Kontakt</a></nav>
+  <a class="btn" href="tel:508040834"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> 508 040 834</a>
+</div></header>
+<main id="start">
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Marki, ul. 11 Listopada 28A</span>
+    <h1>Opony, klima i mechanika.<br>Bez kolejek i bez zbędnych napraw.</h1>
+    <p class="lead">Wymiana i naprawa opon, serwis klimatyzacji, wymiana oleju, hamulców i bieżąca mechanika. Najpierw sprawdzamy, co naprawdę jest do zrobienia, potem mówimy, ile to kosztuje.</p>
+    <div class="cta"><a class="btn" href="tel:508040834"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> Zadzwoń i umów termin</a><a class="btn ghost" href="#uslugi">Zobacz usługi</a></div>
+  </div>
+  <div class="facts">
+    <div class="fact"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><div><b>4,9 <span class="stars">★★★★★</span></b><span>226 opinii w Google</span></div></div>
+    <div class="fact"><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Pon.-pt. 9-17</b><span>Sobota i niedziela nieczynne</span></div></div>
+    <div class="fact"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>11 Listopada 28A</b><span>Marki, blisko centrum</span></div></div>
+  </div>
+</div></section>
+
+<section id="uslugi"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Usługi</span><h2>Wszystko, z czym przyjeżdżają kierowcy z Marek</h2></div><p>Krótkie terminy i jasne ceny. Przy dłuższych naprawach informujemy o kosztach przed rozpoczęciem pracy.</p></div>
+  <div class="grid"><article class="card"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/></svg></div><h3>Wymiana i naprawa opon</h3><p>Sezonowa wymiana kół, wyważanie, naprawa przebitych opon i montaż nowego ogumienia.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.2"/></svg></div><h3>Czujniki ciśnienia TPMS</h3><p>Diagnostyka kontrolki ciśnienia. Często wystarczy kontrola i dopompowanie, bez wymiany czujników.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5L4.9 17.5"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/></svg></div><h3>Serwis klimatyzacji</h3><p>Napełnianie, odgrzybianie i sprawdzenie szczelności, żeby latem w aucie dało się jechać.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.5 4.5 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.5-6.5 6-11z"/></svg></div><h3>Wymiana oleju i filtrów</h3><p>Ekspresowa wymiana, także na oleju i filtrze przywiezionym przez klienta.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v3M20 12h-3M12 20v-3M4 12h3"/></svg></div><h3>Hamulce</h3><p>Wymiana klocków i tarcz, kontrola płynu i układu hamulcowego.</p></article><article class="card"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><h3>Mechanika bieżąca</h3><p>Zawieszenie, rozrząd, przeglądy przed trasą i drobne naprawy od ręki.</p></article></div>
+</div></section>
+
+<section class="band" id="jak"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Jak pracujemy</span><h2>Prosto, od telefonu do odbioru auta</h2></div></div>
+  <div class="steps"><div class="step"><h3>Dzwonisz albo podjeżdżasz</h3><p>Ustalamy termin. Przy prostych usługach, jak wymiana oleju, często bez czekania.</p></div><div class="step"><h3>Sprawdzamy i wyceniamy</h3><p>Mówimy wprost, co jest do zrobienia, a co może poczekać. Bez dopisywania napraw na zapas.</p></div><div class="step"><h3>Odbierasz sprawne auto</h3><p>Płacisz za to, co uzgodniliśmy. Dostajesz informację, kiedy warto przyjechać ponownie.</p></div></div>
+</div></section>
+
+<section id="opinie"><div class="wrap reviews">
+  <div><span class="eyebrow">Opinie klientów</span><div class="score">4,9<small> / 5</small></div><p style="color:var(--muted);margin:8px 0 0">Na podstawie 226 opinii w Google. Na gotowej stronie tutaj pojawią się prawdziwe opinie, pobierane i aktualizowane automatycznie.</p></div>
+  <div class="themes"><div class="theme"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><p>Uczciwa diagnoza: zamiast drogiej wymiany czujników często wystarczy sprawdzenie ciśnienia.</p></div><div class="theme"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><p>Szybka obsługa, także wymiana oleju i opon bez długiego czekania w kolejce.</p></div><div class="theme"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span><p>Uprzejma obsługa i rzeczowa rozmowa o tym, co jest do zrobienia.</p></div><div class="theme"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><p>Rozsądne ceny za wymianę i wyważanie kół.</p></div><p class="note">Powyżej: tematy, które klienci najczęściej wymieniają w opiniach, opisane naszymi słowami.</p></div>
+</div></section>
+
+<section class="band" id="kontakt"><div class="wrap visit">
+  <div><span class="eyebrow">Godziny otwarcia</span><h2 style="margin-bottom:22px">Kiedy można przyjechać</h2>
+    <table class="hours"><tr><td>Poniedziałek</td><td>9:00-17:00</td></tr><tr><td>Wtorek</td><td>9:00-17:00</td></tr><tr><td>Środa</td><td>9:00-17:00</td></tr><tr><td>Czwartek</td><td>9:00-17:00</td></tr><tr><td>Piątek</td><td>9:00-17:00</td></tr><tr><td>Sobota</td><td>nieczynne</td></tr><tr><td>Niedziela</td><td>nieczynne</td></tr></table>
+    <p class="note">Godziny według wizytówki Google. Na stronie można je zmieniać samodzielnie, także na święta.</p>
+  </div>
+  <div class="contact-card">
+    <span class="eyebrow">Kontakt</span>
+    <div class="row"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><a class="big" href="tel:508040834">508 040 834</a><div style="opacity:.75">Pon.-pt. 9:00-17:00</div></div></div>
+    <div class="row"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></span><div><b>wrgcars@gmail.com</b><div style="opacity:.75">Odpowiadamy w dni robocze</div></div></div>
+    <div class="row"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>ul. 11 Listopada 28A, 05-270 Marki</b><div><a href="https://www.google.com/maps/search/?api=1&amp;query=WRG-CARS%20Marki&amp;query_place_id=ChIJG2Li2hHPHkcRFVZzzMqZ74E" target="_blank" rel="noopener" style="text-decoration:underline">Wyznacz trasę w Mapach Google</a></div></div></div>
+    <a class="btn" href="tel:508040834" style="align-self:flex-start">Zadzwoń i umów termin</a>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 WRG-CARS Robert Waśniewski, Marki</span><span>Koncepcja: <a href="https://zielona-marka.pl" target="_blank" rel="noopener">Zielona Marka</a>, Marki</span></div></footer>
+<div class="callbar"><a class="btn" href="tel:508040834"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> Zadzwoń</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=WRG-CARS%20Marki&amp;query_place_id=ChIJG2Li2hHPHkcRFVZzzMqZ74E" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Dojazd</a></div>
+</body>
+</html>
