@@ -44,7 +44,7 @@ nav.main a{padding:15px 16px}nav.main a.on{background:rgba(255,255,255,.1);color
 .deps{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-top:-84px;position:relative;z-index:2}
 .dep{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(5,15,35,.18);border:2px solid transparent;cursor:pointer;text-align:left;padding:0;transition:transform .25s,border-color .25s}
 .dep:hover{transform:translateY(-4px)}.dep.on{border-color:var(--red)}
-.dep .im{height:78px;background-size:cover;background-position:center;position:relative}
+.dep .im{display:block;height:78px;background-size:cover;background-position:center;position:relative}
 .dep .im:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,26,51,.5),transparent)}
 .dep div{padding:10px 12px 12px}.dep b{display:block;font-size:13.5px;line-height:1.2}.dep small{color:var(--mut);font-size:12px}
 .dep.all .im{background:linear-gradient(135deg,var(--red),#9e1218);display:grid;place-items:center;color:#fff;font-weight:800;font-size:26px}.dep.all .im:after{content:none}
