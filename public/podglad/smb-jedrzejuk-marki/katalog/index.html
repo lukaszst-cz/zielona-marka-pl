@@ -80,7 +80,7 @@ nav.main a{padding:15px 16px}nav.main a.on{background:rgba(255,255,255,.1);color
 .qty button{border:0;background:var(--bg);width:32px;height:40px;cursor:pointer;font-weight:800;font-size:16px}.qty input{width:44px;border:0;text-align:center;font-weight:800;height:40px;outline:0}
 .qty span{font-size:12px;color:var(--mut);padding:0 8px 0 0}
 .add{flex:1;border:0;border-radius:10px;height:43px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;cursor:pointer;transition:background .2s}.add:hover{background:var(--red)}.add.ok{background:var(--green)}
-.price{font-size:12.5px;color:var(--mut);margin:-6px 0 12px;display:flex;gap:6px;align-items:center}.price b{color:var(--ink)}
+.price{font-size:12.5px;color:var(--mut);margin:-6px 0 12px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.price b{color:var(--ink)}
 .empty{grid-column:1/-1;background:#fff;border:1px dashed var(--line);border-radius:18px;padding:40px;text-align:center;color:var(--mut)}
 
 /* pas z kalkulatorem */
@@ -92,8 +92,8 @@ nav.main a{padding:15px 16px}nav.main a.on{background:rgba(255,255,255,.1);color
 
 /* szuflada listy */
 .ov{position:fixed;inset:0;background:rgba(5,12,28,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}.ov.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:#fff;z-index:60;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 60px rgba(0,0,0,.25)}
-.drawer.on{transform:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:#fff;z-index:60;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;visibility:hidden}
+.drawer.on{transform:none;visibility:visible;box-shadow:-30px 0 60px rgba(0,0,0,.25)}
 .dh{padding:22px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.dh h3{margin:0;font-size:21px}.dh button{margin-left:auto;border:0;background:var(--bg);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px}
 .db{flex:1;overflow:auto;padding:16px 24px}
 .li{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -130,12 +130,12 @@ footer{background:#071227;color:#7f8fa8;font-size:13.5px;padding:24px 0}footer .
 .khead{padding:24px 0 100px}.khead:after{display:none}.steps span{font-size:13px}
 .deps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:-70px;padding-bottom:6px;margin-right:-20px;padding-right:20px}.dep{flex:0 0 132px;scroll-snap-align:start}
 .kat{grid-template-columns:1fr;padding-top:22px}
-.side{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:55;border-radius:22px 22px 0 0;max-height:80vh;overflow:auto;transform:translateY(105%);transition:transform .35s}.side.on{transform:none}
+.side{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:55;border-radius:22px 22px 0 0;max-height:80vh;overflow:auto;transform:translateY(105%);transition:transform .35s;visibility:hidden}.side.on{transform:none;visibility:visible}
 .fbtn{display:inline-flex;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-weight:800;font-size:14px;cursor:pointer;gap:8px}
 .bar select{margin-left:0}.grid{grid-template-columns:1fr 1fr;gap:12px}.card .ph{height:120px}.card .bd{padding:12px}.card h3{font-size:14.5px}.card p{display:none}
-.card .ft{flex-direction:column;align-items:stretch}.qty{justify-content:space-between}.qty input{flex:1}
+.card .ft{flex-direction:column;align-items:stretch}.price{margin:0 0 10px}.price svg,.price .pl{display:none}.qty{justify-content:space-between}.qty input{flex:1}
 .calcb{grid-template-columns:1fr;padding:20px}
-.modal{grid-template-columns:1fr;top:auto;bottom:0;left:0;transform:translateY(100%);width:100%;border-radius:22px 22px 0 0;max-height:88vh}.modal.on{transform:none}.modal .mi{min-height:220px}.modal .mb{padding:22px}.rel{padding:0 22px 26px}.rl{grid-template-columns:1fr}
+.modal{grid-template-columns:1fr;top:auto;bottom:0;left:0;transform:translateY(100%);visibility:hidden;width:100%;border-radius:22px 22px 0 0;max-height:88vh}.modal.on{transform:none;visibility:visible}.modal .mi{min-height:220px}.modal .mb{padding:22px}.rel{padding:0 22px 26px}.rl{grid-template-columns:1fr}
 .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:45;gap:10px}.mbar a,.mbar button{flex:1;border:0;text-align:center;padding:15px;border-radius:12px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer;font-size:15px}
 footer{padding-bottom:90px}.toast{bottom:84px;width:calc(100% - 24px);justify-content:space-between}}
 </style>
@@ -281,7 +281,7 @@ function filtered(){
 }
 function card(p){
  const a=AV[p.av];
- return '<article class="card"><div class="ph" data-show="'+p.id+'" style="background-image:url('+p.img+')"><span class="st"><span class="dot" style="background:'+a[1]+'"></span>'+a[0]+'</span></div><div class="bd"><small>'+depName(p.d)+'</small><h3 data-show="'+p.id+'">'+p.n+'</h3><p>'+p.o+'</p><div class="price"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Cena w wycenie, jednostka: <b>'+p.u+'</b></div><div class="ft"><div class="qty"><button type="button" data-m="'+p.id+'">−</button><input value="1" inputmode="numeric" data-q="'+p.id+'" aria-label="Ilość"><button type="button" data-p="'+p.id+'">+</button></div><button class="add'+(list[p.id]?' ok':'')+'" type="button" data-add="'+p.id+'">'+(list[p.id]?'✓ Na liście ('+list[p.id]+')':'Dodaj do listy')+'</button></div></div></article>';
+ return '<article class="card"><div class="ph" data-show="'+p.id+'" style="background-image:url('+p.img+')"><span class="st"><span class="dot" style="background:'+a[1]+'"></span>'+a[0]+'</span></div><div class="bd"><small>'+depName(p.d)+'</small><h3 data-show="'+p.id+'">'+p.n+'</h3><p>'+p.o+'</p><div class="price"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span class="pl">Cena w wycenie ·</span><b>'+p.u+'</b></div><div class="ft"><div class="qty"><button type="button" data-m="'+p.id+'">−</button><input value="1" inputmode="numeric" data-q="'+p.id+'" aria-label="Ilość"><button type="button" data-p="'+p.id+'">+</button></div><button class="add'+(list[p.id]?' ok':'')+'" type="button" data-add="'+p.id+'">'+(list[p.id]?'✓ Na liście ('+list[p.id]+')':'Dodaj do listy')+'</button></div></div></article>';
 }
 function render(){
  const r=filtered();
