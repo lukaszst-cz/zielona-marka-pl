@@ -247,6 +247,21 @@ html,body{overflow-x:clip}
 .lmk s{display:block;text-decoration:none;margin-top:8px;background:var(--red);color:#fff;border-radius:6px;padding:5px;text-align:center;font-weight:800}
 .strip .sc3 .sci{display:none}.strip .sc3 h3,.strip .sc3 p,.strip .sc3 small{max-width:56%}
 @media(max-width:900px){.lmk{width:150px}.strip .sc{min-height:200px}}
+
+/* gazetka: ciemne tlo budowlane */
+.gz-s{position:relative;padding:90px 0!important;background:
+radial-gradient(45% 60% at 8% 30%,rgba(227,6,19,.22),transparent 70%),
+repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 40px),
+repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 40px),
+linear-gradient(180deg,rgba(11,26,51,.93),rgba(11,26,51,.97)),url(img/hala.webp) center/cover!important;color:#fff}
+.gz-s:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(-45deg,#ffd400 0 18px,#0b1a33 18px 36px);opacity:.9}
+.gz-s:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(-45deg,#ffd400 0 18px,#0b1a33 18px 36px);opacity:.9}
+.gz-s .gzh h2{color:#fff}.gz-s .gzh p{color:#c3cfe0}.gz-s .k{color:#ff5a62}
+.gz-s .gnote{color:#8fa0bb}
+.gz-s .gt{color:var(--ink);border:0;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.gz-s .covw:before,.gz-s .covw:after{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.gz-s .cov{box-shadow:0 40px 80px rgba(0,0,0,.55)}
+.gz-s .bo2{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
 </style>
 </head>
 <body>
