@@ -217,6 +217,36 @@ html,body{overflow-x:clip}
 .fl-nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:14px;color:#fff;font-weight:800}.fl-nav button{width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:20px;cursor:pointer}
 @media(max-width:1100px){.gz{grid-template-columns:340px 1fr;gap:36px}.gg{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){.fl-x{right:6px;top:6px}.gz{grid-template-columns:1fr}.gl{position:static;max-width:340px;margin:0 auto 20px}.gbt{justify-content:center}.gg{grid-template-columns:1fr 1fr;gap:10px}.ch h3{font-size:28px}.star{width:96px;height:96px}.star b{font-size:32px}}
+
+/* hero v4: siedziba przesunieta w lewo, skos i dwa zdjecia */
+.hero:before{left:33%!important;right:22%!important;width:auto!important;background-position:46% 60%!important;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 18%,#000 40%)!important;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.45) 18%,#000 40%)!important}
+.hpics{position:absolute;top:0;right:0;bottom:0;width:27%;z-index:1;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);background:#0b1a33}.hin{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr;gap:4px}
+.hin>div{background-size:cover;background-position:center;position:relative;filter:saturate(1.08) contrast(1.05)}
+.hin>div:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,26,51,.55),transparent 55%)}
+.hpics span{position:absolute;right:22px;bottom:18px;z-index:1;color:#fff;font-weight:800;font-size:14px;display:flex;gap:8px;align-items:center;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.hpics span:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(227,6,19,.35)}
+.hcards{justify-self:start!important;margin-left:10px}
+.hd1 .logo img{height:84px!important}.hd1 .w{height:116px!important}
+@media(max-width:1200px){.hpics{width:24%}.hero:before{right:19%!important}}
+@media(max-width:900px){.hpics{display:none}.hero:before{left:0!important;right:0!important}.hcards{margin-left:0}.hd1 .w{height:84px!important}.hd1 .logo img{height:60px!important}}
+
+/* karty pod hero: pelne zdjecia */
+.strip .sc{min-height:230px;display:flex!important;flex-direction:column;justify-content:flex-end;color:#fff!important;background:linear-gradient(0deg,rgba(8,18,38,.94) 0%,rgba(8,18,38,.6) 45%,rgba(8,18,38,.08) 100%),var(--ph) center/cover!important;border:0!important}
+.strip .sc:after{content:none!important}
+.strip .sc small{color:#ff6b72!important}.strip .sc h3{color:#fff;font-size:22px}.strip .sc p{color:#d4dcea!important}
+.strip .sc .sci{position:absolute;left:24px;top:22px;margin:0}
+.strip .sc em{background:#fff!important;color:var(--navy)!important}.strip .sc:hover em{background:var(--red)!important;color:#fff!important}
+.strip .sc2{background-position:center 60%!important}
+.strip .sc3{background:radial-gradient(80% 90% at 100% 0%,rgba(227,6,19,.35),transparent 60%),linear-gradient(135deg,#13294b,#0b1a33)!important}
+.lmk{position:absolute;right:18px;top:16px;width:156px;background:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 16px 30px rgba(0,0,0,.35);color:var(--navy);font-size:11px;transform:rotate(3deg);transition:transform .4s}
+.strip .sc3:hover .lmk{transform:rotate(0) translateY(-3px)}
+.lmk b{display:block;font-size:11.5px;margin-bottom:6px}
+.lmk i{display:flex;align-items:center;gap:6px;font-style:normal;font-weight:700;padding:4px 0;border-bottom:1px dashed #e3e8ef}
+.lmk u{width:12px;height:12px;border-radius:3px;background:#1d8a4e;flex:none;position:relative}.lmk u:after{content:"✓";position:absolute;inset:0;color:#fff;font-size:9px;line-height:12px;text-align:center;text-decoration:none}
+.lmk i em{margin-left:auto;font-style:normal;color:#5d6a7e;font-weight:600;background:none!important;position:static!important;width:auto!important;height:auto!important;display:inline!important}
+.lmk s{display:block;text-decoration:none;margin-top:8px;background:var(--red);color:#fff;border-radius:6px;padding:5px;text-align:center;font-weight:800}
+.strip .sc3 .sci{display:none}.strip .sc3 h3,.strip .sc3 p,.strip .sc3 small{max-width:56%}
+@media(max-width:900px){.lmk{width:150px}.strip .sc{min-height:200px}}
 </style>
 </head>
 <body>
@@ -227,14 +257,14 @@ html,body{overflow-x:clip}
 <div class="acts"><a href="#aplikacja" style="display:flex;gap:8px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/></svg>Aplikacja</a><a href="katalog/#lista" style="display:flex;gap:8px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Lista wyceny <i id="lcnt">0</i></a></div></div></div>
 <nav class="main"><div class="w"><a class="on" href="#">Start</a><a href="katalog/">Katalog</a><a href="#tartak">Tartak</a><a href="#transport">Transport</a><a class="hot" href="#gazetka">Gazetka</a><a href="#dla-firm">Dla firm</a><a href="#kontakt">Kontakt</a><a class="tel" href="tel:227813650">22 781 36 50</a></div></nav>
 
-<div class="hero"><div class="w">
+<div class="hero"><div class="hpics" aria-hidden="true"><div class="hin"><div style="background-image:url(img/tartak.webp)"><span>Własny tartak</span></div><div style="background-image:url(img/hds.webp)"><span>Transport z HDS</span></div></div></div><div class="w">
 <div><span class="eb">Centrum Budowlane, Marki, od 1991</span>
 <h1>Budujesz,<br><span>my dostarczamy.</span></h1>
 <p>Materiały budowlane, własny tartak, narzędzia i transport w jednym miejscu. Rodzinna firma, która od ponad 30 lat zaopatruje ekipy, inwestorów i klientów indywidualnych.</p>
 <a class="b br" href="katalog/">Otwórz katalog →</a> <a class="b bw" href="#wycena" style="margin-left:6px">Zapytaj o wycenę →</a>
 <div class="bul"><span>Własny tartak</span><span>Transport na budowę</span><span>Fachowe doradztwo</span></div></div>
 <div class="hcards rv"><div class="hc hc1"><small>Market budowlany i skład</small><b>al. Piłsudskiego 146, Marki</b><span>pn. do pt. 7:00 do 17:00, sob. 7:00 do 14:00</span></div><div class="hc hc2"><b>od 1991</b><small>rodzinna firma</small></div></div></div></div>
-<div class="w strip"><a class="sc rv" href="#dzialy" style="--ph:url(img/plac.webp)"><span class="sci"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><small>01 / ASORTYMENT</small><h3>Wszystko w jednym miejscu</h3><p>Od fundamentów po dach i wykończenie</p><em>→</em></a><a class="sc rv" href="#transport" style="--ph:url(img/hds.webp)"><span class="sci"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="1" y="6" width="14" height="11" rx="1"/><path d="M15 10h4l3 4v3h-7"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg></span><small>02 / TRANSPORT</small><h3>Z dostawą na budowę</h3><p>Własne auta, także z dźwigiem HDS</p><em>→</em></a><a class="sc rv" href="#wycena" style="--ph:url(img/drewno.webp)"><span class="sci"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><small>03 / WYCENA</small><h3>Lista zamiast wielu telefonów</h3><p>Jedno zapytanie o cały etap budowy</p><em>→</em></a></div>
+<div class="w strip"><a class="sc sc1 rv" href="katalog/" style="--ph:url(img/sklep.webp)"><span class="sci"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><small>01 / ASORTYMENT</small><h3>Wszystko w jednym miejscu</h3><p>Od fundamentów po dach i wykończenie</p><em>→</em></a><a class="sc sc2 rv" href="#transport" style="--ph:url(img/tir-koncepcja.webp)"><span class="sci"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="1" y="6" width="14" height="11" rx="1"/><path d="M15 10h4l3 4v3h-7"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></svg></span><small>02 / TRANSPORT</small><h3>Z dostawą na budowę</h3><p>Własne auta, także z dźwigiem HDS</p><em>→</em></a><a class="sc sc3 rv" href="katalog/#lista"><span class="lmk" aria-hidden="true"><b>Lista wyceny</b><i><u></u>Pustak 25 P+W<em>450 szt.</em></i><i><u></u>Zaprawa M10<em>40 work.</em></i><s>Wyślij listę →</s></span><span class="sci"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><small>03 / WYCENA</small><h3>Lista zamiast wielu telefonów</h3><p>Jedno zapytanie o cały etap budowy</p><em>→</em></a></div>
 <div class="nums"><div class="w">
 <div class="rv"><b>35 <em>lat</em></b><span>na rynku, rodzinna firma od 1991 roku</span></div>
 <div class="rv"><b>4,3 <em>★</em></b><span>194 opinie klientów w Google</span></div>
