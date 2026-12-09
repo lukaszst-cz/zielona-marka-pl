@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Katalog produktów | SMB Jędrzejuk Centrum Budowlane | podgląd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#13294b;--navy2:#0b1a33;--red:#e3232b;--red2:#c11a21;--ink:#13294b;--mut:#5d6a7e;--bg:#f4f6f9;--line:#e3e8ef;--green:#1d8a4e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}.w{width:min(1280px,100% - 40px);margin:0 auto}
+.rib{background:#163a24;color:#dff0e3;font-size:12.5px;text-align:center;padding:7px 12px}.rib a{color:#9fe0ad;text-decoration:underline}
+.top{background:var(--navy2);color:#aebbd0;font-size:12.5px}.top .w{display:flex;justify-content:space-between;gap:20px;padding:8px 0;flex-wrap:wrap}.top b{color:#fff;font-weight:600}
+.hd1{background:#fff;border-bottom:1px solid var(--line)}.hd1 .w{display:flex;align-items:center;gap:28px;height:84px}
+.hd1 .logo img{height:50px;display:block}
+.search{flex:1;max-width:560px;position:relative}
+.search input{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:13px 16px 13px 46px;font-size:15px;outline:0;transition:border .2s,background .2s}
+.search input:focus{border-color:var(--navy);background:#fff}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mut)}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 40px rgba(19,41,75,.15);overflow:hidden;display:none;z-index:40}
+.sugg.on{display:block}.sugg button{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;padding:10px 14px;text-align:left;cursor:pointer;font-size:14px}.sugg button:hover{background:var(--bg)}
+.sugg img{width:38px;height:38px;border-radius:8px;object-fit:cover}.sugg small{display:block;color:var(--mut);font-size:12px}
+.acts{margin-left:auto;display:flex;gap:22px;align-items:center;font-weight:700;font-size:14px}
+.acts a,.acts button{display:flex;gap:8px;align-items:center;border:0;background:none;cursor:pointer;font-weight:700;font-size:14px;padding:0}
+.cnt{background:var(--red);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px;min-width:20px;text-align:center;transition:transform .25s}.cnt.pop{transform:scale(1.4)}
+nav.main{background:var(--navy);position:sticky;top:0;z-index:30}nav.main .w{display:flex;align-items:center;gap:4px;height:52px;font-weight:700;font-size:14px;color:#dfe6f1}
+nav.main a{padding:15px 16px}nav.main a.on{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 -3px 0 var(--red)}nav.main a.hot{background:var(--red);color:#fff}nav.main .tel{margin-left:auto;color:#fff}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:10px;font-weight:800;font-size:15px;border:0;cursor:pointer;transition:transform .2s,background .2s}.b:hover{transform:translateY(-2px)}
+.br{background:var(--red);color:#fff}.br:hover{background:var(--red2)}.bn{background:var(--navy);color:#fff}.bo{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+
+/* naglowek katalogu */
+.khead{background:radial-gradient(50% 120% at 90% 0%,rgba(227,35,43,.25),transparent 60%),linear-gradient(135deg,#0b1a33,#13294b);color:#fff;padding:34px 0 120px;position:relative;overflow:hidden}
+.khead:after{content:"";position:absolute;right:-80px;top:-40px;width:560px;height:340px;background:url(../img/plac.webp) center/cover;opacity:.18;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%);border-radius:0 0 0 40px}
+.crumb{font-size:13px;color:#9fb0c9;position:relative;z-index:1}.crumb a{color:#dfe6f1}
+.khead h1{font:800 clamp(36px,4.6vw,58px)/1.05 'Plus Jakarta Sans';letter-spacing:-.03em;margin:14px 0 10px;position:relative;z-index:1}.khead h1 span{color:var(--red)}
+.khead p{max-width:640px;color:#c9d4e4;margin:0;position:relative;z-index:1;font-size:17px}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:1}
+.steps span{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 16px 8px 8px;font-size:14px;font-weight:600}
+.steps i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:800;font-size:13px}
+
+/* kafle dzialow */
+.deps{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin-top:-84px;position:relative;z-index:2}
+.dep{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px rgba(5,15,35,.18);border:2px solid transparent;cursor:pointer;text-align:left;padding:0;transition:transform .25s,border-color .25s}
+.dep:hover{transform:translateY(-4px)}.dep.on{border-color:var(--red)}
+.dep .im{height:78px;background-size:cover;background-position:center;position:relative}
+.dep .im:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,26,51,.5),transparent)}
+.dep div{padding:10px 12px 12px}.dep b{display:block;font-size:13.5px;line-height:1.2}.dep small{color:var(--mut);font-size:12px}
+.dep.all .im{background:linear-gradient(135deg,var(--red),#9e1218);display:grid;place-items:center;color:#fff;font-weight:800;font-size:26px}.dep.all .im:after{content:none}
+
+/* uklad katalogu */
+.kat{display:grid;grid-template-columns:270px 1fr;gap:28px;padding:34px 0 80px}
+.side{position:sticky;top:70px;align-self:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.side h4{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.fg{padding:4px 0 18px;margin-bottom:16px;border-bottom:1px solid var(--line)}.fg:last-of-type{border:0;margin:0;padding-bottom:6px}
+.opt{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer;font-size:14.5px;font-weight:600}
+.opt input{width:18px;height:18px;accent-color:var(--red);margin:0}.opt em{margin-left:auto;font-style:normal;color:var(--mut);font-size:12.5px;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.help{background:linear-gradient(135deg,var(--navy),#1f3e6e);color:#fff;border-radius:14px;padding:18px;margin-top:18px}
+.help b{display:block;font-size:16px}.help p{margin:6px 0 12px;color:#c9d4e4;font-size:13.5px}.help a{font-weight:800;color:#fff;font-size:18px}
+
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.bar h2{margin:0;font-size:24px;letter-spacing:-.02em}.bar .res{color:var(--mut);font-size:14px}
+.bar select{margin-left:auto;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;font-weight:700;font-size:14px}
+.fbtn{display:none}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 16px}.tags button{border:0;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}.tags button:after{content:" ×";color:var(--red)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(19,41,75,.13)}
+.card .ph{height:170px;background-size:cover;background-position:center;position:relative;cursor:pointer}
+.st{position:absolute;left:12px;top:12px;background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;display:flex;gap:6px;align-items:center;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.card small{font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.card h3{margin:4px 0 6px;font-size:16.5px;line-height:1.25;cursor:pointer}.card h3:hover{color:var(--red)}
+.card p{margin:0 0 14px;color:var(--mut);font-size:13.5px}
+.card .ft{margin-top:auto;display:flex;gap:10px;align-items:center}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.qty button{border:0;background:var(--bg);width:32px;height:40px;cursor:pointer;font-weight:800;font-size:16px}.qty input{width:44px;border:0;text-align:center;font-weight:800;height:40px;outline:0}
+.qty span{font-size:12px;color:var(--mut);padding:0 8px 0 0}
+.add{flex:1;border:0;border-radius:10px;height:43px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;cursor:pointer;transition:background .2s}.add:hover{background:var(--red)}.add.ok{background:var(--green)}
+.price{font-size:12.5px;color:var(--mut);margin:-6px 0 12px;display:flex;gap:6px;align-items:center}.price b{color:var(--ink)}
+.empty{grid-column:1/-1;background:#fff;border:1px dashed var(--line);border-radius:18px;padding:40px;text-align:center;color:var(--mut)}
+
+/* pas z kalkulatorem */
+.calcb{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;background:linear-gradient(135deg,#fff,#eef2f8);border:1px solid var(--line);border-radius:18px;padding:24px 28px}
+.calcb h3{margin:0 0 4px;font-size:21px}.calcb p{margin:0;color:var(--mut);font-size:14px}
+.cf{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.cf label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:4px}
+.cf input,.cf select{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:120px;font-weight:700;background:#fff}
+.cres{font-weight:800;font-size:18px;color:var(--navy);min-width:150px}.cres small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+
+/* szuflada listy */
+.ov{position:fixed;inset:0;background:rgba(5,12,28,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:#fff;z-index:60;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 60px rgba(0,0,0,.25)}
+.drawer.on{transform:none}
+.dh{padding:22px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.dh h3{margin:0;font-size:21px}.dh button{margin-left:auto;border:0;background:var(--bg);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px}
+.db{flex:1;overflow:auto;padding:16px 24px}
+.li{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li img{width:52px;height:52px;border-radius:10px;object-fit:cover}.li b{font-size:14px;line-height:1.25;display:block}.li small{color:var(--mut);font-size:12px}
+.li .x{border:0;background:none;color:var(--mut);cursor:pointer;font-size:12px;text-decoration:underline;padding:0;margin-top:2px}
+.li .qty button{height:32px;width:28px}.li .qty input{height:32px;width:38px}
+.dz{text-align:center;color:var(--mut);padding:40px 10px}.dz b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+.dform{background:var(--bg);border-radius:14px;padding:16px;margin-top:16px;display:grid;gap:10px}
+.dform label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.dform input,.dform select,.dform textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;font-size:14px}
+.dform .chk{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--ink)}.chk input{width:18px;height:18px;accent-color:var(--red)}
+.df{padding:18px 24px;border-top:1px solid var(--line)}.df .b{width:100%}.df p{margin:10px 0 0;font-size:12.5px;color:var(--mut);text-align:center}
+.done{background:#e9f7ef;border:1px solid #b9e4c9;color:#14532d;border-radius:12px;padding:14px;font-size:14px;margin-top:12px;display:none}.done.on{display:block}
+
+/* okno produktu */
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);opacity:0;pointer-events:none;width:min(860px,94vw);max-height:90vh;overflow:auto;background:#fff;border-radius:22px;z-index:60;transition:opacity .3s,transform .3s;display:grid;grid-template-columns:1fr 1fr}
+.modal.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.modal .mi{background-size:cover;background-position:center;min-height:380px;position:relative}
+.modal .mb{padding:30px}.modal h3{margin:4px 0 8px;font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.modal .cl{position:absolute;right:14px;top:14px;border:0;background:#fff;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px;z-index:2;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+.spec{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:14px}.spec td{padding:8px 0;border-bottom:1px dashed var(--line)}.spec td:last-child{text-align:right;font-weight:700}
+.rel{grid-column:1/-1;padding:0 30px 28px}.rel h4{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.rl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.rl button{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px;text-align:left;cursor:pointer;font-size:13px;font-weight:700}
+.rl img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;background:var(--navy2);color:#fff;border-radius:12px;padding:13px 18px;font-weight:700;font-size:14px;z-index:70;pointer-events:none;transition:opacity .3s,transform .3s;display:flex;gap:14px;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.toast button{border:0;background:var(--red);color:#fff;border-radius:8px;padding:7px 12px;font-weight:800;cursor:pointer}
+footer{background:#071227;color:#7f8fa8;font-size:13.5px;padding:24px 0}footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.mbar{display:none}
+
+@media(max-width:1100px){.deps{grid-template-columns:repeat(4,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+.top,.acts,nav.main a:not(.hot):not(.on){display:none}.hd1 .w{height:auto;padding:12px 0;flex-wrap:wrap;gap:12px}.hd1 .logo img{height:38px}.search{flex-basis:100%;max-width:none;order:3}
+.khead{padding:24px 0 100px}.khead:after{display:none}.steps span{font-size:13px}
+.deps{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:-70px;padding-bottom:6px;margin-right:-20px;padding-right:20px}.dep{flex:0 0 132px;scroll-snap-align:start}
+.kat{grid-template-columns:1fr;padding-top:22px}
+.side{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:55;border-radius:22px 22px 0 0;max-height:80vh;overflow:auto;transform:translateY(105%);transition:transform .35s}.side.on{transform:none}
+.fbtn{display:inline-flex;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-weight:800;font-size:14px;cursor:pointer;gap:8px}
+.bar select{margin-left:0}.grid{grid-template-columns:1fr 1fr;gap:12px}.card .ph{height:120px}.card .bd{padding:12px}.card h3{font-size:14.5px}.card p{display:none}
+.card .ft{flex-direction:column;align-items:stretch}.qty{justify-content:space-between}.qty input{flex:1}
+.calcb{grid-template-columns:1fr;padding:20px}
+.modal{grid-template-columns:1fr;top:auto;bottom:0;left:0;transform:translateY(100%);width:100%;border-radius:22px 22px 0 0;max-height:88vh}.modal.on{transform:none}.modal .mi{min-height:220px}.modal .mb{padding:22px}.rel{padding:0 22px 26px}.rl{grid-template-columns:1fr}
+.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:45;gap:10px}.mbar a,.mbar button{flex:1;border:0;text-align:center;padding:15px;border-radius:12px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.25);cursor:pointer;font-size:15px}
+footer{padding-bottom:90px}.toast{bottom:84px;width:calc(100% - 24px);justify-content:space-between}}
+</style>
+</head>
+<body>
+<div class="rib">Bezpłatna makieta odświeżonej strony przygotowana przez <a href="https://zielona-marka.pl">Zielona Marka</a> dla SMB Jędrzejuk. Podgląd poglądowy, niewidoczny w Google.</div>
+<div class="top"><div class="w"><span>Centrum Budowlane w Markach od 1991 roku: skład, tartak, narzędzia, transport</span><span>Biuro: <b>22 781 36 50</b> &nbsp; <b>biuro@smbmarki.pl</b></span></div></div>
+<div class="hd1"><div class="w"><a class="logo" href="../"><img src="../img/logo.png" alt="SMB Jędrzejuk Centrum Budowlane"></a>
+<div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Szukaj w katalogu, np. pustak, kantówka, papa..." autocomplete="off"><div class="sugg" id="sugg"></div></div>
+<div class="acts"><a href="../#aplikacja"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/></svg>Aplikacja</a><button type="button" data-open-list><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Lista wyceny <i class="cnt" data-cnt>0</i></button></div></div></div>
+<nav class="main"><div class="w"><a href="../">Start</a><a class="on" href="./">Katalog</a><a href="../#tartak">Tartak</a><a href="../#transport">Transport</a><a class="hot" href="../#gazetka">Gazetka</a><a href="../#dla-firm">Dla firm</a><a href="../#kontakt">Kontakt</a><a class="tel" href="tel:227813650">22 781 36 50</a></div></nav>
+
+<header class="khead"><div class="w">
+<div class="crumb"><a href="../">Start</a> / Katalog produktów</div>
+<h1>Katalog produktów<span>.</span></h1>
+<p>Cała oferta składu, tartaku i sklepu z narzędziami w jednym miejscu. Wybierz produkty, dodaj je do listy z ilościami i wyślij jedno zapytanie. Wycenę przygotujemy razem z dostawą na budowę.</p>
+<div class="steps"><span><i>1</i>Wybierz produkty</span><span><i>2</i>Ustal ilości</span><span><i>3</i>Wyślij listę do wyceny</span></div>
+</div></header>
+
+<div class="w"><div class="deps" id="deps"></div></div>
+
+<div class="w kat">
+<aside class="side" id="side">
+<div class="fg"><h4>Dział</h4><div id="fDep"></div></div>
+<div class="fg"><h4>Dostępność</h4>
+<label class="opt"><input type="checkbox" value="plac" data-av><span class="dot" style="background:var(--green)"></span>Na placu, od ręki<em data-avc="plac"></em></label>
+<label class="opt"><input type="checkbox" value="wym" data-av><span class="dot" style="background:#c47a12"></span>Tartak, na wymiar<em data-avc="wym"></em></label>
+<label class="opt"><input type="checkbox" value="zam" data-av><span class="dot" style="background:#2a5fb8"></span>Na zamówienie, 24 do 48 h<em data-avc="zam"></em></label></div>
+<div class="fg"><h4>Etap budowy</h4><div id="fEt"></div></div>
+<div class="help"><b>Nie znalazłeś produktu?</b><p>Katalog pokazuje część oferty. Zadzwoń albo dopisz produkt w uwagach do listy.</p><a href="tel:227813650">22 781 36 50</a></div>
+<button class="b br fclose" type="button" style="width:100%;margin-top:14px;display:none" id="fApply">Pokaż produkty</button>
+</aside>
+
+<main>
+<div class="bar"><h2 id="tit">Wszystkie produkty</h2><span class="res" id="res"></span><button class="fbtn" type="button" id="fOpen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 5h18M6 12h12M10 19h4"/></svg>Filtry</button>
+<select id="sort"><option value="pop">Najczęściej wybierane</option><option value="az">Nazwa A do Z</option><option value="av">Najpierw dostępne od ręki</option></select></div>
+<div class="tags" id="tags"></div>
+<div class="grid" id="grid"></div>
+</main>
+</div>
+
+<footer><div class="w"><span>© 2026 SMB Jędrzejuk Sp. j., Marki</span><span>Makieta strony: Zielona Marka</span></div></footer>
+
+<div class="mbar"><a href="tel:227813650" style="background:var(--red);color:#fff">Zadzwoń</a><button type="button" data-open-list style="background:var(--navy);color:#fff">Lista wyceny (<span data-cnt>0</span>)</button></div>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Lista wyceny">
+<div class="dh"><h3>Lista wyceny</h3><span class="cnt" data-cnt>0</span><button type="button" id="dClose" aria-label="Zamknij">×</button></div>
+<div class="db"><div id="items"></div>
+<div class="dform" id="dform">
+<div><label>Adres budowy lub miejscowość</label><input id="fAddr" placeholder="np. Kobyłka, ul. Leśna 12"></div>
+<label class="chk"><input type="checkbox" id="fHds" checked>Dostawa na budowę, rozładunek HDS</label>
+<label class="chk"><input type="checkbox" id="fCut">Drewno: impregnacja 48 h</label>
+<div><label>Kiedy potrzebujesz materiałów</label><select id="fWhen"><option>Jak najszybciej</option><option>W tym tygodniu</option><option>W przyszłym tygodniu</option><option>Tylko wycena, termin później</option></select></div>
+<div><label>Telefon do kontaktu</label><input id="fTel" placeholder="np. 600 000 000" inputmode="tel"></div>
+<div><label>Uwagi</label><textarea id="fNote" rows="2" placeholder="Brakujące produkty, wymiary, pytania"></textarea></div>
+</div>
+<div class="done" id="done"></div>
+</div>
+<div class="df"><button class="b br" type="button" id="send">Wyślij listę do wyceny →</button><p>Odpowiadamy w godzinach pracy biura. W aplikacji lista zapisze się do ponownego zamówienia.</p></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast"><span id="tmsg"></span><button type="button" data-open-list>Pokaż listę</button></div>
+
+<script>
+const U=id=>'https://images.unsplash.com/photo-'+id+'?w=700&q=70&auto=format&fit=crop';
+const L=f=>'../img/'+f;
+const DEPS=[
+ {k:'cement',n:'Cement i zaprawy',img:L('cement.webp')},
+ {k:'sciany',n:'Ściany i murowanie',img:L('ceramika.webp')},
+ {k:'drewno',n:'Tartak i drewno',img:L('drewno.webp')},
+ {k:'dach',n:'Dachy i rynny',img:L('dach.webp')},
+ {k:'ocieplenia',n:'Docieplenia',img:L('welna.webp')},
+ {k:'wykonczenie',n:'Farby i wykończenie',img:L('farby.webp')},
+ {k:'narzedzia',n:'Narzędzia i mocowania',img:L('narzedzia2.webp')}];
+const ET={fund:'Fundamenty',mury:'Ściany i stropy',dach:'Dach',ocie:'Ocieplenie i elewacja',wyk:'Wykończenie wnętrz',nar:'Narzędzia i chemia'};
+const AV={plac:['Na placu','var(--green)'],wym:['Na wymiar','#c47a12'],zam:['Na zamówienie','#2a5fb8']};
+// id, dzial, nazwa, opis, jednostka, dostepnosc, etap, img, specyfikacja
+const P=[
+['c1','cement','Cement portlandzki CEM II 32,5R','Uniwersalny do betonów, zapraw i posadzek.','worek 25 kg','plac','fund',L('cement.webp'),{Opakowanie:'worek 25 kg',Paleta:'48 worków',Zastosowanie:'beton, zaprawy, posadzki'}],
+['c2','cement','Cement CEM I 42,5R','Szybkie wiązanie, do elementów konstrukcyjnych.','worek 25 kg','plac','fund',U('1523293915678-d126868e96f1'),{Opakowanie:'worek 25 kg',Paleta:'48 worków',Klasa:'42,5R'}],
+['c3','cement','Zaprawa murarska M10','Gotowa sucha mieszanka do murowania.','worek 25 kg','plac','mury',L('cement.webp'),{Opakowanie:'worek 25 kg',Wydajność:'ok. 15 kg na 1 m² muru',Klasa:'M10'}],
+['c4','cement','Klej do styropianu i siatki','Do przyklejania płyt i zatapiania siatki.','worek 25 kg','plac','ocie',U('1730627283177-f43b83c3850c'),{Opakowanie:'worek 25 kg',Zużycie:'4 do 5 kg/m²',System:'ETICS'}],
+['c5','cement','Klej do płytek C2TE','Elastyczny, do gresu i ogrzewania podłogowego.','worek 25 kg','zam','wyk',U('1523293915678-d126868e96f1'),{Opakowanie:'worek 25 kg',Klasa:'C2TE',Zastosowanie:'wewnątrz i na zewnątrz'}],
+['c6','cement','Piasek płukany 0 do 2 mm','Do zapraw, tynków i betonu.','big bag 1 t','plac','fund',U('1730627283177-f43b83c3850c'),{Opakowanie:'big bag ok. 1 t',Frakcja:'0 do 2 mm',Dostawa:'HDS'}],
+['c7','cement','Wapno hydratyzowane','Dodatek do zapraw i tynków.','worek 25 kg','plac','mury',L('cement.webp'),{Opakowanie:'worek 25 kg',Zastosowanie:'zaprawy cementowo-wapienne'}],
+['s1','sciany','Pustak ceramiczny 25 P+W','Na ściany nośne, łączenie na pióro i wpust.','szt. / paleta','plac','mury',L('porotherm.webp'),{Wymiary:'25 × 37,3 × 23,8 cm',Paleta:'60 szt.',Zużycie:'ok. 10,7 szt./m²'}],
+['s2','sciany','Bloczek betonowy fundamentowy','Do ław i ścian fundamentowych.','szt. / paleta','plac','fund',U('1580775815403-931167518e08'),{Wymiary:'38 × 24 × 12 cm',Paleta:'60 szt.',Zużycie:'ok. 10 szt./m²'}],
+['s3','sciany','Beton komórkowy 24 cm','Lekki i ciepły, szybkie murowanie na klej.','szt. / paleta','plac','mury',U('1641375863453-238c8b00b867'),{Wymiary:'59 × 24 × 24 cm',Gęstość:'600 kg/m³',Zużycie:'ok. 6,7 szt./m²'}],
+['s4','sciany','Bloczek silikatowy 18 cm','Wysoka nośność i dobra akustyka.','szt. / paleta','zam','mury',U('1716839134585-04345d8c7c6b'),{Wymiary:'33,3 × 18 × 19,8 cm',Zużycie:'ok. 15 szt./m²'}],
+['s5','sciany','Nadproże prefabrykowane L19','Nad otwory okienne i drzwiowe.','szt.','plac','mury',L('ceramika.webp'),{Długości:'od 1,2 do 3,0 m',Szerokość:'11,5 cm'}],
+['s6','sciany','Cegła pełna 25 × 12 × 6,5','Do kominów, filarów i murów ozdobnych.','szt. / paleta','plac','mury',L('ceramika.webp'),{Wymiary:'25 × 12 × 6,5 cm',Paleta:'480 szt.'}],
+['d1','drewno','Kantówka konstrukcyjna','Z własnego tartaku, cięta pod wymiar.','mb','wym','dach',L('drewno.webp'),{Przekroje:'od 5 × 5 do 16 × 16 cm',Długość:'do 8 m',Opcje:'struganie, impregnacja'}],
+['d2','drewno','Łata dachowa 4 × 6 cm','Pod dachówkę i blachodachówkę.','mb','wym','dach',L('drewno2.webp'),{Przekrój:'4 × 6 cm',Długość:'4 do 6 m',Impregnacja:'48 h'}],
+['d3','drewno','Kontrłata 2,5 × 5 cm','Wentylacja pod pokryciem dachu.','mb','wym','dach',L('tartak.webp'),{Przekrój:'2,5 × 5 cm',Impregnacja:'48 h'}],
+['d4','drewno','Deska szalunkowa 25 mm','Na szalunki i pełne deskowanie dachu.','m³','plac','fund',U('1692313208941-4f1c9cdcc7c3'),{Grubość:'25 mm',Długość:'4 do 6 m',Drewno:'sosna'}],
+['d5','drewno','Płyta OSB/3 12 mm','Na poszycia dachów, ścian i podłóg.','szt.','plac','dach',U('1783587354816-f86ce06a373f'),{Format:'2500 × 1250 mm',Grubość:'12 mm',Krawędź:'prosta'}],
+['d6','drewno','Więźba dachowa według projektu','Komplet elementów z tartaku z impregnacją.','komplet','wym','dach',L('drewno.webp'),{Realizacja:'na podstawie projektu',Impregnacja:'48 h',Dostawa:'HDS'}],
+['r1','dach','Dachówka ceramiczna, czerwona','Klasyczne pokrycie na lata.','szt. / m²','zam','dach',U('1605450099279-533bd3ce379a'),{Zużycie:'ok. 10 do 12 szt./m²',Kolor:'czerwony naturalny'}],
+['r2','dach','Blachodachówka modułowa 0,5 mm','Lekka, szybki montaż, wiele kolorów.','m²','zam','dach',U('1614418583513-8e96d9160333'),{Grubość:'0,5 mm',Powłoka:'poliester mat'}],
+['r3','dach','Papa termozgrzewalna wierzchnia 5,2 mm','Na dachy płaskie i garaże.','rolka 5 m²','plac','dach',L('dach.webp'),{Rolka:'5 m²',Grubość:'5,2 mm'}],
+['r4','dach','Membrana dachowa 160 g/m²','Paroprzepuszczalna, pod pokrycie.','rolka 75 m²','plac','dach',L('dach.webp'),{Rolka:'1,5 × 50 m',Gramatura:'160 g/m²'}],
+['r5','dach','Rynna PVC 125 mm','Kompletny system z uchwytami i narożnikami.','szt. 4 m','plac','dach',U('1779755376652-22ca6eba86b8'),{Średnica:'125 mm',Długość:'4 m'}],
+['r6','dach','Rura spustowa PVC 90 mm','Do systemu rynnowego 125 mm.','szt. 3 m','plac','dach',U('1779755376652-22ca6eba86b8'),{Średnica:'90 mm',Długość:'3 m'}],
+['o1','ocieplenia','Styropian fasadowy EPS 040, 15 cm','Biały, do ocieplenia ścian.','paczka 0,3 m³','plac','ocie',L('welna.webp'),{Grubość:'15 cm',Lambda:'0,040',Paczka:'2 m²'}],
+['o2','ocieplenia','Styropian grafitowy EPS 031, 15 cm','Cieńsza warstwa, lepsza izolacja.','paczka 0,3 m³','zam','ocie',L('welna.webp'),{Grubość:'15 cm',Lambda:'0,031',Paczka:'2 m²'}],
+['o3','ocieplenia','Wełna mineralna 15 cm','Na poddasza i ściany szkieletowe.','rolka','plac','dach',L('welna.webp'),{Grubość:'15 cm',Rolka:'ok. 5 m²',Lambda:'0,037'}],
+['o4','ocieplenia','Siatka z włókna szklanego 145 g','Zbrojenie warstwy klejowej.','rolka 50 m²','plac','ocie',U('1768321917437-1f1f6ae2ad28'),{Rolka:'1 × 50 m',Gramatura:'145 g/m²'}],
+['o5','ocieplenia','Pianka montażowa niskoprężna','Do okien i drzwi, pistoletowa.','szt. 750 ml','plac','nar',U('1768321917437-1f1f6ae2ad28'),{Pojemność:'750 ml',Wydajność:'do 45 l'}],
+['o6','ocieplenia','Folia paroizolacyjna 0,2 mm','Pod płyty g-k na poddaszu.','rolka 100 m²','plac','wyk',L('welna.webp'),{Rolka:'2 × 50 m',Grubość:'0,2 mm'}],
+['w1','wykonczenie','Farba lateksowa biała 10 l','Do ścian i sufitów, odporna na szorowanie.','wiadro 10 l','plac','wyk',U('1643822308521-1da534425d82'),{Pojemność:'10 l',Wydajność:'do 12 m²/l'}],
+['w2','wykonczenie','Grunt głęboko penetrujący 5 l','Przed malowaniem i klejeniem.','kanister 5 l','plac','wyk',L('farby.webp'),{Pojemność:'5 l',Wydajność:'ok. 10 m²/l'}],
+['w3','wykonczenie','Gładź szpachlowa gipsowa 20 kg','Do wygładzania ścian i sufitów.','worek 20 kg','plac','wyk',L('farby.webp'),{Opakowanie:'20 kg',Warstwa:'do 3 mm'}],
+['w4','wykonczenie','Tynk silikonowy 1,5 mm','Elewacyjny, wiele kolorów z mieszalnika.','wiadro 25 kg','zam','ocie',U('1673297821205-e0575bbc2ab7'),{Ziarno:'1,5 mm',Zużycie:'ok. 2,5 kg/m²'}],
+['w5','wykonczenie','Płyta gipsowo-kartonowa 12,5 mm','Na ściany działowe i sufity podwieszane.','szt.','plac','wyk',L('hala.webp'),{Format:'1200 × 2600 mm',Grubość:'12,5 mm'}],
+['w6','wykonczenie','Zestaw malarski: wałek i kuweta','Wszystko do malowania w jednym.','zestaw','plac','wyk',U('1673297821205-e0575bbc2ab7'),{Wałek:'25 cm',Kuweta:'tak'}],
+['n1','narzedzia','Wkrętarka akumulatorowa 18 V','Dwa akumulatory, walizka.','szt.','plac','nar',L('wkretarka.webp'),{Napięcie:'18 V',Akumulatory:'2 szt.'}],
+['n2','narzedzia','Wkręty do drewna 5 × 80 mm','Ocynk, łeb stożkowy, gniazdo torx.','op. 200 szt.','plac','nar',U('1641937725629-2adda0f55251'),{Wymiar:'5 × 80 mm',Opakowanie:'200 szt.'}],
+['n3','narzedzia','Gwoździe budowlane 100 mm','Do ciesielki i szalunków.','op. 5 kg','plac','nar',U('1617123623686-2b7b339785da'),{Długość:'100 mm',Opakowanie:'5 kg'}],
+['n4','narzedzia','Kołki rozporowe 10 × 100 mm','Z wkrętem, do betonu i cegły.','op. 50 szt.','plac','nar',U('1641937725629-2adda0f55251'),{Wymiar:'10 × 100 mm',Opakowanie:'50 szt.'}],
+['n5','narzedzia','Poziomica aluminiowa 120 cm','Trzy libelle, wzmocniony profil.','szt.','plac','nar',L('narzedzia2.webp'),{Długość:'120 cm',Libelle:'3'}],
+['n6','narzedzia','Taczka budowlana 100 l','Ocynkowana, koło pompowane.','szt.','plac','nar',U('1645651964715-d200ce0939cc'),{Pojemność:'100 l',Koło:'pompowane'}]
+].map((a,i)=>({id:a[0],d:a[1],n:a[2],o:a[3],u:a[4],av:a[5],et:a[6],img:a[7],sp:a[8],pop:i}));
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let st={dep:'',av:[],et:[],q:'',sort:'pop'};
+let list={};try{list=JSON.parse(localStorage.getItem('smbLista')||'{}')||{}}catch(e){list={}}
+const save=()=>{try{localStorage.setItem('smbLista',JSON.stringify(list))}catch(e){}};
+const depName=k=>(DEPS.find(d=>d.k===k)||{}).n||'';
+
+function renderDeps(){
+ $('#deps').innerHTML='<button class="dep all'+(st.dep?'':' on')+'" data-dep=""><span class="im">'+P.length+'</span><div><b>Cały katalog</b><small>wszystkie działy</small></div></button>'+
+ DEPS.map(d=>'<button class="dep'+(st.dep===d.k?' on':'')+'" data-dep="'+d.k+'"><span class="im" style="background-image:url('+d.img+')"></span><div><b>'+d.n+'</b><small>'+P.filter(p=>p.d===d.k).length+' produktów</small></div></button>').join('');
+ $('#fDep').innerHTML=[{k:'',n:'Wszystkie działy'}].concat(DEPS).map(d=>'<label class="opt"><input type="radio" name="dep" value="'+d.k+'"'+(st.dep===d.k?' checked':'')+'>'+d.n+'<em>'+(d.k?P.filter(p=>p.d===d.k).length:P.length)+'</em></label>').join('');
+ $('#fEt').innerHTML=Object.entries(ET).map(([k,n])=>'<label class="opt"><input type="checkbox" value="'+k+'" data-et'+(st.et.includes(k)?' checked':'')+'>'+n+'</label>').join('');
+}
+function filtered(){
+ const q=st.q.trim().toLowerCase();
+ let r=P.filter(p=>(!st.dep||p.d===st.dep)&&(!st.av.length||st.av.includes(p.av))&&(!st.et.length||st.et.includes(p.et))&&(!q||(p.n+' '+p.o+' '+depName(p.d)).toLowerCase().includes(q)));
+ if(st.sort==='az')r.sort((a,b)=>a.n.localeCompare(b.n,'pl'));else if(st.sort==='av')r.sort((a,b)=>(a.av!=='plac')-(b.av!=='plac')||a.pop-b.pop);
+ return r;
+}
+function card(p){
+ const a=AV[p.av];
+ return '<article class="card"><div class="ph" data-show="'+p.id+'" style="background-image:url('+p.img+')"><span class="st"><span class="dot" style="background:'+a[1]+'"></span>'+a[0]+'</span></div><div class="bd"><small>'+depName(p.d)+'</small><h3 data-show="'+p.id+'">'+p.n+'</h3><p>'+p.o+'</p><div class="price"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Cena w wycenie, jednostka: <b>'+p.u+'</b></div><div class="ft"><div class="qty"><button type="button" data-m="'+p.id+'">−</button><input value="1" inputmode="numeric" data-q="'+p.id+'" aria-label="Ilość"><button type="button" data-p="'+p.id+'">+</button></div><button class="add'+(list[p.id]?' ok':'')+'" type="button" data-add="'+p.id+'">'+(list[p.id]?'✓ Na liście ('+list[p.id]+')':'Dodaj do listy')+'</button></div></div></article>';
+}
+function render(){
+ const r=filtered();
+ $('#tit').textContent=st.dep?depName(st.dep):(st.q?'Wyniki wyszukiwania':'Wszystkie produkty');
+ $('#res').textContent=r.length+' '+(r.length===1?'produkt':(r.length%10>=2&&r.length%10<=4&&(r.length%100<10||r.length%100>=20)?'produkty':'produktów'));
+ let h=r.map(card);
+ const calc='<div class="calcb"><div><h3>Ile materiału potrzebujesz?</h3><p>Szybki kalkulator: wpisz powierzchnię ściany, a dodamy do listy odpowiednią liczbę sztuk z zapasem 5%.</p></div><div class="cf"><div><label>Materiał</label><select id="cMat"><option value="s1">Pustak 25 P+W</option><option value="s3">Beton komórkowy 24</option><option value="s2">Bloczek fundamentowy</option></select></div><div><label>Ściana m²</label><input id="cM2" value="80" inputmode="decimal"></div><div class="cres" id="cRes"></div><button class="b bn" type="button" id="cAdd">Dodaj</button></div></div>';
+ if(h.length>6)h.splice(6,0,calc);else h.push(calc);
+ $('#grid').innerHTML=r.length?h.join(''):'<div class="empty"><b>Brak produktów dla wybranych filtrów.</b><br>Zmień filtry albo dopisz produkt w uwagach do listy wyceny.</div>'+calc;
+ const t=[];if(st.dep)t.push(['dep',depName(st.dep)]);st.av.forEach(v=>t.push(['av:'+v,AV[v][0]]));st.et.forEach(v=>t.push(['et:'+v,ET[v]]));if(st.q)t.push(['q','„'+st.q+'”']);
+ $('#tags').innerHTML=t.map(x=>'<button type="button" data-rm="'+x[0]+'">'+x[1]+'</button>').join('');
+ calcUpd();
+}
+const RATE={s1:10.7,s3:6.7,s2:10};
+function calcUpd(){const m=$('#cMat');if(!m)return;const v=parseFloat(($('#cM2').value||'0').replace(',','.'))||0;const n=Math.ceil(v*RATE[m.value]*1.05);$('#cRes').innerHTML=n+' szt.<small>'+byId[m.value].u+', z zapasem 5%</small>';return n}
+function count(){const n=Object.keys(list).length;$$('[data-cnt]').forEach(e=>{e.textContent=n;e.classList.add('pop');setTimeout(()=>e.classList.remove('pop'),250)})}
+function toast(m){$('#tmsg').textContent=m;$('#toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').classList.remove('on'),2600)}
+function addItem(id,q){q=Math.max(1,parseInt(q)||1);list[id]=(list[id]||0)+q;save();count();render();renderList();toast('Dodano: '+byId[id].n);}
+function renderList(){
+ const ids=Object.keys(list);
+ $('#items').innerHTML=ids.length?ids.map(id=>{const p=byId[id];if(!p)return'';return '<div class="li"><img src="'+p.img+'" alt=""><div><b>'+p.n+'</b><small>'+p.u+'</small><br><button class="x" type="button" data-del="'+id+'">usuń</button></div><div class="qty"><button type="button" data-lm="'+id+'">−</button><input value="'+list[id]+'" data-lq="'+id+'" inputmode="numeric" aria-label="Ilość"><button type="button" data-lp="'+id+'">+</button></div></div>'}).join(''):'<div class="dz"><b>Lista jest pusta</b>Dodaj produkty z katalogu, a potem wyślij jedno zapytanie o wycenę.</div>';
+ $('#dform').style.display=ids.length?'grid':'none';$('#send').disabled=!ids.length;$('#send').style.opacity=ids.length?1:.5;
+}
+function openList(){renderList();$('#done').classList.remove('on');$('#drawer').classList.add('on');$('#ov').classList.add('on');closeModal(true)}
+function closeAll(){$('#drawer').classList.remove('on');closeModal();$('#side').classList.remove('on');$('#ov').classList.remove('on')}
+function showP(id){
+ const p=byId[id],a=AV[p.av];const rel=P.filter(x=>x.d===p.d&&x.id!==id).slice(0,3);
+ $('#modal').innerHTML='<div class="mi" style="background-image:url('+p.img.replace('w=700','w=1100')+')"><span class="st"><span class="dot" style="background:'+a[1]+'"></span>'+a[0]+'</span></div><div class="mb"><button class="cl" type="button" data-close>×</button><small style="font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)">'+depName(p.d)+'</small><h3>'+p.n+'</h3><p style="color:var(--mut);margin:0">'+p.o+'</p><table class="spec">'+Object.entries(Object.assign({'Jednostka':p.u},p.sp)).map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('')+'<tr><td>Etap budowy</td><td>'+ET[p.et]+'</td></tr></table><div class="ft" style="display:flex;gap:10px"><div class="qty"><button type="button" data-m="'+p.id+'">−</button><input value="1" data-q="'+p.id+'" inputmode="numeric" aria-label="Ilość"><button type="button" data-p="'+p.id+'">+</button></div><button class="add" type="button" data-add="'+p.id+'">Dodaj do listy</button></div><p style="font-size:12.5px;color:var(--mut);margin:12px 0 0">Cenę i termin dostawy podamy w wycenie. Przy większych ilościach rabat ustalamy indywidualnie.</p></div><div class="rel"><h4>Często dobierane razem</h4><div class="rl">'+rel.map(r=>'<button type="button" data-show="'+r.id+'"><img src="'+r.img+'" alt="">'+r.n+'</button>').join('')+'</div></div>';
+ $('#modal').classList.add('on');$('#ov').classList.add('on');
+}
+function closeModal(keep){$('#modal').classList.remove('on');if(!keep&&!$('#drawer').classList.contains('on'))$('#ov').classList.remove('on')}
+function setDep(k){st.dep=k;renderDeps();render();if(window.innerWidth<900)$('.kat').scrollIntoView({behavior:'smooth'})}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-dep],[data-add],[data-m],[data-p],[data-show],[data-open-list],[data-del],[data-lm],[data-lp],[data-rm],[data-close],#ov,#dClose,#send,#fOpen,#fApply,#cAdd,.sugg button');
+ if(!t){if(!e.target.closest('.search'))$('#sugg').classList.remove('on');return}
+ const d=t.dataset;
+ if('dep' in d){setDep(d.dep);return}
+ if(d.add){const inp=t.parentNode.querySelector('[data-q]');addItem(d.add,inp?inp.value:1);if(t.closest('.modal'))closeModal();return}
+ if(d.m||d.p){const id=d.m||d.p,inp=t.parentNode.querySelector('[data-q]');inp.value=Math.max(1,(parseInt(inp.value)||1)+(d.p?1:-1));return}
+ if(d.show){$('#sugg').classList.remove('on');showP(d.show);return}
+ if('openList' in d){openList();return}
+ if(d.del){delete list[d.del];save();count();renderList();render();return}
+ if(d.lm||d.lp){const id=d.lm||d.lp;list[id]=Math.max(1,list[id]+(d.lp?1:-1));save();renderList();return}
+ if(d.rm){const [k,v]=d.rm.split(':');if(k==='dep')st.dep='';else if(k==='q'){st.q='';$('#q').value=''}else st[k]=st[k].filter(x=>x!==v);renderDeps();render();return}
+ if('close' in d||t.id==='ov'||t.id==='dClose'){closeAll();return}
+ if(t.id==='fOpen'){$('#side').classList.add('on');$('#ov').classList.add('on');return}
+ if(t.id==='fApply'){closeAll();return}
+ if(t.id==='cAdd'){const n=calcUpd();if(n>0)addItem($('#cMat').value,n);return}
+ if(t.id==='send'){
+  const n=Object.keys(list).length;if(!n)return;
+  const tel=$('#fTel').value.trim();
+  $('#done').innerHTML='<b>To jest podgląd makiety.</b><br>W gotowej wersji lista ('+n+' poz.)'+(($('#fAddr').value.trim())?' z adresem „'+$('#fAddr').value.trim().replace(/[<>]/g,'')+'”':'')+' trafi od razu do biura SMB, a klient dostanie potwierdzenie SMS'+(tel?' na numer '+tel.replace(/[<>]/g,''):'')+'.';
+  $('#done').classList.add('on');$('#done').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.name==='dep'){st.dep=t.value;renderDeps();render()}
+ else if('av' in t.dataset){st.av=$$('[data-av]:checked').map(x=>x.value);render()}
+ else if('et' in t.dataset){st.et=$$('[data-et]:checked').map(x=>x.value);render()}
+ else if(t.id==='sort'){st.sort=t.value;render()}
+ else if(t.dataset.lq){list[t.dataset.lq]=Math.max(1,parseInt(t.value)||1);save()}
+ else if(t.id==='cMat')calcUpd();
+});
+document.addEventListener('input',e=>{if(e.target.id==='cM2')calcUpd()});
+const q=$('#q');
+q.addEventListener('input',()=>{
+ const v=q.value.trim().toLowerCase();st.q=q.value.trim();if(st.q&&st.dep){st.dep='';renderDeps()}render();
+ if(v.length<2){$('#sugg').classList.remove('on');return}
+ const m=P.filter(p=>(p.n+' '+p.o).toLowerCase().includes(v)).slice(0,5);
+ $('#sugg').innerHTML=m.length?m.map(p=>'<button type="button" data-show="'+p.id+'"><img src="'+p.img+'" alt=""><span>'+p.n+'<small>'+depName(p.d)+' · '+p.u+'</small></span></button>').join(''):'<button type="button" data-open-list><span>Nie mamy tego w katalogu online<small>Dopisz produkt w uwagach do listy wyceny</small></span></button>';
+ $('#sugg').classList.add('on');
+});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){$('#sugg').classList.remove('on');$('.kat').scrollIntoView({behavior:'smooth'})}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+const avc={};P.forEach(p=>avc[p.av]=(avc[p.av]||0)+1);$$('[data-avc]').forEach(e=>e.textContent=avc[e.dataset.avc]||0);
+if(window.matchMedia('(max-width:900px)').matches)$('#fApply').style.display='flex';
+const sp=new URLSearchParams(location.search);if(DEPS.some(d=>d.k===sp.get('dzial')))st.dep=sp.get('dzial');if(sp.get('q')){st.q=sp.get('q');q.value=st.q}
+renderDeps();render();count();renderList();
+if(location.hash==='#lista')openList();
+</script>
+</body></html>
