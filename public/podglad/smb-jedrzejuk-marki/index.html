@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#13294b;--navy2:#0b1a33;--red:#e3232b;--red2:#c11a21;--ink:#13294b;--mut:#5d6a7e;--bg:#f4f6f9;--line:#e3e8ef}
+:root{--navy:#13294b;--navy2:#0b1a33;--red:#e30613;--red2:#c00510;--ink:#13294b;--mut:#5d6a7e;--bg:#f4f6f9;--line:#e3e8ef}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff}
-a{color:inherit;text-decoration:none}.w{width:min(1240px,100% - 40px);margin:0 auto}
+a{color:inherit;text-decoration:none}button{font-family:inherit}.w{width:min(1240px,100% - 40px);margin:0 auto}
 .rib{background:#163a24;color:#dff0e3;font-size:12.5px;text-align:center;padding:7px 12px}.rib a{color:#9fe0ad;text-decoration:underline}
 .top{background:var(--navy2);color:#aebbd0;font-size:12.5px}.top .w{display:flex;justify-content:space-between;gap:20px;padding:8px 0;flex-wrap:wrap}.top b{color:#fff;font-weight:600}
 .hd1{background:#fff}.hd1 .w{display:flex;align-items:center;gap:28px;height:84px}
@@ -38,7 +38,7 @@ section{padding:96px 0}h2{font:800 clamp(34px,4.2vw,54px)/1.05 'Plus Jakarta San
 .chip{border:1.5px solid var(--line);border-radius:10px;padding:11px 18px;font-weight:700;font-size:14px;white-space:nowrap}
 .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .cat{position:relative;height:250px;border-radius:16px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;background-size:cover;background-position:center;transition:transform .35s}
-.cat:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,26,51,.88),rgba(11,26,51,.1) 60%);transition:background .35s}.cat:hover{transform:translateY(-5px)}.cat:hover:before{background:linear-gradient(0deg,rgba(11,26,51,.92),rgba(227,35,43,.15) 70%)}
+.cat:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,26,51,.88),rgba(11,26,51,.1) 60%);transition:background .35s}.cat:hover{transform:translateY(-5px)}.cat:hover:before{background:linear-gradient(0deg,rgba(11,26,51,.92),rgba(227,6,19,.15) 70%)}
 .cat .ic{position:absolute;left:18px;top:18px;width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,.95);display:grid;place-items:center;color:var(--navy)}
 .cat .ar{position:absolute;right:18px;bottom:20px;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);display:grid;place-items:center}
 .cat div{position:relative;padding:22px}.cat h3{margin:0;font-size:21px;font-weight:800}.cat p{margin:2px 0 0;font-size:13.5px;color:#cfd8e6}
@@ -73,7 +73,7 @@ footer{background:#071227;color:#7f8fa8;font-size:13.5px;padding:24px 0 100px}fo
 .promo .tx,.wood .tx{padding:34px 24px}.promo .ph,.wood .ph{min-height:240px}.sh{display:block}section{padding:66px 0}.phone{transform:none}
 .mob{display:flex;position:fixed;left:12px;right:12px;bottom:12px;gap:10px;z-index:30}.mob a{flex:1;text-align:center;padding:15px;border-radius:10px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.25)}}
 
-.hero{background:radial-gradient(70% 90% at 80% 40%,rgba(227,35,43,.18),transparent 60%),linear-gradient(135deg,#0b1a33,#13294b)!important}
+.hero{background:radial-gradient(70% 90% at 80% 40%,rgba(227,6,19,.18),transparent 60%),linear-gradient(135deg,#0b1a33,#13294b)!important}
 .hero .w{grid-template-columns:1fr 1fr!important;padding:70px 0 120px!important}
 .col{position:relative;display:grid;grid-template-columns:1.25fr .75fr;grid-template-rows:200px 200px;gap:12px}
 .col div{border-radius:16px;background-size:cover;background-position:center;box-shadow:0 20px 40px rgba(0,0,0,.35)}
@@ -90,7 +90,7 @@ footer{background:#071227;color:#7f8fa8;font-size:13.5px;padding:24px 0 100px}fo
 .mos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:190px 190px;gap:12px}.mos div{border-radius:16px;background-size:cover;background-position:center}.mos div:first-child{grid-row:1/3}
 @media(max-width:900px){.hero .w{grid-template-columns:1fr!important;padding:50px 0 90px!important}.col{grid-template-rows:150px 150px}.strip,.duo,.zap{grid-template-columns:1fr}.cats{grid-template-columns:1fr 1fr!important}.cat{height:180px!important}.dc{padding:28px}}
 
-.hero{background:radial-gradient(40% 60% at 85% 20%,rgba(227,35,43,.22),transparent 70%),linear-gradient(135deg,#0b1a33,#13294b)!important;min-height:700px;overflow:hidden}
+.hero{background:radial-gradient(40% 60% at 85% 20%,rgba(227,6,19,.22),transparent 70%),linear-gradient(135deg,#0b1a33,#13294b)!important;min-height:700px;overflow:hidden}
 .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;background:linear-gradient(0deg,rgba(11,26,51,.85),transparent)}
 .hero:before{content:"";position:absolute;right:0;top:0;width:66%;height:100%;background:url(img/hero-siedziba.webp) 38% 60%/cover;-webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 12%,rgba(0,0,0,.6) 30%,#000 50%);mask-image:linear-gradient(90deg,transparent 0%,transparent 12%,rgba(0,0,0,.6) 30%,#000 50%);pointer-events:none}
 .hero .w{position:relative;z-index:2;grid-template-columns:1.1fr .9fr!important;align-items:end!important;min-height:700px;padding:90px 0 110px!important}
@@ -109,20 +109,20 @@ footer{background:#071227;color:#7f8fa8;font-size:13.5px;padding:24px 0 100px}fo
 .strip .sc:after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:var(--ph) center/cover;opacity:.16;transition:opacity .4s,transform .4s}
 .strip .sc:hover:after{opacity:.32;transform:scale(1.08)}
 .strip .sc:hover{transform:translateY(-6px);box-shadow:0 0 0 2px var(--red),0 30px 70px rgba(5,15,35,.45)!important}
-.sci{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;margin-bottom:14px;color:#fff;background:linear-gradient(135deg,#ff3b43,#b8141b);box-shadow:0 10px 22px rgba(227,35,43,.35)}
+.sci{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;margin-bottom:14px;color:#fff;background:linear-gradient(135deg,#e30613,#c00510);box-shadow:0 10px 22px rgba(227,6,19,.35)}
 .strip .sc p{display:block!important;padding-right:40px}.strip .sc em{position:absolute;right:22px;bottom:22px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:var(--navy);color:#fff;transition:background .3s}.strip .sc:hover em{background:var(--red)}
 /* pasek przewag */
 .proof{border:0!important;padding:40px 0 10px}
 .proof .w{gap:16px}
 .proof .w>div{border:1px solid var(--line)!important;border-radius:18px;background:linear-gradient(180deg,#fff,#f6f8fc);padding:22px!important;transition:transform .3s,box-shadow .3s}
 .proof .w>div:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(19,41,75,.12)}
-.proof svg{width:54px;height:54px;padding:13px;border-radius:50%;color:#fff!important;background:linear-gradient(135deg,var(--navy),#2a4f8a);box-shadow:0 0 0 5px rgba(227,35,43,.12)}
-.proof .w>div:nth-child(2) svg,.proof .w>div:nth-child(4) svg{background:linear-gradient(135deg,#ff3b43,#b8141b);box-shadow:0 0 0 5px rgba(19,41,75,.1)}
+.proof svg{width:54px;height:54px;padding:13px;border-radius:50%;color:#fff!important;background:linear-gradient(135deg,var(--navy),#2a4f8a);box-shadow:0 0 0 5px rgba(227,6,19,.12)}
+.proof .w>div:nth-child(2) svg,.proof .w>div:nth-child(4) svg{background:linear-gradient(135deg,#e30613,#c00510);box-shadow:0 0 0 5px rgba(19,41,75,.1)}
 /* uslugi tartaku z grafika */
 .svt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
 .svt div{position:relative;min-height:118px;border-radius:16px;overflow:hidden;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:linear-gradient(0deg,rgba(11,26,51,.92) 10%,rgba(11,26,51,.25) 75%),var(--ph) center/cover;box-shadow:0 14px 30px rgba(19,41,75,.18);transition:transform .3s}
 .svt div:hover{transform:translateY(-4px)}
-.svt div:before{content:"";position:absolute;left:16px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px rgba(227,35,43,.3)}
+.svt div:before{content:"";position:absolute;left:16px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px rgba(227,6,19,.3)}
 .svt b{font-size:15.5px}.svt span{font-size:12.5px;color:#d7e0ec}
 @media(max-width:700px){.svt{grid-template-columns:1fr}}
 html,body{overflow-x:clip}
@@ -141,13 +141,13 @@ html,body{overflow-x:clip}
 .brw .bb{padding:18px;display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--bg)}
 .brw .fl{background:#fff;border-radius:12px;padding:14px;font-size:12px;font-weight:700;display:grid;gap:8px;align-content:start}.brw .fl small{font-size:10px;letter-spacing:.12em;color:var(--mut)}.brw .fl span{display:flex;gap:8px;align-items:center}.brw .fl span:before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}.brw .fl span.on:before{border:4px solid var(--red)}
 .brw .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.brw .pc{background:#fff;border-radius:12px;overflow:hidden;font-size:11.5px;font-weight:700}.brw .pc div{height:70px;background-size:cover;background-position:center}.brw .pc p{margin:0;padding:8px 10px 4px;line-height:1.25}.brw .pc em{display:block;margin:4px 10px 10px;background:var(--navy);color:#fff;border-radius:6px;text-align:center;padding:5px;font-style:normal;font-size:10.5px}.brw .pc em.ok{background:#1d8a4e}
-.lb{position:absolute;right:26px;bottom:-18px;background:var(--red);color:#fff;border-radius:12px;padding:12px 16px;font-weight:800;font-size:14px;box-shadow:0 16px 30px rgba(227,35,43,.35)}
+.lb{position:absolute;right:26px;bottom:-18px;background:var(--red);color:#fff;border-radius:12px;padding:12px 16px;font-weight:800;font-size:14px;box-shadow:0 16px 30px rgba(227,6,19,.35)}
 .firm{background:linear-gradient(135deg,#0b1a33,#13294b);color:#fff;position:relative;overflow:hidden}
-.firm:before{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(227,35,43,.28),transparent 65%)}
+.firm:before{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(227,6,19,.28),transparent 65%)}
 .firm .w{position:relative}.firm h2 span{color:var(--red)}.firm .sh p{color:#b8c4d6}
 .fg4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .fb{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:26px;transition:transform .3s,background .3s}.fb:hover{transform:translateY(-5px);background:rgba(255,255,255,.1)}
-.fb i{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#ff3b43,#b8141b);margin-bottom:16px;font-style:normal}
+.fb i{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#e30613,#c00510);margin-bottom:16px;font-style:normal}
 .fb b{display:block;font-size:18px;margin-bottom:6px}.fb span{color:#b8c4d6;font-size:14px}
 .fnote{margin-top:22px;font-size:13px;color:#8fa0bb}
 .rate{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:stretch}
@@ -165,6 +165,58 @@ html,body{overflow-x:clip}
 @media(max-width:900px){.top{display:none}.nums .w{grid-template-columns:1fr 1fr}.nums div{border-bottom:1px solid rgba(255,255,255,.1);padding:22px 18px}.nums b{font-size:30px}
 .kt,.rate{grid-template-columns:1fr}.fg4,.themes{grid-template-columns:1fr 1fr}.brw{transform:none}.brw .bb{grid-template-columns:1fr}.brw .fl{display:none}.brw .pg{grid-template-columns:1fr 1fr}.brw .pc:nth-child(3){display:none}.rbig b{font-size:60px}}
 @media(max-width:560px){.fg4,.themes{grid-template-columns:1fr}}
+
+/* gazetka */
+.gz-s{background:linear-gradient(180deg,#fff 0%,#f4f6f9 100%);padding-top:20px}
+.gz{display:grid;grid-template-columns:430px 1fr;gap:56px;align-items:start}
+.gl{position:sticky;top:80px}
+.covw{display:block;width:100%;border:0;padding:0;background:none;cursor:pointer;position:relative;text-align:left;font:inherit;color:inherit}
+.covw:before,.covw:after{content:"";position:absolute;inset:0;background:#fff;border-radius:6px;box-shadow:0 10px 30px rgba(19,41,75,.12)}
+.covw:before{transform:rotate(4deg) translate(10px,6px)}.covw:after{transform:rotate(1.5deg) translate(4px,2px)}
+.cov{position:relative;z-index:1;aspect-ratio:210/297;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 34px 70px rgba(19,41,75,.28);display:flex;flex-direction:column;transform:rotate(-2deg);transition:transform .45s}
+.covw:hover .cov{transform:rotate(0) scale(1.02)}
+.cb{background:var(--red);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.cl{background:#fff;border-radius:6px;padding:5px 8px;display:flex}.cl img{height:26px}
+.ct2{text-align:right;font-size:11px;font-weight:600;line-height:1.3;text-transform:uppercase;letter-spacing:.08em}.ct2 b{display:block;font-size:13px;letter-spacing:.06em}
+.ch{padding:14px 18px 6px}.ch small{font-weight:800;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.ch h3{margin:4px 0 0;font:800 34px/1 'Plus Jakarta Sans';letter-spacing:-.03em;color:var(--navy);text-transform:uppercase}.ch h3 span{color:var(--red)}
+.cim{position:relative;flex:1;margin:8px 16px;border-radius:8px;background-size:cover;background-position:center;min-height:120px}
+.hit{position:absolute;left:-6px;top:12px;background:#ffd400;color:var(--navy);font-weight:800;font-size:12px;letter-spacing:.06em;padding:6px 12px 6px 14px;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.star{position:absolute;right:-6px;bottom:-12px;width:112px;height:112px;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;clip-path:polygon(50% 0,61% 12%,76% 5%,80% 21%,96% 22%,90% 38%,100% 50%,90% 62%,96% 78%,80% 79%,76% 95%,61% 88%,50% 100%,39% 88%,24% 95%,20% 79%,4% 78%,10% 62%,0 50%,10% 38%,4% 22%,20% 21%,24% 5%,39% 12%);transform:rotate(-8deg)}
+.star i{font-style:normal;font-size:10px;font-weight:700;text-transform:uppercase}.star b{font:800 38px/1 'Plus Jakarta Sans';letter-spacing:-.03em}.star sup{font-size:18px;vertical-align:top;position:relative;top:2px}.star em{font-style:normal;font-size:10.5px;font-weight:700}
+.cpn{position:absolute;left:10px;bottom:10px;background:rgba(11,26,51,.88);color:#fff;font-size:11.5px;font-weight:700;padding:5px 9px;border-radius:5px}
+.cmini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px 12px}
+.cmini div{display:flex;flex-direction:column;font-size:10.5px;font-weight:600;color:var(--mut);line-height:1.2}.cmini i{height:44px;border-radius:6px;background-size:cover;background-position:center;margin-bottom:5px}
+.cmini b{color:#fff;background:var(--red);align-self:flex-start;margin-top:4px;padding:2px 6px;border-radius:4px;font-size:12px}
+.cf2{background:var(--navy);color:#cfd8e6;font-size:10px;display:flex;justify-content:space-between;gap:10px;padding:8px 16px}.cf2 b{color:#fff}
+.gbt{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}.bo2{border:1.5px solid var(--line);color:var(--ink);background:#fff}
+.gg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gt{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.gt:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(19,41,75,.12)}
+.gi{height:118px;background-size:cover;background-position:center;position:relative}
+.pct{position:absolute;right:8px;top:8px;background:var(--red);color:#fff;font-weight:800;font-size:13px;padding:4px 8px;border-radius:6px}
+.gb{padding:12px 13px 14px;display:flex;flex-direction:column;flex:1}.gb h4{margin:0;font-size:14px;line-height:1.25}.gb small{color:var(--mut);font-size:12px;margin-top:2px}
+.gp{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;margin:10px 0 6px}.gp s{color:var(--mut);font-size:12.5px}
+.tag{background:var(--red);color:#fff;border-radius:8px;padding:4px 9px;display:flex;flex-direction:column;align-items:flex-end;line-height:1}
+.tag b{font:800 26px/1 'Plus Jakarta Sans';letter-spacing:-.02em}.tag sup{font-size:13px;vertical-align:top;position:relative;top:2px;margin-left:1px}.tag em{font-style:normal;font-size:10px;font-weight:700;opacity:.9;margin-top:2px}
+.om{margin:0 0 10px;font-size:10.5px;color:var(--mut);line-height:1.3}
+.gb a{margin-top:auto;font-weight:800;font-size:13px;color:var(--navy)}.gb a:hover{color:var(--red)}
+.gzh{margin-bottom:26px}.gzh p{color:var(--mut);max-width:620px;margin:12px 0 0}
+.gnote{font-size:12.5px;color:var(--mut);margin:18px 0 0}
+.flip{position:fixed;inset:0;background:rgba(5,12,28,.82);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
+.flip.on{display:flex}.fl-in{position:relative;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column}
+.fl-pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:8px}.fl-pages::-webkit-scrollbar{display:none}
+.fl-pages>div{flex:0 0 100%;scroll-snap-align:center}
+.fl-pages .cov{transform:none;box-shadow:none;max-height:calc(100vh - 140px);margin:0 auto}
+.fp{aspect-ratio:210/297;max-height:calc(100vh - 140px);margin:0 auto;background:#fff;border-radius:6px;display:flex;flex-direction:column;overflow:hidden}
+.fp header{background:var(--navy);color:#fff;display:flex;justify-content:space-between;padding:10px 16px;font-size:11px;font-weight:700;letter-spacing:.08em}
+.fp h3{margin:12px 16px 4px;font:800 24px/1.05 'Plus Jakarta Sans';color:var(--navy);text-transform:uppercase}.fp h3 span{color:var(--red)}
+.fp .pg{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 14px 14px}
+.fp .gt{border-radius:10px}.fp .gi{height:auto;flex:1;min-height:70px}.fp .gb{flex:none;padding:8px 9px}.fp .gb h4{font-size:12px}.fp .om,.fp .gb a{display:none}.fp .tag b{font-size:20px}.fp .gp{margin:6px 0 0}
+.fl-x{position:absolute;right:-56px;top:0;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.fl-nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:14px;color:#fff;font-weight:800}.fl-nav button{width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:20px;cursor:pointer}
+@media(max-width:1100px){.gz{grid-template-columns:340px 1fr;gap:36px}.gg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.fl-x{right:6px;top:6px}.gz{grid-template-columns:1fr}.gl{position:static;max-width:340px;margin:0 auto 20px}.gbt{justify-content:center}.gg{grid-template-columns:1fr 1fr;gap:10px}.ch h3{font-size:28px}.star{width:96px;height:96px}.star b{font-size:32px}}
 </style>
 </head>
 <body>
@@ -194,10 +246,19 @@ html,body{overflow-x:clip}
 <div class="sh rv"><div><span class="k">Materiały na każdy etap</span><h2>Działy, które znajdziesz w SMB.</h2></div><a class="chip" href="katalog/">Cały katalog →</a></div>
 <div class="cats"><a class="cat rv" href="katalog/?dzial=cement" style="background-image:url(img/cement.webp)"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 2 9 5-9 5-9-5zM3 12l9 5 9-5"/></svg></span><div><h3>Cement i zaprawy</h3><p>cement, kleje, zaprawy murarskie</p></div><span class="ar">↗</span></a><a class="cat rv" href="katalog/?dzial=sciany" style="background-image:url(img/ceramika.webp)"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M3 15h18M9 4v5M15 9v6M9 15v5"/></svg></span><div><h3>Ściany i murowanie</h3><p>ceramika, beton komórkowy, bloczki</p></div><span class="ar">↗</span></a><a class="cat rv" href="katalog/?dzial=drewno" style="background-image:url(img/drewno.webp)"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 20h16z"/></svg></span><div><h3>Tartak i drewno</h3><p>tarcica, łaty, kantówki, więźba</p></div><span class="ar">↗</span></a><a class="cat rv" href="katalog/?dzial=dach" style="background-image:url(img/dach.webp)"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg></span><div><h3>Dachy i rynny</h3><p>papy, pokrycia, rynny, membrany</p></div><span class="ar">↗</span></a><a class="cat rv" href="katalog/?dzial=ocieplenia" style="background-image:url(img/welna.webp)"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><div><h3>Docieplenia</h3><p>styropian, wełna, chemia budowlana</p></div><span class="ar">↗</span></a><a class="cat rv" href="katalog/?dzial=wykonczenie" style="background-image:url(img/farby.webp)"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12v6H4zM16 7h4v5h-8v3"/><path d="M11 15h2v6h-2z"/></svg></span><div><h3>Farby i wykończenie</h3><p>farby, grunty, akcesoria</p></div><span class="ar">↗</span></a><a class="cat rv" href="katalog/?dzial=narzedzia" style="background-image:url(img/narzedzia2.webp)"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><div><h3>Sklep z narzędziami</h3><p>narzędzia, mocowania, akcesoria</p></div><span class="ar">↗</span></a><a class="cat rv" href="#transport" style="background-image:url(img/hds.webp)"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="14" height="11"/><path d="M15 10h4l3 4v3h-7"/></svg></span><div><h3>Transport HDS</h3><p>dostawa z rozładunkiem</p></div><span class="ar">↗</span></a></div></div></section>
 
-<section id="gazetka" style="padding-top:0"><div class="w duo">
-<a class="dc red rv" href="#" style="background-image:linear-gradient(90deg,rgba(200,20,28,.96) 0%,rgba(200,20,28,.85) 45%,rgba(200,20,28,.1) 100%),url(img/ceramika.webp)"><small>NOWOCZESNA GAZETKA ONLINE</small><h3>Gazetka, którą<br>można przeklikać.</h3><p>Promocje na telefonie, produkty jednym kliknięciem na liście wyceny.</p><span>Otwórz gazetkę →</span></a>
-<a class="dc blue rv" href="katalog/" style="background-image:linear-gradient(90deg,rgba(19,41,75,.97) 0%,rgba(19,41,75,.85) 45%,rgba(19,41,75,.1) 100%),url(img/hala.webp)"><small>KATALOG ONLINE</small><h3>Lista produktów.<br>Jedno zapytanie.</h3><p>Wybierz materiały z katalogu, ustal ilości i wyślij całą listę do wyceny.</p><span>Otwórz katalog →</span></a>
+<section id="gazetka" class="gz-s"><div class="w gz">
+<div class="gl rv"><button class="covw" type="button" data-flip aria-label="Otwórz gazetkę"><div class="cov"><div class="cb"><span class="cl"><img src="img/logo.png" alt="SMB Jędrzejuk"></span><span class="ct2"><b>GAZETKA BUDOWLANA</b>grudzień 2026</span></div>
+<div class="ch"><small>Promocje na stan surowy</small><h3>Zimowe ceny<br><span>na budowę.</span></h3></div>
+<div class="cim" style="background-image:url(img/porotherm.webp)"><span class="hit">NASZ HIT</span><span class="star"><i>tylko</i><b>8<sup>49</sup></b><em>zł/szt.</em></span><span class="cpn">Pustak ceramiczny 25 P+W</span></div>
+<div class="cmini"><div><i style="background-image:url(img/cement.webp)"></i><span>Cement 25 kg</span><b>23,99 zł</b></div><div><i style="background-image:url(img/dach.webp)"></i><span>Membrana 75 m²</span><b>199 zł</b></div><div><i style="background-image:url(img/welna.webp)"></i><span>Styropian 15 cm</span><b>74,90 zł</b></div></div>
+<div class="cf2"><span>Ważna od 1 do 31 grudnia 2026 lub do wyczerpania zapasów</span><b>1/3</b></div></div></button>
+<div class="gbt"><button class="b br" type="button" data-flip>Przekartkuj gazetkę →</button><a class="b bo2" href="katalog/">Wszystkie produkty</a></div></div>
+<div><div class="rv gzh"><span class="k">Gazetka budowlana, grudzień</span><h2>Dobre ceny na cały etap budowy.</h2><p>Co miesiąc nowe promocje na materiały, które schodzą najczęściej. Gazetka działa na telefonie, a każdy produkt trafia jednym kliknięciem na listę wyceny.</p></div>
+<div class="gg"><article class="gt rv" data-page="2"><div class="gi" style="background-image:url(img/porotherm.webp)"><span class="pct">-11%</span></div><div class="gb"><h4>Pustak ceramiczny 25 P+W</h4><small>paleta 60 szt.</small><div class="gp"><s>9,49 zł</s><span class="tag"><b>8<sup>49</sup></b><em>zł/szt.</em></span></div><p class="om">Najniższa cena z 30 dni przed obniżką: 9,49 zł</p><a href="katalog/?dzial=sciany">Dodaj do listy →</a></div></article><article class="gt rv" data-page="2"><div class="gi" style="background-image:url(img/cement.webp)"><span class="pct">-14%</span></div><div class="gb"><h4>Cement CEM II 32,5R</h4><small>worek 25 kg</small><div class="gp"><s>27,99 zł</s><span class="tag"><b>23<sup>99</sup></b><em>zł/worek</em></span></div><p class="om">Najniższa cena z 30 dni przed obniżką: 27,99 zł</p><a href="katalog/?dzial=cement">Dodaj do listy →</a></div></article><article class="gt rv" data-page="2"><div class="gi" style="background-image:url(https://images.unsplash.com/photo-1580775815403-931167518e08?w=500&q=70&auto=format&fit=crop)"><span class="pct">-13%</span></div><div class="gb"><h4>Bloczek fundamentowy 38 × 24 × 12</h4><small>paleta 60 szt.</small><div class="gp"><s>6,29 zł</s><span class="tag"><b>5<sup>49</sup></b><em>zł/szt.</em></span></div><p class="om">Najniższa cena z 30 dni przed obniżką: 6,29 zł</p><a href="katalog/?dzial=sciany">Dodaj do listy →</a></div></article><article class="gt rv" data-page="2"><div class="gi" style="background-image:url(img/drewno2.webp)"><span class="pct">-12%</span></div><div class="gb"><h4>Łata dachowa 4 × 6 cm, impregnowana</h4><small>z naszego tartaku</small><div class="gp"><s>4,90 zł</s><span class="tag"><b>4<sup>29</sup></b><em>zł/mb</em></span></div><p class="om">Najniższa cena z 30 dni przed obniżką: 4,90 zł</p><a href="katalog/?dzial=drewno">Dodaj do listy →</a></div></article><article class="gt rv" data-page="3"><div class="gi" style="background-image:url(https://images.unsplash.com/photo-1783587354816-f86ce06a373f?w=500&q=70&auto=format&fit=crop)"><span class="pct">-19%</span></div><div class="gb"><h4>Płyta OSB/3 12 mm</h4><small>2500 × 1250 mm</small><div class="gp"><s>79,99 zł</s><span class="tag"><b>64<sup>99</sup></b><em>zł/szt.</em></span></div><p class="om">Najniższa cena z 30 dni przed obniżką: 79,99 zł</p><a href="katalog/?dzial=drewno">Dodaj do listy →</a></div></article><article class="gt rv" data-page="3"><div class="gi" style="background-image:url(img/dach.webp)"><span class="pct">-20%</span></div><div class="gb"><h4>Membrana dachowa 160 g/m²</h4><small>rolka 75 m²</small><div class="gp"><s>249,00 zł</s><span class="tag"><b>199<sup>00</sup></b><em>zł/rolka</em></span></div><p class="om">Najniższa cena z 30 dni przed obniżką: 249,00 zł</p><a href="katalog/?dzial=dach">Dodaj do listy →</a></div></article><article class="gt rv" data-page="3"><div class="gi" style="background-image:url(img/welna.webp)"><span class="pct">-16%</span></div><div class="gb"><h4>Styropian fasadowy EPS 040, 15 cm</h4><small>paczka 0,3 m³</small><div class="gp"><s>89,00 zł</s><span class="tag"><b>74<sup>90</sup></b><em>zł/paczka</em></span></div><p class="om">Najniższa cena z 30 dni przed obniżką: 89,00 zł</p><a href="katalog/?dzial=ocieplenia">Dodaj do listy →</a></div></article><article class="gt rv" data-page="3"><div class="gi" style="background-image:url(https://images.unsplash.com/photo-1730627283177-f43b83c3850c?w=500&q=70&auto=format&fit=crop)"><span class="pct">-18%</span></div><div class="gb"><h4>Klej do styropianu i siatki</h4><small>worek 25 kg</small><div class="gp"><s>39,99 zł</s><span class="tag"><b>32<sup>99</sup></b><em>zł/worek</em></span></div><p class="om">Najniższa cena z 30 dni przed obniżką: 39,99 zł</p><a href="katalog/?dzial=cement">Dodaj do listy →</a></div></article></div>
+<p class="gnote">Ceny w makiecie są przykładowe. W gotowej gazetce ceny, daty i produkty ustala SMB, a przy każdej obniżce pokazujemy najniższą cenę z 30 dni, tak jak wymagają przepisy.</p></div>
 </div></section>
+<div class="flip" id="flip" aria-hidden="true"><div class="fl-in"><button class="fl-x" type="button" data-unflip aria-label="Zamknij">×</button><div class="fl-pages" id="flPages"></div><div class="fl-nav"><button type="button" data-fp="-1">←</button><span id="flN">1 / 3</span><button type="button" data-fp="1">→</button></div></div></div>
+
 <section style="padding-top:0"><div class="w zap">
 <div class="rv"><span class="k">Dlaczego SMB</span><h2>Dobre zaplecze<br>każdej budowy.</h2><p style="color:var(--mut);max-width:460px">Duży plac, magazyny, sklep z narzędziami i własny tartak. Wszystko, czego potrzebuje budowa, dostępne od ręki i dowiezione własnym transportem.</p>
 <ul class="ok"><li>Materiały od ręki z placu i magazynu</li><li>Drewno na wymiar z własnego tartaku</li><li>Doradztwo techniczne na każdym etapie</li></ul><a class="b bn" href="#kontakt">Odwiedź nas →</a></div>
@@ -266,5 +327,13 @@ const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*100+'ms';io.observe(el)});
 try{const n=Object.keys(JSON.parse(localStorage.getItem('smbLista')||'{}')||{}).length;document.getElementById('lcnt').textContent=n}catch(e){}
 if(/[?&]static/.test(location.search)||!('IntersectionObserver' in window))document.querySelectorAll('.rv').forEach(el=>el.classList.add('on'));
+
+(function(){const f=document.getElementById('flip'),pg=document.getElementById('flPages'),n=document.getElementById('flN');let built=false;
+function build(){const cov=document.querySelector('.covw .cov').cloneNode(true);const w=document.createElement('div');w.appendChild(cov);pg.appendChild(w);
+[[2,'Stan surowy','w dobrych cenach'],[3,'Dach i ocieplenie','przed sezonem']].forEach(([no,t,t2])=>{const d=document.createElement('div');d.innerHTML='<div class="fp"><header><span>SMB JĘDRZEJUK · GAZETKA BUDOWLANA</span><span>str. '+no+'/3</span></header><h3>'+t+'<br><span>'+t2+'</span></h3><div class="pg"></div></div>';const g=d.querySelector('.pg');document.querySelectorAll('.gg .gt[data-page="'+no+'"]').forEach(x=>{const c=x.cloneNode(true);c.classList.add('on');g.appendChild(c)});pg.appendChild(d)});built=true}
+function upd(){n.textContent=(Math.round(pg.scrollLeft/pg.clientWidth)+1)+' / 3'}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-flip],[data-unflip],[data-fp]');if(!t&&e.target===f){f.classList.remove('on');return}if(!t)return;
+if('flip' in t.dataset){if(!built)build();f.classList.add('on');pg.scrollLeft=0;upd()}else if('unflip' in t.dataset)f.classList.remove('on');else pg.scrollBy({left:pg.clientWidth*+t.dataset.fp,behavior:'smooth'})});
+pg.addEventListener('scroll',()=>requestAnimationFrame(upd));document.addEventListener('keydown',e=>{if(!f.classList.contains('on'))return;if(e.key==='Escape')f.classList.remove('on');if(e.key==='ArrowRight')pg.scrollBy({left:pg.clientWidth,behavior:'smooth'});if(e.key==='ArrowLeft')pg.scrollBy({left:-pg.clientWidth,behavior:'smooth'})})})();
 </script>
 </body></html>
