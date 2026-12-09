@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel rabatów | SMB Jędrzejuk | podgląd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#13294b;--navy2:#0b1a33;--red:#e30613;--red2:#c00510;--mut:#5d6a7e;--bg:#f4f6f9;--line:#e3e8ef;--green:#1d8a4e}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--navy);background:var(--bg)}
+button,input,select{font:inherit;color:inherit}
+.rib{background:#163a24;color:#dff0e3;font-size:12.5px;text-align:center;padding:7px 12px}.rib a{color:#9fe0ad}
+.top{background:#fff;border-bottom:1px solid var(--line)}.top .w{display:flex;align-items:center;gap:20px;height:76px}
+.w{width:min(1240px,100% - 32px);margin:0 auto}
+.top img{height:52px}.sw{margin-left:auto;display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px}
+.sw button{border:0;background:none;padding:10px 16px;border-radius:9px;font-weight:800;cursor:pointer;font-size:14px}.sw button.on{background:var(--navy);color:#fff}
+.note{background:#fff8e1;border:1px solid #f3dd9b;border-radius:12px;padding:12px 16px;font-size:13.5px;margin:20px 0}
+.view{display:none}.view.on{display:block}
+h1{font:800 30px/1.1 'Plus Jakarta Sans';letter-spacing:-.02em;margin:6px 0 4px}.sub{color:var(--mut);margin:0 0 20px}
+.k{font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.adm{display:grid;grid-template-columns:320px 1fr;gap:20px;padding-bottom:60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.cl{display:grid;gap:8px}.cl button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px;cursor:pointer}
+.cl button.on{border-color:var(--red);background:#fff5f5}.av{width:38px;height:38px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.cl b{display:block;font-size:14px}.cl small{color:var(--mut);font-size:12px}
+.tag{margin-left:auto;background:#e9f7ef;color:var(--green);font-weight:800;font-size:12px;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.hd{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}.hd h2{margin:0;font-size:21px}
+.pill{background:var(--bg);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.rng{display:flex;align-items:center;gap:10px}.rng input[type=range]{flex:1;accent-color:var(--red)}.rng b{width:48px;text-align:right}
+.ex{color:var(--mut);font-size:13px}.ex s{margin-right:6px}.ex strong{color:var(--red)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.f label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.f input,.f select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.b{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:13px 20px;font-weight:800;cursor:pointer;background:var(--red);color:#fff}
+.saved{display:none;color:var(--green);font-weight:800;margin-left:12px}.saved.on{display:inline}
+/* widok klienta */
+.cli{padding-bottom:60px}
+.welcome{background:linear-gradient(135deg,#0b1a33,#13294b);color:#fff;border-radius:18px;padding:24px 26px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:18px;position:relative;overflow:hidden}
+.welcome:after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(227,6,19,.35),transparent 65%)}
+.welcome h2{margin:0;font-size:22px}.welcome p{margin:2px 0 0;color:#c3cfe0}
+.disc{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}.disc span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 12px;font-size:13px}.disc b{color:#ff6b72}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.pc .im{height:120px;background-size:cover;background-position:center;position:relative}
+.pc .im em{position:absolute;right:8px;top:8px;background:var(--red);color:#fff;font-style:normal;font-weight:800;font-size:12px;border-radius:6px;padding:3px 8px}
+.pc .bd{padding:12px 14px}.pc h4{margin:0;font-size:14px;line-height:1.25}.pc small{color:var(--mut);font-size:12px}
+.pr{display:flex;align-items:baseline;gap:8px;margin:10px 0}.pr s{color:var(--mut);font-size:13px}.pr b{font-size:21px;color:var(--red)}.pr span{font-size:12px;color:var(--mut)}
+.pc button{width:100%;border:0;background:var(--navy);color:#fff;border-radius:9px;padding:10px;font-weight:800;cursor:pointer}
+.hist{margin-top:18px}
+@media(max-width:900px){.adm{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}.top .w{height:auto;padding:10px 0;flex-wrap:wrap}.sw{margin-left:0}table{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="rib">Bezpłatna makieta przygotowana przez <a href="https://zielona-marka.pl">Zielona Marka</a> dla SMB Jędrzejuk. Przykład kolejnego etapu: konta klientów z rabatami.</div>
+<div class="top"><div class="w"><a href="../"><img src="../img/logo.png" alt="SMB Jędrzejuk"></a><div class="sw"><button class="on" data-v="adm" type="button">Panel biura SMB</button><button data-v="cli" type="button">Widok klienta</button></div></div></div>
+<div class="w">
+<div class="note">To poglądowa makieta. Dane klientów, rabaty i ceny są przykładowe. W gotowej wersji panel jest zabezpieczony logowaniem.</div>
+
+<section class="view on" id="adm">
+<span class="k">Panel biura</span><h1>Rabaty dla stałych klientów</h1><p class="sub">Wybierz klienta i ustaw rabat na każdy dział. Klient od razu widzi swoje ceny po zalogowaniu.</p>
+<div class="adm">
+<div class="card"><div class="cl" id="clients"></div></div>
+<div class="card">
+<div class="hd"><h2 id="cName"></h2><span class="pill" id="cType"></span></div>
+<table><thead><tr><th>Dział</th><th style="width:44%">Rabat</th><th>Przykład</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="row2"><div class="f"><label>Termin płatności</label><select id="term"><option>Gotówka lub karta</option><option>Przelew 7 dni</option><option>Przelew 14 dni</option><option>Przelew 30 dni</option></select></div><div class="f"><label>Opiekun klienta</label><select><option>Dariusz</option><option>Biuro SMB</option></select></div></div>
+<div style="margin-top:18px"><button class="b" type="button" id="save">Zapisz rabaty</button><span class="saved" id="saved">✓ Zapisano. Klient widzi nowe ceny.</span></div>
+</div>
+</div>
+</section>
+
+<section class="view cli" id="cli">
+<div class="welcome"><div><h2 id="wName"></h2><p>Twoje ceny po rabacie. Dodaj produkty do listy, a biuro potwierdzi termin dostawy.</p></div><div class="disc" id="wDisc"></div></div>
+<div class="grid" id="prods"></div>
+<div class="card hist"><div class="hd"><h2>Ostatnie zapytania</h2></div><table><thead><tr><th>Data</th><th>Lista</th><th>Pozycje</th><th>Status</th></tr></thead><tbody>
+<tr><td>2 grudnia</td><td>Dom w Kobyłce, stan surowy</td><td>12</td><td><span class="tag">Dostarczone</span></td></tr>
+<tr><td>25 listopada</td><td>Dach, łaty i membrana</td><td>5</td><td><span class="tag">Dostarczone</span></td></tr>
+<tr><td>18 listopada</td><td>Fundamenty</td><td>7</td><td><span class="tag">Dostarczone</span></td></tr>
+</tbody></table></div>
+</section>
+</div>
+<script>
+const DEPS=[['sciany','Ściany i murowanie',8.49,'Pustak 25 P+W','szt.'],['cement','Cement i zaprawy',27.99,'Cement 25 kg','worek'],['drewno','Tartak i drewno',4.90,'Łata 4 × 6 cm','mb'],['dach','Dachy i rynny',249,'Membrana 75 m²','rolka'],['ocieplenia','Docieplenia',89,'Styropian 15 cm','paczka'],['narzedzia','Narzędzia i mocowania',59,'Wkręty 5 × 80, 200 szt.','op.']];
+const IMG={sciany:'porotherm',cement:'cement',drewno:'drewno2',dach:'dach',ocieplenia:'welna',narzedzia:'narzedzia2'};
+const C=[{n:'Budmax Sp. z o.o.',t:'Firma budowlana',d:{sciany:8,cement:6,drewno:10,dach:5,ocieplenia:7,narzedzia:3}},{n:'Ekipa Dachowa Nowak',t:'Wykonawca',d:{sciany:0,cement:3,drewno:12,dach:10,ocieplenia:5,narzedzia:5}},{n:'Jan Kowalski',t:'Klient indywidualny, budowa domu',d:{sciany:4,cement:4,drewno:4,dach:3,ocieplenia:3,narzedzia:0}}];
+let cur=0;const $=s=>document.querySelector(s);const zl=v=>v.toFixed(2).replace('.',',')+' zł';
+function renderClients(){$('#clients').innerHTML=C.map((c,i)=>{const mx=Math.max(...Object.values(c.d));return '<button type="button" data-c="'+i+'" class="'+(i===cur?'on':'')+'"><span class="av">'+c.n.split(' ').map(x=>x[0]).slice(0,2).join('')+'</span><span><b>'+c.n+'</b><small>'+c.t+'</small></span><span class="tag">do -'+mx+'%</span></button>'}).join('')}
+function renderAdm(){const c=C[cur];$('#cName').textContent=c.n;$('#cType').textContent=c.t;
+$('#rows').innerHTML=DEPS.map(([k,n,p,ex,u])=>'<tr><td><b>'+n+'</b></td><td><div class="rng"><input type="range" min="0" max="20" value="'+c.d[k]+'" data-k="'+k+'"><b>-'+c.d[k]+'%</b></div></td><td class="ex">'+ex+': <s>'+zl(p)+'</s><strong>'+zl(p*(1-c.d[k]/100))+'</strong>/'+u+'</td></tr>').join('');$('#saved').classList.remove('on')}
+function renderCli(){const c=C[cur];$('#wName').textContent='Dzień dobry, '+c.n;$('#wDisc').innerHTML=DEPS.filter(d=>c.d[d[0]]>0).slice(0,3).map(d=>'<span>'+d[1]+': <b>-'+c.d[d[0]]+'%</b></span>').join('');
+$('#prods').innerHTML=DEPS.map(([k,n,p,ex,u])=>'<div class="pc"><div class="im" style="background-image:url(../img/'+IMG[k]+'.webp)">'+(c.d[k]?'<em>-'+c.d[k]+'% dla Ciebie</em>':'')+'</div><div class="bd"><h4>'+ex+'</h4><small>'+n+'</small><div class="pr">'+(c.d[k]?'<s>'+zl(p)+'</s>':'')+'<b>'+zl(p*(1-c.d[k]/100))+'</b><span>/'+u+' netto</span></div><button type="button">Dodaj do listy</button></div></div>').join('')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-c],[data-v],#save');if(!t)return;if(t.dataset.c!==undefined){cur=+t.dataset.c;renderClients();renderAdm();renderCli()}else if(t.dataset.v){document.querySelectorAll('.sw button').forEach(b=>b.classList.toggle('on',b===t));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===t.dataset.v));renderCli()}else if(t.id==='save'){$('#saved').classList.add('on')}});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;C[cur].d[k]=+e.target.value;renderClients();const row=e.target.closest('tr');row.querySelector('.rng b').textContent='-'+e.target.value+'%';const d=DEPS.find(x=>x[0]===k);row.querySelector('.ex').innerHTML=d[3]+': <s>'+zl(d[2])+'</s><strong>'+zl(d[2]*(1-e.target.value/100))+'</strong>/'+d[4];$('#saved').classList.remove('on')});
+renderClients();renderAdm();renderCli();
+</script>
+</body></html>
