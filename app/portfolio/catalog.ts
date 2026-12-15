@@ -43,6 +43,24 @@ export type PortfolioItem = {
 };
 const katalog: PortfolioItem[] = [
   {
+    "slug": "slodki-kacik",
+    "title": "Słodki Kącik",
+    "category": "www",
+    "industry": "Cukiernia i lodziarnia",
+    "summary": "Makieta strony cukierni w Markach z witryną wypieków i formularzem zapytania o tort.",
+    "explanation": "Gość może obejrzeć wypieki, połączyć smaki lodów i przygotować wiadomość z liczbą porcji oraz datą odbioru. Makieta nie przyjmuje zamówień. Projekt koncepcyjny studia, bez potwierdzonego wdrożenia u firmy.",
+    "features": [
+      "Filtrowanie galerii i powiększanie zdjęć",
+      "Sezonowa strona główna",
+      "Przygotowanie zapytania o tort",
+      "Plan dojazdu z widokiem ulic"
+    ],
+    "demoUrl": "https://slodki-kacik-marki-koncepcja.vercel.app/",
+    "image": "/portfolio/kadry/slodki-kacik-v11.jpg",
+    "alt": "Makieta cukierni Słodki Kącik na komputerze i telefonie",
+    "status": "Makieta koncepcyjna"
+  },
+  {
     "slug": "fornir-forma",
     "title": "FORNIR & FORMA",
     "category": "www",
@@ -1220,6 +1238,7 @@ const katalog: PortfolioItem[] = [
 
 /* Kolejność katalogu: strony i powiązane materiały, następnie aplikacje, narzędzia i koncepcje. */
 const kolejnosc = [
+  "slodki-kacik",
   "black-harbor",
   "phu-marecki",
   "phu-marecki-aplikacja",
