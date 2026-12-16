@@ -1755,13 +1755,13 @@ html body .zmp-page .zmp-project-demo.zmx-download:hover{background:#b6eb8a;colo
   .zmp-page .zmp-excel-spotlight-copy{flex-basis:calc(100% - 96px)}
 }
 
-/* Słodki Kącik: pełny zrzut strony bez przycinania. */
+/* Słodki Kącik: górny kadr na liście, pełny zrzut na stronie projektu. */
 html body .zmp-explorer .zmp-project-photo[data-project="slodki-kacik"]{background:#f4e8db}
 html body .zmp-explorer .zmp-project-photo[data-project="slodki-kacik"] .zmx-cover{transform:none}
 html body .zmp-explorer .zmp-project-photo[data-project="slodki-kacik"] .zmx-cover-poster,
 html body .zmp-explorer .zmp-floating-visual img[src$="slodki-kacik-v12-pelny.webp"]{
-  width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center;
-  filter:none;transform:none;padding:6px;background:#f4e8db;
+  width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:center top;
+  filter:none;transform:none;padding:0;background:#f4e8db;
 }
 html body .zmp-explorer .zmp-project-photo[data-project="slodki-kacik"]:after{display:none}
 html body .zmp-detail .zmp-detail-visual[data-project="slodki-kacik"] .zmx-detail-stage{
