@@ -1,7 +1,7 @@
 # Archiwum projektów w panelu administratora
 
-Panel `/studio` oraz `/studio/archiwum` używa dotychczasowego logowania Cloudflare. Dane i pliki pozostają w istniejącym prywatnym repozytorium i są obsługiwane przez dotychczasowy backend Render. Nie ma drugiej kopii rejestru.
+Panel `/studio` i `/studio/archiwum` używają dotychczasowego logowania Cloudflare. Dane, pliki, historia i interfejs pozostają w istniejącym prywatnym repozytorium `lukaszst-cz/zielona-marka-archiwum-projektow`. Worker odczytuje interfejs i wykorzystuje istniejący mechanizm zapisu GitHub. Nie ma drugiej kopii rejestru ani zależności od Render.
 
-W Cloudflare, w ustawieniach Workera, dodaj sekret `STUDIO_ARCHIVE_PASSWORD` o wartości istniejącego sekretu `ARCHIVE_PASSWORD` usługi Render. Nie zmieniaj hasła panelu. Render nadal wymaga własnego tokenu GitHub i skonfigurowanego hasła. Hasła ani tokenu nie umieszczaj w GitHub lub w kodzie klienta.
+Utwórz fine-grained personal access token w GitHub, ograniczony do tego prywatnego repozytorium, z uprawnieniami Contents: Read and write (Metadata: Read). W Cloudflare dodaj sekret `STUDIO_ARCHIVE_TOKEN` z wartością tego tokenu. Hasło panelu pozostaje bez zmian. Token nie może znaleźć się w kodzie klienta ani w historii Git.
 
-Po wdrożeniu sprawdź odrzucenie niezalogowanych żądań do obu endpointów archiwum, wyświetlenie istniejących kart, zapis rzeczywistej zmiany (bez tworzenia fikcyjnego klienta), wylogowanie i układ na telefonie. Przekazywanie zapisów podlega limitom rozmiaru żądań Cloudflare oraz Render.
+Po wdrożeniu sprawdź odrzucenie niezalogowanych żądań do obu endpointów, wyświetlenie istniejących kart, zapis rzeczywistej zmiany, wylogowanie i układ na telefonie. Żądania podlegają limitom rozmiaru i pamięci Cloudflare Workers. Dla dużych plików pozostaje możliwość korzystania z dotychczasowego lokalnego backendu.
