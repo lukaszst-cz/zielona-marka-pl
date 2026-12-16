@@ -9,6 +9,7 @@ export default function SiteTracking() {
   const lastPageView = useRef<string | null>(null);
 
   useEffect(() => {
+    if (pathname === "/studio" || pathname.startsWith("/studio/")) return;
     const sendPageView = () => {
       const pageKey = `${pathname}:${document.title}`;
       if (lastPageView.current === pageKey) return;
@@ -21,6 +22,7 @@ export default function SiteTracking() {
   }, [pathname]);
 
   useEffect(() => {
+    if (pathname === "/studio" || pathname.startsWith("/studio/")) return;
     let sent50 = false;
     let sent90 = false;
     const onScroll = () => {
