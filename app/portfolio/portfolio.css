@@ -1754,3 +1754,29 @@ html body .zmp-page .zmp-project-demo.zmx-download:hover{background:#b6eb8a;colo
   .zmp-page .zmp-excel-spotlight-mark{width:80px;height:78px;transform:translateY(-7px)}
   .zmp-page .zmp-excel-spotlight-copy{flex-basis:calc(100% - 96px)}
 }
+
+/* Słodki Kącik: pełny zrzut strony bez przycinania. */
+html body .zmp-explorer .zmp-project-photo[data-project="slodki-kacik"]{background:#f4e8db}
+html body .zmp-explorer .zmp-project-photo[data-project="slodki-kacik"] .zmx-cover{transform:none}
+html body .zmp-explorer .zmp-project-photo[data-project="slodki-kacik"] .zmx-cover-poster,
+html body .zmp-explorer .zmp-floating-visual img[src$="slodki-kacik-v12-pelny.webp"]{
+  width:100%;height:100%;aspect-ratio:auto;object-fit:contain;object-position:center;
+  filter:none;transform:none;padding:6px;background:#f4e8db;
+}
+html body .zmp-explorer .zmp-project-photo[data-project="slodki-kacik"]:after{display:none}
+html body .zmp-detail .zmp-detail-visual[data-project="slodki-kacik"] .zmx-detail-stage{
+  aspect-ratio:auto;height:clamp(500px,80vh,950px);background:#f4e8db;
+}
+html body .zmp-detail .zmp-detail-visual[data-project="slodki-kacik"] .zmx-cover-poster{
+  width:100%;height:100%;object-fit:contain;object-position:center;padding:8px;
+}
+html body .zmp-detail .zmp-detail-visual[data-project="slodki-kacik"] .zmx-detail-stage:hover{transform:none}
+html body .zmp-detail .zmp-detail-visual[data-project="slodki-kacik"] .zmx-zoom-dialog-inner>img{
+  width:min(100%,1170px);max-height:none;height:auto;
+}
+html body .zmp-detail .zmp-detail-visual[data-project="slodki-kacik"] .zmx-zoom-dialog-heading{
+  position:sticky;top:0;z-index:1;background:#06152b;padding:8px 0;
+}
+@media(max-width:700px){
+  html body .zmp-detail .zmp-detail-visual[data-project="slodki-kacik"] .zmx-detail-stage{height:clamp(440px,125vw,680px)}
+}
