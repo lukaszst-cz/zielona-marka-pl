@@ -52,12 +52,13 @@ const katalog: PortfolioItem[] = [
     "features": [
       "Filtrowanie galerii i powiększanie zdjęć",
       "Sezonowa strona główna",
+      "Automatyczny status godzin otwarcia",
       "Przygotowanie zapytania o tort",
       "Plan dojazdu z widokiem ulic"
     ],
     "demoUrl": "https://slodki-kacik-marki-koncepcja.vercel.app/",
-    "image": "/portfolio/kadry/slodki-kacik-v11.jpg",
-    "alt": "Makieta cukierni Słodki Kącik na komputerze i telefonie",
+    "image": "/portfolio/kadry/slodki-kacik-v12-pelny.webp",
+    "alt": "Pełny zrzut strony Słodki Kącik od nagłówka do stopki na komputerze i telefonie",
     "status": "Makieta koncepcyjna"
   },
   {
