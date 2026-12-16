@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import "./administrator.css";
 import { SiteHeader, SiteFooter } from "../SiteChrome";
 
 export const metadata: Metadata = {
-  title: "Prywatne studio",
+  title: "Panel administratora",
   robots: { index: false, follow: false },
 };
 
