@@ -95,7 +95,7 @@ export function github(token,fetcher=(url,options)=>globalThis.fetch(url,options
     const timer=setTimeout(()=>controller.abort(),60000);
     let res;
     try {
-      res=await fetcher(BASE+path,{method,headers:{Authorization:'Bearer '+token.trim(),Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'studio-archive','Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),redirect:'error',signal:controller.signal});
+      res=await fetcher(BASE+path,{method,headers:{Authorization:'Bearer '+token.trim(),Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'studio-archive','Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),redirect:'manual',signal:controller.signal});
       console.info('studio-archive github',{method,stage:path.startsWith('/contents/')?'contents':path.startsWith('/git/')?'git':'repository',status:res.status,durationMs:Date.now()-started});
     } catch(error) {
       console.error('studio-archive github transport',{method,stage:path.startsWith('/contents/')?'contents':path.startsWith('/git/')?'git':'repository',kind:error instanceof TypeError?'TypeError':controller.signal.aborted?'Timeout':'Error',durationMs:Date.now()-started});

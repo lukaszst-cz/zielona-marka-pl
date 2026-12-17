@@ -48,3 +48,19 @@ test('archive keeps existing history and rejects destructive updates',()=>{
   const previous=[{...projects[0],history:[{date:'2026-12-01',text:'existing entry'}]}];
   assert.throws(()=>archivePlan({revision,projects},'2026-12-16T00:00:00Z','event',previous),/histori/);
 });
+
+
+test('archive uses Workers-compatible manual redirects and refuses redirect responses',async()=>{
+  for(const status of [301,302,303,307,308]){
+    let calls=0;
+    const api=github(token,async(url,options)=>{
+      calls++;
+      assert.equal(url,'https://api.github.com/repos/lukaszst-cz/zielona-marka-archiwum-projektow');
+      assert.equal(options.redirect,'manual');
+      assert.equal(options.headers.Authorization,'Bearer '+token);
+      return new Response(null,{status,headers:{Location:'https://other.example/'}});
+    });
+    await assert.rejects(api.page(),error=>error.status===502);
+    assert.equal(calls,1);
+  }
+});
