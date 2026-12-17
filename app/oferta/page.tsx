@@ -4,6 +4,7 @@ import TotalCostCalculator from "../TotalCostCalculator";
 import { QuickWhatsApp, SiteFooter, SiteHeader } from "../SiteChrome";
 import { addOns, corePackages, monthlyServices, moreCapabilities, packageStandards } from "../site-data";
 import ProcessStandard from "../ProcessStandard";
+import "../offer-page.css";
 
 const description = "Cztery poziomy stron: Wizytówka od 899 zł, Strona jednostronicowa od 1 449 zł, Strona firmowa od 2 999 zł i rozbudowana od 4 499 zł netto. Hosting bez opłat miesięcznych, jasny zakres i dodatki.";
 

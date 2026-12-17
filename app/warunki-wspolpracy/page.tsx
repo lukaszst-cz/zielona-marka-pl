@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "../SafeLink";
 import { SiteFooter, SiteHeader } from "../SiteChrome";
 import { termsDate, termsSections } from "./terms";
+import "../offer-page.css";
 
 export const metadata: Metadata = {
   title: "Warunki współpracy",

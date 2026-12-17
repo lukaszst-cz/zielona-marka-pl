@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "../SafeLink";
 import { QuickWhatsApp, SiteFooter, SiteHeader } from "../SiteChrome";
 import { addOns } from "../site-data";
+import "../offer-page.css";
 
 const description = "Pełny cennik dodatków do pakietów stron internetowych Zielona Marka: teksty, formularze, sekcje, podstrony, Profil Firmy Google, panel edycji, wersje językowe i rozwiązania dodatkowe. Ceny netto.";
 
