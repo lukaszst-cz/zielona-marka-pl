@@ -1,3 +1,4 @@
+@import "../portfolio-fonts.css";
 
 /* Portfolio Zielona Marka: odrębna przestrzeń nazw, bez zmian globalnego layoutu. */
 .zmp-page{background:#061c15;color:#edf4ed;min-height:100vh;overflow:hidden}

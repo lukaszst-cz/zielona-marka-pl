@@ -13,3 +13,6 @@
 .zm-footer .zm-footer-identity h2{font-size:24px!important;line-height:1.25!important;color:#f3f8ee!important;margin:4px 0 6px!important}
 .zm-footer .zm-footer-identity-links{display:grid;gap:6px;margin-top:8px}
 .zm-footer .zm-footer-identity-links a{color:#b0f36c;width:fit-content}
+@media print {
+  .zm-header,.zm-footer,.zm-contact-dock { display:none!important }
+}

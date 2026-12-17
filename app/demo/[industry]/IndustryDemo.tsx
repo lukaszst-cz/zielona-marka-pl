@@ -2,6 +2,7 @@
 import type { AnchorHTMLAttributes } from "react";
 import { useMemo, useState } from "react";
 import { SiteFooter } from "../../SiteChrome";
+import "../backoffice-demo.css";
 
 const Link = ({ href, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) => <a href={href} {...props} />;
 

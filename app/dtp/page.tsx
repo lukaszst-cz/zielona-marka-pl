@@ -3,6 +3,7 @@ import Link from "../SafeLink";
 import DtpQuoteBuilder from "../DtpQuoteBuilder";
 import ProcessStandard from "../ProcessStandard";
 import { QuickWhatsApp, SiteFooter, SiteHeader } from "../SiteChrome";
+import "../offer-page.css";
 
 export const metadata: Metadata = {
   title: "DTP, wizytówki, ulotki i przygotowanie do druku",

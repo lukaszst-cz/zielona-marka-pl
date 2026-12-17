@@ -1,4 +1,5 @@
 import Link from "./SafeLink";
+import "./qa-integrated.css";
 
 const pages = [
   { href: "/standardy-jakosci", label: "Jakość i normy" },
