@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import IndustryDemo from "./IndustryDemo";
+import "../backoffice-demo.css";
 
 const valid=["natura","bistro","dom"];
 export const metadata:Metadata={title:"Demo zaplecza procesowego",description:"Interaktywne zaplecze pokazujące obieg pracy, automatyzacje i KPI.",robots:{index:false,follow:false},openGraph:{images:[]},twitter:{images:[]}};
