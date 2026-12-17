@@ -3,7 +3,7 @@
 /* A lighter menu label keeps navigation calm and separates it from page headings. */
 html body .zm-header .zm-nav-desktop,html body .zm-header :is(.zm-offer-menu>div a,.zm-mobile-menu summary,.zm-mobile-menu>div>a){font-weight:400}
 @media(max-width:700px){html body .zm-v5 .zmh-hero{padding-top:108px!important}}
-html body .zm-v5 .zmh-forest{background:linear-gradient(#061c1340,#061c1370),url('/brand-review-v3/forest-continuous.webp') center/cover fixed}
+html body .zm-v5 .zmh-forest{background:linear-gradient(#061c1340,#061c1370),var(--zmh-forest-photo,url('/brand-review-v3/forest-continuous.webp')) center/cover fixed}
 html body .zm-v5 .zmh-assembly,html body .zm-v5 .zmh-opening{background:transparent}
 html body .zm-v5 :is(.zmh-glass,.zmh-cinema-screen,.zmh-process,.zmh-care-step){background:rgba(3,22,14,.22)!important;backdrop-filter:none!important;box-shadow:0 12px 36px #00150824}
 html body .zm-v5 .zmh-assembly-board>div:not(.zmh-assembly-lines){background:rgba(5,28,18,.24)!important;backdrop-filter:none!important}

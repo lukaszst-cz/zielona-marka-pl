@@ -285,7 +285,22 @@ html:has(.zm-v5){scroll-behavior:smooth;scroll-padding-top:24px}
 .zm-v5 .zmh-forest{background:#061c13}
 .zm-v5 .zmh-opening{min-height:max(1050px,calc(100svh + 140px))}
 .zm-v5 .zmh-opening{background:linear-gradient(90deg,#01190bae 0%,#01190b63 38%,#02150a08 70%),url('/brand-review-v3/forest-continuous.webp') 75% top/cover}
-@media(max-width:700px){.zm-v5 .zmh-opening{background-position:center,75% 80px;background-repeat:no-repeat}}
+@media(max-width:700px) {
+  .zm-v5 { --zmh-forest-photo: url('/brand-review-v3/forest-continuous-mobile.webp'); }
+  .zm-v5 .zmh-opening {
+    background-image: linear-gradient(90deg,#01190bae 0%,#01190b63 38%,#02150a08 70%), var(--zmh-forest-photo);
+    background-position: center,75% 80px;
+    background-repeat: no-repeat;
+  }
+  .zm-v5 .zmh-lower-forest {
+    background-image: linear-gradient(#05190e 0,transparent 200px),linear-gradient(#04180b4d,#03160ccb 45%,#04190a55),var(--zmh-forest-photo);
+  }
+}
+@media(max-width:620px) {
+  .zm-v5 .zmh-lower-forest {
+    background-image: linear-gradient(#05190e 0,transparent 130px),linear-gradient(#04180b4d,#03160ccb 45%,#04190a55),var(--zmh-forest-photo);
+  }
+}
 .zm-v5 .zmh-living-forest{background:transparent}
 .zm-v5 .zmh-living-forest video{mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 230px),transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 calc(100% - 230px),transparent 100%)}
 .zm-v5 .zmh-living-forest:after{background:none}

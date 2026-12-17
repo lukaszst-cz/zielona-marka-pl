@@ -7,23 +7,19 @@ import "./brand-system.css";
 import "./fern-public.css";
 import "./site-refinements.css";
 import "./total-cost.css";
-import "./blog.css";
-import "./full-site-builder.css";
 import "./navigation-refresh.css";
 import "./premium-polish.css";
 import "./process-standard.css";
 import "./premium-clarity.css";
 import "./premium-final-review.css";
 import "./qa-integrated.css";
-import "./blog-layout-unification.css";
 import "./navigation-glass.css";
-import "./guide-article-layout.css";
-import "./blog-contrast-polish.css";
 import "./ui-consistency-202610.css";
 import "./site-design-system.css";
 import "./legal-information.css";
 import "./realizacje-premium.css";
 import "./offer-levels.css";
+import "./portfolio-fonts.css";
 import PolishTypography from "./PolishTypography";
 import CookieConsent from "./CookieConsent";
 import SiteTracking from "./SiteTracking";
@@ -31,11 +27,13 @@ import SiteTracking from "./SiteTracking";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  preload: false,
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -211,12 +209,6 @@ export default async function RootLayout({
   return (
     <html lang={language}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap"
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: "window['ga-disable-G-B3QJ910M2Q']=true;window['ga-disable-G-CYFQ326JRF']=true;",

@@ -49,8 +49,8 @@ export default function ProjectPreview({ kind = "website" }: { kind?: PreviewKin
     <div className="zm-sample-options" aria-label="Przykłady koncepcji">
       {options.map((option, index) => <button type="button" key={option.file} aria-pressed={sample.file === option.file} onClick={() => select(index)}>{option.title.split(" / ")[0]}</button>)}
     </div>
-    <a className="zm-sample-open" href={src} aria-label={`Powiększ: ${sample.title}`} aria-haspopup="dialog" onClick={event => { event.preventDefault(); setZoomed(false); setExpanded(true); }}>
-      {failed ? <p role="alert">Nie udało się wczytać podglądu. Spróbuj ponownie za chwilę.</p> : <img key={src} loading="lazy" decoding="async" src={src} srcSet={`/concept-samples-v2/${sample.file}-640.webp 640w, ${src} 1280w`} sizes="(max-width: 700px) 92vw, 700px" width={1536} height={1024} alt={sample.alt} onError={() => setFailed(true)} />}
+    <a className="zm-sample-open" href={src} aria-label={`Zobacz w pełnym rozmiarze: ${sample.title}`} aria-haspopup="dialog" onClick={event => { event.preventDefault(); setZoomed(false); setExpanded(true); }}>
+      {failed ? <p role="alert">Nie udało się wczytać podglądu. Spróbuj ponownie za chwilę.</p> : <img key={src} loading="lazy" decoding="async" src={src} srcSet={`/concept-samples-v2/${sample.file}-320.webp 320w, /concept-samples-v2/${sample.file}-640.webp 640w, ${src} 1280w`} sizes="(max-width: 700px) 92vw, 700px" width={1536} height={1024} alt={sample.alt} onError={() => setFailed(true)} />}
       <span>Zobacz w pełnym rozmiarze ↗</span>
     </a>
     <figcaption><small>Przykład {choice + 1} z {options.length}</small><strong>{sample.title}</strong><span>Wygenerowana koncepcja fikcyjnej marki. Porównania „przed i po” są symulacją, nie przebudową strony klienta. Materiał poglądowy, nie plik produkcyjny.</span></figcaption>

@@ -155,7 +155,7 @@ body:has(.zm-public:where(:not(.zm-concept))){background:#041a11}
 @media(max-width:600px){:is(.zm-header,.zm-footer,.transport-demo>header) .brand-signature{width:215px}:is(.zm-header,.zm-footer,.transport-demo>header) .brand-apple{width:65px;height:68px}:is(.zm-header,.zm-footer,.transport-demo>header) .brand-wordmark b{font-size:21px}:is(.zm-header,.zm-footer,.transport-demo>header) .brand-wordmark small{font-size:7px}.zm-public:where(:not(.zm-concept)) .faq-list summary{padding:18px 16px;gap:10px;grid-template-columns:1.7rem 1fr 1rem}.zm-public:where(:not(.zm-concept)) .faq-list details>p{padding:0 16px 20px 53px}}
 
 body:has(>.zm-header){background:linear-gradient(90deg,#06170cb0,#06170c40),url('/brand-review-v3/forest-continuous.webp') center top/cover fixed}
-.zm-footer,.zm-v5 .zm-footer{background:linear-gradient(#03170eed,#03170ed9),url('/brand-review-v3/forest-continuous.webp') center bottom/cover!important}
+.zm-footer,.zm-v5 .zm-footer{background:linear-gradient(#03170eed,#03170ed9),var(--zmh-forest-photo,url('/brand-review-v3/forest-continuous.webp')) center bottom/cover!important}
 
 .transport-demo>header .brand-apple{filter:none!important}.transport-demo>header .brand-wordmark{text-shadow:none!important}
 

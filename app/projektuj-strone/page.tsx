@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "../SafeLink";
 import WebsiteConfigurator from "../WebsiteConfigurator";
 import { SiteHeader, SiteFooter, QuickWhatsApp } from "../SiteChrome";
+import "../full-site-builder.css";
 
 export const metadata: Metadata = {
   title: "Kreator całej strony WWW i wycena. ZM Studio",

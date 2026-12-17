@@ -18,22 +18,26 @@ export default function HomeStoryMotion() {
     if (!root || !container || !screen || !holder || !stages.length) return;
 
     // Copy only our authored, static presentation nodes; no HTML string parsing.
-    const fragment = document.createDocumentFragment();
-    const shots = stages.map((stage, index) => {
-      const shot = document.createElement("div");
-      shot.className = "zmh-cine-shot";
-      shot.dataset.stage = String(index);
-      const visual = stage.querySelector<HTMLElement>(".zmh-visual");
-      if (visual) {
-        const content = visual.cloneNode(true) as HTMLElement;
-        // The carousel is an aria-hidden visual; the narrative remains in the chapters.
-        content.setAttribute("aria-hidden", "true");
-        shot.appendChild(content);
-      }
-      fragment.appendChild(shot);
-      return shot;
-    });
-    holder.replaceChildren(fragment);
+    let shots: HTMLElement[] | undefined;
+    const prepareShots = () => {
+      if (shots) return;
+      const fragment = document.createDocumentFragment();
+      shots = stages.map((stage, index) => {
+        const shot = document.createElement("div");
+        shot.className = "zmh-cine-shot";
+        shot.dataset.stage = String(index);
+        const visual = stage.querySelector<HTMLElement>(".zmh-visual");
+        if (visual) {
+          const content = visual.cloneNode(true) as HTMLElement;
+          // The carousel is an aria-hidden visual; the narrative remains in the chapters.
+          content.setAttribute("aria-hidden", "true");
+          shot.appendChild(content);
+        }
+        fragment.appendChild(shot);
+        return shot;
+      });
+      holder.replaceChildren(fragment);
+    };
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let visible = false;
@@ -41,6 +45,7 @@ export default function HomeStoryMotion() {
 
     const update = () => {
       frame = 0;
+      prepareShots();
       const probe = window.innerHeight * 0.46;
       let active = 0;
       let local = 0;
@@ -56,7 +61,7 @@ export default function HomeStoryMotion() {
         stages.forEach((stage, index) => {
           stage.classList.toggle("zmh-is-current", index === active);
           stage.classList.toggle("zmh-is-past", index < active);
-          shots[index]?.classList.toggle("zmh-is-current", index === active);
+          shots?.[index]?.classList.toggle("zmh-is-current", index === active);
           dots[index]?.classList.toggle("zmh-is-current", index <= active);
         });
         if (counter) counter.textContent = `${String(active + 1).padStart(2, "0")} / ${String(stages.length).padStart(2, "0")}`;
@@ -70,8 +75,7 @@ export default function HomeStoryMotion() {
     let enabled = !media.matches && !motionOff;
     root.classList.toggle("zmh-cinema-enhanced", enabled);
     setReduced(media.matches);
-    if (enabled) update();
-    else root.style.removeProperty("--forest-drift");
+    if (!enabled) root.style.removeProperty("--forest-drift");
     const schedule = () => {
       if (enabled && visible && !document.hidden && !frame) frame = window.requestAnimationFrame(update);
     };
@@ -79,7 +83,7 @@ export default function HomeStoryMotion() {
       enabled = !media.matches && !motionOff;
       setReduced(media.matches);
       root.classList.toggle("zmh-cinema-enhanced", enabled);
-      if (enabled) update();
+      if (enabled && visible) schedule();
       else {
         window.cancelAnimationFrame(frame);
         frame = 0;

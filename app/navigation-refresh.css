@@ -61,6 +61,7 @@
     box-sizing:border-box;
     width:min(400px,calc(100vw - 20px));
     max-width:calc(100vw - 20px);
+    max-height:min(760px,calc(82dvh - var(--zm-cookie-clearance,0px)));
     left:auto;
     right:0;
     overflow-y:auto;
