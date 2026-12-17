@@ -10,7 +10,7 @@ const json=b=>JSON.stringify(b,null,2)+'\n';
 const categories=['01-stan-wyjsciowy','02-propozycja','03-korespondencja','04-wspolpraca','05-realizacja'];
 const aliases={smb:'smb-jedrzejuk',pianka:'piankaelectro'};
 const folder=id=>Object.hasOwn(aliases,id)?aliases[id]:id;
-const fail=(status,message)=>Object.assign(new Error(message),{status});
+const fail=(status,message,archiveCode)=>Object.assign(new Error(message),{status,archiveCode});
 const validId=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(s)&&!['__proto__','constructor','prototype'].includes(s);
 const str=(s,max=10000)=>typeof s==='string'&&s.length<=max;
 const safeName=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]/g,'_').replace(/^\.+/,'').slice(0,120)||'plik';
@@ -90,28 +90,35 @@ export function patchPage(html,client){
 }
 export function github(token,fetcher=(url,options)=>globalThis.fetch(url,options)){
   const request=async(path,method='GET',body,raw=false,missing=false)=>{
+    const stage=path===''?'REPO':path.startsWith('/git/ref')?'REF':path.startsWith('/contents/rejestr/index.html')?'PAGE':path.startsWith('/contents/backend/client.js')?'CLIENT':path.startsWith('/contents/'+STATE)?'STATE':'WRITE';
     const started=Date.now();
     const controller=new AbortController();
     const timer=setTimeout(()=>controller.abort(),60000);
     let res;
     try {
       res=await fetcher(BASE+path,{method,headers:{Authorization:'Bearer '+token.trim(),Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'studio-archive','Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),redirect:'manual',signal:controller.signal});
-      console.info('studio-archive github',{method,stage:path.startsWith('/contents/')?'contents':path.startsWith('/git/')?'git':'repository',status:res.status,durationMs:Date.now()-started});
+      console.info('studio-archive github',{method,stage,status:res.status,durationMs:Date.now()-started});
+      if(missing&&res.status===404)return null;
+      if(!res.ok)throw fail([409,422].includes(res.status)?409:502,'GitHub odrzucił operację (HTTP '+res.status+'). Sprawdź dostęp i odśwież rejestr.','GH_'+stage+'_'+res.status);
+      try {
+        return await (raw?res.text():res.json());
+      } catch {
+        throw fail(502,'Nie udało się odczytać odpowiedzi GitHub.','GH_'+stage+'_BODY');
+      }
     } catch(error) {
-      console.error('studio-archive github transport',{method,stage:path.startsWith('/contents/')?'contents':path.startsWith('/git/')?'git':'repository',kind:error instanceof TypeError?'TypeError':controller.signal.aborted?'Timeout':'Error',durationMs:Date.now()-started});
-      throw error;
+      if(error?.archiveCode)throw error;
+      const kind=controller.signal.aborted?'TIMEOUT':'TRANSPORT';
+      console.error('studio-archive github transport',{method,stage,kind,durationMs:Date.now()-started});
+      throw fail(502,'Nie udało się połączyć z GitHub.','GH_'+stage+'_'+kind);
     } finally {
       clearTimeout(timer);
     }
-    if(missing&&res.status===404)return null;
-    if(!res.ok)throw fail([409,422].includes(res.status)?409:502,'GitHub odrzucił operację (HTTP '+res.status+'). Sprawdź dostęp i odśwież rejestr.');
-    return raw?res.text():res.json();
   };
   const head=async()=>{const r=await request('/git/ref/heads/main');return r.object.sha};
-  const check=async()=>{const r=await request('');if(r.private!==true||r.full_name!==REPO)throw fail(403,'Repozytorium musi pozostać prywatne.');};
+  const check=async()=>{const r=await request('');if(r.private!==true||r.full_name!==REPO)throw fail(403,'Repozytorium musi pozostać prywatne.','ARCHIVE_REPO_PRIVATE');};
   return {
-    async page(){await check();const revision=await head();const [html,client]=await Promise.all([request('/contents/rejestr/index.html?ref='+revision,'GET',undefined,true),request('/contents/backend/client.js?ref='+revision,'GET',undefined,true)]);return patchPage(html,client);},
-    async load(){await check();const revision=await head();const raw=await request('/contents/'+STATE+'?ref='+revision,'GET',undefined,true,true);const projects=raw===null?null:JSON.parse(raw).projects;if(raw!==null)validate({revision,projects});return {revision,projects};},
+    async page(){await check();const revision=await head();const [html,client]=await Promise.all([request('/contents/rejestr/index.html?ref='+revision,'GET',undefined,true),request('/contents/backend/client.js?ref='+revision,'GET',undefined,true)]);try{return patchPage(html,client);}catch{throw fail(502,'Niezgodny format interfejsu rejestru.','ARCHIVE_TEMPLATE');}},
+    async load(){await check();const revision=await head();const raw=await request('/contents/'+STATE+'?ref='+revision,'GET',undefined,true,true);let projects=null;if(raw!==null){try{projects=JSON.parse(raw).projects;validate({revision,projects});}catch{throw fail(502,'Nieprawidłowy format zapisanego rejestru.','ARCHIVE_STATE');}}return {revision,projects};},
     async save(data){
       validate(data);await check();const parent=await head();
       if(parent!==data.revision)throw fail(409,'Repozytorium zmieniło się od otwarcia. Odśwież stronę przed ponownym zapisem.');
