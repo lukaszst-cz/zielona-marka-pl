@@ -262,7 +262,8 @@ html:has(.zm-v5){scroll-behavior:smooth;scroll-padding-top:24px}
 .zm-v5 .zmh-project:is(:hover,:focus-visible)>div>span{text-decoration-color:currentColor}
 .zm-v5 .zmh-cine-shot .zmh-flow .zmh-active span{animation:none}
 .zm-v5 .zmh-assembly-lines path{filter:none}
-@keyframes zm-hero-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* Keep the introductory movement without hiding the headline or lead on first paint. */
+@keyframes zm-hero-enter{from{transform:translateY(12px)}to{transform:none}}
 @media(prefers-reduced-motion:no-preference){.zm-v5 .zmh-opening .zmh-hero-copy{animation:zm-hero-enter .65s cubic-bezier(.2,.7,.2,1) both}}
 .zm-v5 .zmh-assembly-board>div:not(.zmh-assembly-lines){background:linear-gradient(135deg,#24433388,#071c16b3);backdrop-filter:blur(6px)}
 .zm-v5 .zmh-water-orbit{overflow:clip}

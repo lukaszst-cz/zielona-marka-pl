@@ -9,3 +9,10 @@ html body main.zm-v5 .zmh-aside-note{font-size:12px;color:#e8f2df}
 @media(max-width:700px){html body main.zm-v5 .zmh-hero-copy .zmh-trust-note{font-size:16px!important}html body main.zm-v5 .zmh-hero-copy .zmh-price-note{font-size:13.5px!important}}
 html body main.zm-v5 .zmh-modernization-links{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0}
 html body main.zm-v5 .zmh-modernization-links .zmh-text-link{margin-top:10px}
+.zm-v5 .zmh-quality-resources {
+  border-top: 1px solid rgba(206, 228, 192, .36);
+  padding: 20px 0 clamp(40px, 5vw, 64px);
+}
+.zm-v5 .zmh-quality-resources .zmh-text-link {
+  margin-top: 0;
+}

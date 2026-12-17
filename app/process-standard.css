@@ -98,13 +98,6 @@
   font-weight: 650;
   text-underline-offset: 6px;
 }
-.zm-v5 .zmh-quality-resources {
-  border-top: 1px solid rgba(206, 228, 192, .36);
-  padding: 20px 0 clamp(40px, 5vw, 64px);
-}
-.zm-v5 .zmh-quality-resources .zmh-text-link {
-  margin-top: 0;
-}
 @media (max-width: 900px) {
   .zm-v5 .zm-process-standard--home .zm-process-standard__wrap {
     width: calc(100% - 48px);
