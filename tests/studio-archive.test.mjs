@@ -64,3 +64,35 @@ test('archive uses Workers-compatible manual redirects and refuses redirect resp
     assert.equal(calls,1);
   }
 });
+
+
+test('owner receives a safe diagnostic for GitHub HTTP and transport errors',async()=>{
+  for(const [fetcher,code] of [
+    [async()=>new Response('private response test-token',{status:401}),'GH_REPO_401'],
+    [async()=>{throw new TypeError('secret test-token')},'GH_REPO_TRANSPORT'],
+    [async()=>new Response('not json test-token'),'GH_REPO_BODY']
+  ]){
+    for(const page of [true,false]){
+      const res=await forwardArchive(request(),{page,owner,token,makeApi:()=>github(token,fetcher)});
+      assert.equal(res.status,502);
+      assert.match(res.headers.get('cache-control'),/no-store/);
+      const body=await res.text();
+      assert.match(body,new RegExp(code));
+      assert.doesNotMatch(body,/test-token|private response|secret/);
+    }
+  }
+});
+
+test('missing token and incompatible archive client have distinct diagnostics',async()=>{
+  const missing=await forwardArchive(request(),{page:true,owner,token:''});
+  assert.equal(missing.status,503);
+  assert.match(await missing.text(),/ARCHIVE_TOKEN/);
+  const invalid=await forwardArchive(request(),{page:true,owner,token,makeApi:()=>({...mock,page:async()=>'<html>private content</html>'})});
+  assert.equal(invalid.status,502);
+  const body=await invalid.text();
+  assert.match(body,/ARCHIVE_REWRITE/);
+  assert.doesNotMatch(body,/private content/);
+  const denied=await forwardArchive(request(),{page:true,owner:null,token:''});
+  assert.equal(denied.status,403);
+  assert.doesNotMatch(await denied.text(),/ARCHIVE_TOKEN/);
+});
