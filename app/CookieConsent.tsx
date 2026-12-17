@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const STORAGE_KEY = "zm_analytics_consent";
 const MEASUREMENT_ID = "G-CYFQ326JRF";
@@ -85,6 +85,28 @@ export default function CookieConsent() {
   const [choice, setChoice] = useState<"accepted" | "denied" | null>(null);
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
+  const bannerRef = useRef<HTMLElement>(null);
+  const visible = ready && (!choice || open);
+
+  useEffect(() => {
+    const banner = bannerRef.current;
+    if (!visible || !banner) return;
+
+    const root = document.documentElement;
+    const updateClearance = () => {
+      const clearance = window.innerHeight - banner.getBoundingClientRect().top + 8;
+      root.style.setProperty("--zm-cookie-clearance", `${clearance}px`);
+    };
+    const observer = new ResizeObserver(updateClearance);
+    observer.observe(banner);
+    window.addEventListener("resize", updateClearance);
+    updateClearance();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateClearance);
+      root.style.removeProperty("--zm-cookie-clearance");
+    };
+  }, [visible]);
 
   useEffect(() => {
     let saved: "accepted" | "denied" | null = null;
@@ -111,10 +133,10 @@ export default function CookieConsent() {
     }
   }
 
-  if (!ready || (choice && !open)) return null;
+  if (!visible) return null;
 
   return (
-    <aside className="cookie-banner" aria-label="Ustawienia plików cookie">
+    <aside ref={bannerRef} className="cookie-banner" aria-label="Ustawienia plików cookie">
       <div>
         <span>PRYWATNOŚĆ I POMIAR</span>
         <b>Czy mogę mierzyć odwiedziny strony?</b>

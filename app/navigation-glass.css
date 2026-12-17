@@ -122,5 +122,5 @@
     -webkit-backdrop-filter:none;backdrop-filter:none;
     border:1px solid rgba(184,212,164,.42);
     box-shadow:0 22px 60px rgba(0,0,0,.5)}
-  html body .zm-header .zm-mobile-menu[open] .zm-mobile-menu-shortcuts a{background:#163b27}
+  html body .zm-header .zm-mobile-menu[open] .zm-mobile-menu-shortcuts a:not(.zm-mega-price){background:#163b27}
 }

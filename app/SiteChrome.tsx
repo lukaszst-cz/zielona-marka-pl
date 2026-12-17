@@ -1,5 +1,5 @@
 import Link from "./SafeLink";
-import Image from "next/image";
+import StaticImage from "./StaticImage";
 import BrandSignature from "./BrandSignature";
 import DemoAssistant from "./DemoAssistant";
 import SiteNavigationBehavior from "./SiteNavigationBehavior";
@@ -18,7 +18,7 @@ export const offerGroups = [
       ["Modernizacja strony", "/modernizacja-strony"],
       ["Bezpłatna koncepcja", "/bezplatna-koncepcja-strony"],
       ["Opieka nad stroną", "/opieka-nad-strona"],
-      ["Standardy jakości", "/standard-jakosci"],
+      ["Standard procesu projektowego", "/standard-jakosci"],
     ],
   },
   {
@@ -60,7 +60,7 @@ function LanguageSwitch({ english }: { english: boolean }) {
 
 export function SiteHeader({ english = false }: { english?: boolean }) {
   return <header className="zm-header"><nav className="zm-nav" aria-label={english ? "Main navigation" : "Główna nawigacja"}>
-    <Link className="zm-brand" href={english ? "/en" : "/"} aria-label="Zielona Marka"><BrandSignature /></Link>
+    <Link className="zm-brand" href={english ? "/en" : "/"} aria-label="Zielona Marka"><BrandSignature eager /></Link>
     <div className="zm-nav-desktop">
       {english
         ? <Link href="/en#services">Services</Link>
@@ -101,9 +101,9 @@ export function SiteFooter({ english = false }: { english?: boolean }) {
   return <footer className="zm-footer"><div className="zm-footer2">
     <div className="zm-footer2-grid">
       <div className="zm-footer2-col zm-footer2-brand"><Link href={english ? "/en" : "/"} aria-label="Zielona Marka"><BrandSignature /></Link><p>{english ? "Website design and modernisation for small businesses." : "Projektowanie i modernizacja stron internetowych dla małych firm."}</p><a href="tel:+48450458466">+48 450 458 466</a><a href="mailto:kontakt@zielona-marka.pl">kontakt@zielona-marka.pl</a><span>{english ? "Marki, Masovian Voivodeship, Poland" : "Marki, woj. mazowieckie"}</span><div className="zm-footer-social-links">
-        <a href={socialLinks.facebook} target="_blank" rel="noopener noreferrer"><Image src="/podpis-email/icon-facebook.png" width={22} height={22} alt="" unoptimized />Facebook <span aria-hidden="true">↗</span></a>
-        <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer"><Image src="/podpis-email/icon-instagram.png" width={22} height={22} alt="" unoptimized />Instagram <span aria-hidden="true">↗</span></a>
-        <a href={socialLinks.github} target="_blank" rel="noopener noreferrer"><Image src="/icon-github-zielona-marka.svg" width={22} height={22} alt="" unoptimized />GitHub <span aria-hidden="true">↗</span></a>
+        <a href={socialLinks.facebook} target="_blank" rel="noopener noreferrer"><StaticImage src="/podpis-email/icon-facebook.png" width={22} height={22} alt="" />Facebook <span aria-hidden="true">↗</span></a>
+        <a href={socialLinks.instagram} target="_blank" rel="noopener noreferrer"><StaticImage src="/podpis-email/icon-instagram.png" width={22} height={22} alt="" />Instagram <span aria-hidden="true">↗</span></a>
+        <a href={socialLinks.github} target="_blank" rel="noopener noreferrer"><StaticImage src="/icon-github-zielona-marka.svg" width={22} height={22} alt="" />GitHub <span aria-hidden="true">↗</span></a>
       </div></div>
       <div className="zm-footer2-col"><h2>{english ? "Explore" : "Oferta"}</h2>{english ? <><Link href="/en#services">Services</Link><Link href="/en#projects">Projects</Link><Link href="/en#process">Working together</Link></> : <><Link href="/oferta">Strony internetowe i cennik</Link><Link href="/cennik-dodatkow">Cennik dodatków</Link><Link href="/modernizacja-strony">Modernizacja strony</Link><Link href="/opieka-nad-strona">Opieka nad stroną</Link><Link href="/dtp">DTP i materiały do druku</Link><Link href="/projektuj-strone">ZM Studio: kreator strony</Link></>}</div>
       <div className="zm-footer2-col"><h2>{english ? "Company" : "Firma"}</h2>{english ? <><Link href="/poradnik">Blog (PL)</Link><Link href="/status" rel="nofollow">Client area (PL)</Link></> : <><Link href="/portfolio">Portfolio</Link><Link href="/jak-pracuje">Współpraca</Link><Link href="/warunki-wspolpracy">Warunki współpracy</Link><Link href="/standardy-jakosci">Standardy jakości</Link><Link href="/poradnik">Blog</Link><Link href="/status" rel="nofollow">Strefa klienta</Link><Link href="/studio" rel="nofollow">Panel administratora</Link></>}</div>

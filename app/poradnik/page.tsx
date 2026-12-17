@@ -4,6 +4,8 @@ import Link from "../SafeLink";
 import { GuideBreadcrumbs, GuideFaq } from "../GuideElements";
 import { QuickWhatsApp, SiteFooter, SiteHeader } from "../SiteChrome";
 import BlogExplorer from "./BlogExplorer";
+import "../blog.css";
+import "../blog-layout-unification.css";
 import { blogArticles } from "./blog-data";
 
 export const metadata: Metadata = {

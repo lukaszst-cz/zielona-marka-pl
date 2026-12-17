@@ -31,7 +31,11 @@ export default function ForestHero(){
   if(userMuted.current)return;
   const attempt=++soundAttempt.current;
   if(!audio.current){
-   const sound=new Audio('/brand-review-v5/freesound_community-water-08-69295.mp3');
+   const sound=new Audio();
+   sound.preload='none';
+   sound.src=sound.canPlayType('audio/ogg; codecs="opus"')
+    ? '/brand-review-v5/freesound_community-water-08-69295.opus'
+    : '/brand-review-v5/freesound_community-water-08-69295.mp3';
    sound.loop=true;
    sound.volume=.15;
    sound.playbackRate=1;
@@ -50,7 +54,7 @@ export default function ForestHero(){
   const connection=(navigator as Navigator & {connection?:{saveData?:boolean}}).connection;
   let visible=true;
   const updateControls=()=>{const rect=el.getBoundingClientRect();setInView(rect.top<innerHeight*.9&&rect.bottom>innerHeight*.65)};
-  const update=()=>{setReduced(media.matches);if(media.matches||paused||document.hidden||!visible||connection?.saveData||!userIntent.current){el.pause();return;}if(!el.getAttribute('src'))el.src=matchMedia('(max-width: 700px)').matches?'/brand-review-v5/fern-moss-stream-mobile-20260929.mp4':'/brand-review-v5/fern-moss-stream-20260919.mp4';el.play().catch(()=>{});};
+  const update=()=>{setReduced(media.matches);if(media.matches||paused||document.hidden||!visible||connection?.saveData||!userIntent.current){el.pause();return;}if(!el.getAttribute('src'))el.src=matchMedia('(max-width: 700px)').matches?'/brand-review-v5/fern-moss-stream-mobile-20260929.mp4':'/brand-review-v5/fern-moss-stream-desktop-h264.mp4';el.play().catch(()=>{});};
   const markIntent=()=>{userIntent.current=true;update()};
   const onScroll=()=>{updateControls();if(scrollY>48)markIntent()};
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;updateControls();update()});observer.observe(el);

@@ -837,7 +837,9 @@ test("blog hub uses one public layout, matching the offer and DTP", async () => 
   assert.match(css, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
   assert.match(css, /@media \(max-width: 800px\)/);
   const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
-  assert.ok(layout.indexOf('import "./blog-layout-unification.css"') > layout.indexOf('import "./qa-integrated.css"'), "Blog overrides must follow other shared styles");
+  const blogPage = await readFile(new URL("../app/poradnik/page.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(layout, /blog-layout-unification\.css/, "Blog overrides must stay off unrelated routes");
+  assert.match(blogPage, /import "\.\.\/blog\.css";\s*import "\.\.\/blog-layout-unification\.css";/, "Blog overrides must follow the base blog styles");
 });
 
 
