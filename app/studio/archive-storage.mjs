@@ -88,9 +88,21 @@ export function patchPage(html,client){
     .replace('Usunięto zrzut z lokalnej karty.','Ukryto zrzut w bieżącej karcie.')
     .replace('(${im.date}, ${im.kind}).`});await save();renderDetail()})}', '(${im.date}, ${im.kind}).`});await save({projectId:p.id,category:({a:"01-stan-wyjsciowy",b:"02-propozycja",c:"05-realizacja"})[k],name:file.name,date:im.date,note:im.kind+" | "+im.device+" | "+im.url,base64:data.slice(data.indexOf(",")+1)});renderDetail()})}');
 }
-export function github(token,fetcher=fetch){
+export function github(token,fetcher=(url,options)=>globalThis.fetch(url,options)){
   const request=async(path,method='GET',body,raw=false,missing=false)=>{
-    const res=await fetcher(BASE+path,{method,headers:{Authorization:'Bearer '+token,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'studio-archive','Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(60000)});
+    const started=Date.now();
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),60000);
+    let res;
+    try {
+      res=await fetcher(BASE+path,{method,headers:{Authorization:'Bearer '+token.trim(),Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'studio-archive','Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),redirect:'manual',signal:controller.signal});
+      console.info('studio-archive github',{method,stage:path.startsWith('/contents/')?'contents':path.startsWith('/git/')?'git':'repository',status:res.status,durationMs:Date.now()-started});
+    } catch(error) {
+      console.error('studio-archive github transport',{method,stage:path.startsWith('/contents/')?'contents':path.startsWith('/git/')?'git':'repository',kind:error instanceof TypeError?'TypeError':controller.signal.aborted?'Timeout':'Error',durationMs:Date.now()-started});
+      throw error;
+    } finally {
+      clearTimeout(timer);
+    }
     if(missing&&res.status===404)return null;
     if(!res.ok)throw fail([409,422].includes(res.status)?409:502,'GitHub odrzucił operację (HTTP '+res.status+'). Sprawdź dostęp i odśwież rejestr.');
     return raw?res.text():res.json();
