@@ -1,4 +1,5 @@
 import Link from "./SafeLink";
+import "./process-standard.css";
 
 type Variant = "home" | "offer" | "web" | "dtp" | "crm" | "qa";
 

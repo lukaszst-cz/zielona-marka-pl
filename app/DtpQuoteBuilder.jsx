@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { trackAnalyticsEvent } from "./CookieConsent";
 import { saveQuoteTransfer } from "./QuoteTransfer";
 import { asMoney, dtpFormats, dtpKinds, periodOptions, priceDtp } from "./dtp-pricing.mjs";
+import "./total-cost.css";
 
 const defaults = {
   kind: "folder", format: "a4", pages: 4, copies: 500,

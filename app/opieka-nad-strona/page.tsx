@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "../SafeLink";
 import { QuickWhatsApp, SiteFooter, SiteHeader } from "../SiteChrome";
+import "../total-cost.css";
 
 export const metadata: Metadata = {
   title: "Opieka nad stroną, hosting i koszty utrzymania",

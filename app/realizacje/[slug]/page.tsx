@@ -4,6 +4,7 @@ import Link from "../../SafeLink";
 import { notFound } from "next/navigation";
 import { concepts } from "../../content";
 import { SiteFooter } from "../../SiteChrome";
+import "../../realizacje-premium.css";
 
 type Slug = keyof typeof concepts;
 

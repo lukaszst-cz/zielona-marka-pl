@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { trackAnalyticsEvent } from "./CookieConsent";
 import { saveQuoteTransfer } from "./QuoteTransfer";
+import "./total-cost.css";
 
 type PackageId = "wizytowka" | "jednostronicowa" | "firmowa" | "rozbudowana";
 

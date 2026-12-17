@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "../../SafeLink";
 import { QuickWhatsApp, SiteFooter, SiteHeader } from "../../SiteChrome";
+import "../../realizacje-premium.css";
 
 export const metadata: Metadata = {
   title: "TransportFlow 360 | proces transportowy",
