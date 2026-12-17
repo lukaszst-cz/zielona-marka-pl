@@ -23,7 +23,7 @@ export function rewriteArchivePage(html) {
 
 function archiveError(message, status, page, code) {
   const diagnostic = typeof code === 'string' && /^(?:GH_(?:REPO|REF|PAGE|CLIENT|STATE|WRITE)_(?:[1-5][0-9]{2}|TIMEOUT|TRANSPORT|BODY)|ARCHIVE_(?:TOKEN|TEMPLATE|STATE|REPO_PRIVATE|REWRITE|UNKNOWN))$/.test(code) ? code : null;
-  if (!page) return privateJson({ error: message, ...(diagnostic ? { diagnostic } : {}) }, { status });
+  if (!page) return privateJson({ error: diagnostic ? `${message} Kod: ${diagnostic}.` : message, ...(diagnostic ? { diagnostic } : {}) }, { status });
   return new Response(`<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Archiwum projektów</title><body style="background:#08281b;color:#f5f8f1;font:16px/1.65 Arial,sans-serif;padding:24px"><h1 style="font-size:24px">Archiwum chwilowo niedostępne</h1><p>${message}</p>${diagnostic ? `<p>Kod diagnostyczny: <code>${diagnostic}</code></p>` : ''}<a style="color:#b0f36c" href="/api/studio/archive">Spróbuj ponownie</a></body></html>`, { status, headers: archiveHeaders("text/html; charset=utf-8") });
 }
 
