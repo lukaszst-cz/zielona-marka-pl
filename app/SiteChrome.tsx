@@ -17,6 +17,7 @@ export const offerGroups = [
       ["Cennik dodatków", "/cennik-dodatkow"],
       ["Modernizacja strony", "/modernizacja-strony"],
       ["Bezpłatna koncepcja", "/bezplatna-koncepcja-strony"],
+      ["Bezpłatny skaner strony", "/darmowy-audyt"],
       ["Opieka nad stroną", "/opieka-nad-strona"],
       ["Standard procesu projektowego", "/standard-jakosci"],
     ],
