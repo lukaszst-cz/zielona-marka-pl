@@ -29,6 +29,22 @@ export const blogArticles: BlogArticle[] = [
     featured: true,
   },
   {
+    href: "/poradnik/strona-internetowa-dla-firmy-budowlanej-i-remontowej",
+    title: "Strona dla firmy budowlanej i remontowej: co musi zawierać?",
+    summary: "Zdjęcia przed i po, obszar dojazdu, prosty formularz wyceny i szybka wersja mobilna, czyli co realnie przynosi zlecenia.",
+    category: "www",
+    publishedAt: "2026-12-22T11:30:00+01:00",
+    minutes: 7,
+  },
+  {
+    href: "/poradnik/modernizacja-starej-strony-kiedy-warto-i-ile-kosztuje",
+    title: "Modernizacja starej strony WWW: poprawić czy zrobić od nowa?",
+    summary: "5 prostych kryteriów decyzji, zachowanie domeny i pozycji w Google oraz realne widełki czasowe i cenowe.",
+    category: "seo",
+    publishedAt: "2026-12-22T11:00:00+01:00",
+    minutes: 6,
+  },
+  {
     href: "/poradnik/ile-kosztuje-projekt-gazetki",
     title: "Ile kosztuje projekt gazetki reklamowej?",
     summary: "Dlaczego dwie gazetki o tej samej liczbie stron mogą kosztować inaczej? Wyjaśniam wpływ zdjęć, materiałów i kolejnych wydań.",

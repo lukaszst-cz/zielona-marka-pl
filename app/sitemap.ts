@@ -31,6 +31,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/spokojny-pc-plus`, lastModified: new Date("2026-10-08"), changeFrequency: "monthly", priority: .68 },
     { url: `${base}/poradnik`, lastModified: new Date("2026-12-22"), changeFrequency: "weekly", priority: .85 },
     { url: `${base}/poradnik/jak-pojawic-sie-w-chatgpt-i-ai-google`, lastModified: new Date("2026-12-22"), changeFrequency: "monthly", priority: .86 },
+    { url: `${base}/poradnik/strona-internetowa-dla-firmy-budowlanej-i-remontowej`, lastModified: new Date("2026-12-22"), changeFrequency: "monthly", priority: .85 },
+    { url: `${base}/poradnik/modernizacja-starej-strony-kiedy-warto-i-ile-kosztuje`, lastModified: new Date("2026-12-22"), changeFrequency: "monthly", priority: .85 },
     { url: `${base}/poradnik/jak-przygotowac-pdf-do-druku`, lastModified: new Date("2026-10-14"), changeFrequency: "monthly", priority: .78 },
     { url: `${base}/poradnik/jak-uporzadkowac-zapytania-klientow`, lastModified: new Date("2026-10-14"), changeFrequency: "monthly", priority: .78 },
     { url: `${base}/poradnik/dlaczego-strona-firmy-nie-przynosi-zapytan`, lastModified: new Date("2026-10-07"), changeFrequency: "monthly", priority: .8 },
