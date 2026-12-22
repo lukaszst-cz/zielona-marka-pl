@@ -193,6 +193,34 @@ export default function AuditClient() {
             ))}
           </div>
 
+          <div
+            style={{
+              background: "rgba(255,255,255,0.05)",
+              border: "1px solid rgba(114,212,152,0.3)",
+              borderRadius: "12px",
+              padding: "14px 16px",
+              display: "grid",
+              gap: "8px",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", fontSize: "14px" }}>
+              <span><strong>Porównanie:</strong> Twoja strona ({result.overall}/100) vs standard Zielona Marka (100/100)</span>
+              <a
+                className="text-link"
+                href="/raport/f1e193c61bffd92417b767f63f3b1388"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Zobacz nasz żywy raport na przykładzie zielona-marka.pl ↗
+              </a>
+            </div>
+            <p style={{ margin: 0, fontSize: "13px", opacity: 0.85 }}>
+              {result.overall < 80
+                ? "Wykryte braki techniczne i mobilne często powodują, że 30% do 50% klientów na telefonie zamyka stronę jeszcze przed kliknięciem telefonu lub formularza."
+                : "Strona ma dobrą bazę. Usunięcie wskazanych niżej drobnych braków może poprawić widoczność w Google oraz w odpowiedziach ChatGPT i Perplexity."}
+            </p>
+          </div>
+
           <div>
             <h3 style={{ margin: "0 0 10px" }}>Wykryte elementy do poprawy</h3>
             {result.findings.length > 0 ? (
