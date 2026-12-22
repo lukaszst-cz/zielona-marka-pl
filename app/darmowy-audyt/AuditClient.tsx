@@ -31,6 +31,7 @@ export default function AuditClient() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<AuditResult | null>(null);
+  const [orderValue, setOrderValue] = useState(400);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -219,6 +220,47 @@ export default function AuditClient() {
                 ? "Wykryte braki techniczne i mobilne często powodują, że 30% do 50% klientów na telefonie zamyka stronę jeszcze przed kliknięciem telefonu lub formularza."
                 : "Strona ma dobrą bazę. Usunięcie wskazanych niżej drobnych braków może poprawić widoczność w Google oraz w odpowiedziach ChatGPT i Perplexity."}
             </p>
+            <div
+              style={{
+                marginTop: "6px",
+                padding: "12px 14px",
+                borderRadius: "10px",
+                background: "rgba(10, 24, 17, 0.55)",
+                border: "1px solid rgba(154,212,174,0.22)",
+                display: "grid",
+                gap: "8px",
+              }}
+            >
+              <label style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", fontSize: "13px" }}>
+                <span>Średnia wartość 1 zlecenia w Twojej firmie:</span>
+                <strong>{orderValue.toLocaleString("pl-PL")} zł</strong>
+              </label>
+              <input
+                type="range"
+                min={100}
+                max={5000}
+                step={50}
+                value={orderValue}
+                onChange={(e) => setOrderValue(Number(e.target.value) || 400)}
+                aria-label="Średnia wartość jednego zlecenia w złotych"
+                style={{ width: "100%", accentColor: "#72d498" }}
+              />
+              {(() => {
+                const minLeads = result.overall < 60 ? 4 : result.overall < 80 ? 3 : 2;
+                const maxLeads = result.overall < 60 ? 6 : result.overall < 80 ? 5 : 3;
+                return (
+                  <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: "8px", fontSize: "13px" }}>
+                    <span>Szacowane utracone zapytania: <strong>{minLeads} do {maxLeads} / mies.</strong></span>
+                    <span>
+                      Ucieka ok.{" "}
+                      <strong style={{ color: "#fde68a" }}>
+                        {(orderValue * minLeads).toLocaleString("pl-PL")} do {(orderValue * maxLeads).toLocaleString("pl-PL")} zł/mies.
+                      </strong>
+                    </span>
+                  </div>
+                );
+              })()}
+            </div>
           </div>
 
           <div>
