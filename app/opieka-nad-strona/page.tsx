@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "../SafeLink";
+import { GuideFaq } from "../GuideElements";
 import { QuickWhatsApp, SiteFooter, SiteHeader } from "../SiteChrome";
 import "../total-cost.css";
 
@@ -38,8 +39,35 @@ const care = [
   },
 ] as const;
 
+const careFaq = [
+  ["Czy opieka nad stroną jest obowiązkowa po jej zrobieniu?", "Nie. Opieka jest całkowicie dobrowolna i można ją uruchomić w dowolnym momencie albo wypowiedzieć z końcem miesiąca bez okresu wiążącego."],
+  ["Co dokładnie sprawdza monitoring 24/7 Zielona Marka?", "Automatyczne boty sprawdzają co minutę dostępność strony, ważność certyfikatu SSL, termin odnowienia domeny, działanie formularza kontaktowego, bezpieczeństwo oraz podstawowe wskaźniki SEO i widoczności w AI."],
+  ["Czy w pakiecie opieki dostaję miesięczny raport?", "Tak. Klient otrzymuje czytelny link do żywego raportu stanu strony (dostępność 30 dni, szybkość, wykonane prace oraz priorytety SEO), który można w każdej chwili zapisać jako PDF."],
+  ["Ile kosztuje pojedyncza zmiana na stronie bez abonamentu?", "Pojedyncze zmiany treści, cennika lub zdjęć wyceniamy przed rozpoczęciem pracy według stawki 150 zł netto za godzinę, bez konieczności podpisywania stałej umowy."],
+  ["Czy mogę objąć opieką stronę zrobioną wcześniej przez kogoś innego?", "Tak. Zaczynamy od krótkiego sprawdzenia technicznego (możesz je uruchomić bezpłatnie w 3 sekundy na stronie darmowego audytu), a następnie dobieramy zakres monitoringu lub modernizacji."],
+] as const;
+
 export default function CarePage() {
+  const faqData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: careFaq.map(([question, answer]) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Strona główna", item: "https://zielona-marka.pl/" },
+      { "@type": "ListItem", position: 2, name: "Opieka nad stroną", item: "https://zielona-marka.pl/opieka-nad-strona" },
+    ],
+  };
   return <><SiteHeader /><main className="zm-public">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
     <section className="page-hero shell"><span className="eyebrow"><i />PO PUBLIKACJI / PRZEJRZYSTE KOSZTY</span><h1>Strona działa. <em>Opieka jest opcjonalna.</em></h1><p>Za projekt strony płacisz raz. Hosting jest w cenie pakietu, bez opłat miesięcznych, a domena jest Twoja. Opieka i obsługa Google są opcjonalne i rozliczane miesięcznie.</p><div className="hero-actions"><Link className="button" href="/oferta#kalkulator-pelnego-kosztu">Oblicz pełny koszt <span>↗</span></Link><Link className="text-link" href="/darmowy-audyt">Sprawdź swoją stronę za darmo ↗</Link><a className="text-link" href="#pakiety-opieki">Porównaj opiekę ↓</a></div></section>
     <section className="section shell" id="pakiety-opieki"><div className="section-head"><div><span className="section-no">TRZY USŁUGI MIESIĘCZNE</span><h2>Wybierz tylko to, czego potrzebujesz.</h2></div><p>Ceny są orientacyjne i podane netto za miesiąc. Zanim podejmiesz decyzję, ustalimy zakres pomocy, technologie i czas reakcji. Nie musisz wybierać abonamentu.</p></div>
       <div className="extra-grid care-plans">{care.map((item, index) => <article className="care-plan-card" key={item.title}><span className="section-no">{item.label}</span><h3>{item.title}</h3><strong className="zm-care-price">{item.price} <small>netto / mies.</small></strong><p className="care-plan-audience">{item.forWhom}</p><p className="care-plan-benefit"><strong>Co zyskujesz?</strong> {item.benefit}</p><h4 className="zm-package-list-label">Co obejmuje pakiet?</h4><ul>{item.points.map((point) => <li key={point}>{point}</li>)}</ul><p className="care-plan-difference"><strong>{index === 0 ? "Najważniejsze:" : "Za wyższą cenę:"}</strong> {item.difference}</p><p className="legal-note"><strong>Ważne:</strong> {item.note}</p><Link href={"/kontakt?pakiet=" + encodeURIComponent(item.title)}>Zapytaj o {item.title} ↗</Link></article>)}</div><p className="care-plans-disclaimer">W każdym pakiecie ustalamy obsługiwany system, sposób zgłaszania problemów i harmonogram kontroli. Niewykorzystane minuty nie przechodzą automatycznie na kolejny miesiąc, warunki potwierdzamy w ofercie.</p>
@@ -48,5 +76,6 @@ export default function CarePage() {
       <div><h3>Elementy rachunku</h3><ul className="check-list"><li>Domena, opłata za rejestrację i osobna, niekiedy znacznie wyższa opłata za odnowienie</li><li>Hosting prostej strony u nas: w cenie pakietu, bez opłat miesięcznych</li><li>HTTPS i SSL: w cenie pakietu</li><li>Skrzynki pocztowe, kopie, licencje i płatne dodatki, według wybranego operatora</li><li>Opieka marki Zielona Marka: osobna, dobrowolna usługa</li></ul><p className="legal-note">Przykład ceny domeny .pl: OVHcloud podaje 16,69 zł netto za rejestrację i 58,99 zł netto za odnowienie; cyber_Folks 9,90 zł i 179 zł netto. Ceny zależą od dnia zamówienia, promocji i dostawcy. Źródła: <a href="https://www.ovhcloud.com/pl/domains/tld/pl/" target="_blank" rel="noreferrer">cennik OVHcloud ↗</a> i <a href="https://cyberfolks.pl/domeny/cennik/" target="_blank" rel="noreferrer">cennik cyber_Folks ↗</a>.</p></div></div></section>
     <section className="section shell" id="rozwoj"><div className="section-head"><div><span className="section-no">ROZWÓJ W TWOIM TEMPIE</span><h2>Zmiany i nowe funkcje bez obowiązkowego abonamentu.</h2></div><p>Potrzebujesz nowego zdjęcia, zmiany cennika albo kolejnej podstrony? Możesz zlecić to osobno, bez przechodzenia na stały abonament.</p></div><div className="extra-grid"><article><h3>Nowe treści i podstrony</h3><p>Oferta, przykłady realizacji i widoczność lokalna. Zakres ustalamy przed rozpoczęciem.</p><Link href="/modernizacja-strony">Modernizacja strony ↗</Link></article><article><h3>Formularze, sprzedaż i rezerwacje</h3><p>Wyceny online, vouchery, sklep lub kalendarz zapisów, zakres i koszt ustalamy osobno.</p><Link href="/oferta#wiecej">Zobacz rozwiązania ↗</Link></article><article><h3>DTP i materiały firmowe</h3><p>Ulotki, wizytówki i gazetki mogą korzystać z tych samych kolorów i treści co strona.</p><Link href="/dtp">Sprawdź DTP ↗</Link></article></div></section>
     <section className="section shell price-rules"><div><span className="section-no">BEZ UKRYTYCH OPŁAT</span><h2>Przed podpisaniem umowy ustalamy odpowiedzialność.</h2></div><ol><li><b>Własność kont</b>, domena, hosting i usługi zewnętrzne na dane klienta.</li><li><b>Zakres opieki</b>, jasno wskazujemy co obejmuje abonament, a co dodatkowe zlecenie.</li><li><b>Koszty odnowienia</b>, pokazujemy pierwszy i kolejny rok, nie tylko promocyjną cenę.</li><li><b>Bez gwarancji pozycji Google</b>, utrzymanie techniczne nie oznacza abonamentu na SEO.</li></ol></section>
+    <GuideFaq items={careFaq} />
   </main><QuickWhatsApp /><SiteFooter /></>;
 }
