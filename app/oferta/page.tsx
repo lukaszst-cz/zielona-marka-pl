@@ -7,7 +7,7 @@ import ProcessStandard from "../ProcessStandard";
 import "../total-cost.css";
 import "../offer-page.css";
 
-const description = "Cztery poziomy stron: Wizytówka od 899 zł, Strona jednostronicowa od 1 449 zł, Strona firmowa od 2 999 zł i rozbudowana od 4 499 zł netto. Hosting bez opłat miesięcznych, jasny zakres i dodatki.";
+const description = "Cztery pakiety stron: Wizytówka od 899 zł, Jednostronicowa od 1 449 zł, Firmowa od 2 999 zł i Rozbudowana od 4 499 zł netto. Bez opłat za hosting.";
 
 export const metadata: Metadata = { title: "Strony internetowe: cennik i zakres pakietów", description, alternates: { canonical: "/oferta" },
   openGraph: { type: "website", url: "/oferta", title: "Strony internetowe: cennik i zakres pakietów | Zielona Marka", description, images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Zielona Marka: strony internetowe, DTP i rozwiązania dla firm" }] },
