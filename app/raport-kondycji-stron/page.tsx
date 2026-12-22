@@ -4,9 +4,9 @@ import { QuickWhatsApp, SiteFooter, SiteHeader } from "../SiteChrome";
 import LiveBenchmarkNumbers from "./LiveBenchmarkNumbers";
 
 export const metadata: Metadata = {
-  title: "Raport kondycji stron małych firm w Polsce (SEO, szybkość, RODO i AI)",
+  title: "Raport kondycji stron małych firm w Polsce",
   description:
-    "Aktualne statystyki techniczne stron internetowych lokalnych firm w Polsce: średni wynik SEO, gotowość na wyszukiwarki AI (ChatGPT, Perplexity), szybkość mobilna oraz RODO.",
+    "Aktualne statystyki stron małych firm w Polsce: średni wynik SEO, gotowość na wyszukiwarki AI (ChatGPT, Perplexity), szybkość mobilna oraz RODO.",
   alternates: { canonical: "/raport-kondycji-stron" },
   openGraph: {
     title: "Raport kondycji stron małych firm w Polsce | Zielona Marka",
@@ -33,13 +33,22 @@ export default function WebsiteConditionReportPage() {
     },
   };
 
+  const breadcrumbsJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Strona główna", item: "https://zielona-marka.pl/" },
+      { "@type": "ListItem", position: 2, name: "Raport kondycji stron", item: "https://zielona-marka.pl/raport-kondycji-stron" },
+    ],
+  };
+
   return (
     <>
       <SiteHeader />
       <main className="zm-public legal shell">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([datasetJsonLd, breadcrumbsJsonLd]) }}
         />
         <span className="section-no">DANE NA ŻYWO · BADANIE TECHNICZNE STRON FIRMOWYCH</span>
         <h1>Kondycja stron internetowych małych firm w Polsce.</h1>

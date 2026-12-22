@@ -5,9 +5,9 @@ import { GuideAuthor, GuideBreadcrumbs, GuideFaq } from "../../GuideElements";
 import { QuickWhatsApp, SiteFooter, SiteHeader } from "../../SiteChrome";
 
 export const metadata: Metadata = {
-  title: "Jak pojawić się w ChatGPT i Google AI? Przewodnik dla małej firmy",
+  title: "Jak pojawić się w ChatGPT i Google AI?",
   description:
-    "Praktyczny przewodnik dla lokalnych firm: jak przygotować stronę WWW (llms.txt, Schema.org, szybki kod i konkretne FAQ), żeby ChatGPT, Perplexity i Google AI polecały Twoją ofertę.",
+    "Przewodnik GEO dla lokalnych firm: jak ustawić llms.txt, Schema.org, szybki kod i FAQ, żeby ChatGPT, Perplexity i Google AI polecały Twoją stronę.",
   alternates: { canonical: "/poradnik/jak-pojawic-sie-w-chatgpt-i-ai-google" },
   openGraph: {
     type: "article",

@@ -5,9 +5,9 @@ import { GuideAuthor, GuideBreadcrumbs, GuideFaq } from "../../GuideElements";
 import { QuickWhatsApp, SiteFooter, SiteHeader } from "../../SiteChrome";
 
 export const metadata: Metadata = {
-  title: "Strona internetowa dla firmy budowlanej i remontowej: co powinna zawierać?",
+  title: "Strona WWW dla firmy budowlanej i remontowej",
   description:
-    "Praktyczny poradnik dla ekip remontowych, budowlanych i wykończeniowych: jakie elementy strony WWW budują zaufanie inwestorów i przynoszą konkretne zapytania z Google.",
+    "Poradnik dla ekip remontowych i budowlanych: co powinna zawierać strona WWW, aby budować zaufanie inwestorów i zbierać konkretne zapytania z Google.",
   alternates: { canonical: "/poradnik/strona-internetowa-dla-firmy-budowlanej-i-remontowej" },
   openGraph: {
     type: "article",

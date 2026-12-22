@@ -5,7 +5,7 @@ import { GuideAuthor, GuideBreadcrumbs, GuideFaq } from "../../GuideElements";
 import { QuickWhatsApp, SiteFooter, SiteHeader } from "../../SiteChrome";
 
 export const metadata: Metadata = {
-  title: "Modernizacja starej strony WWW: kiedy poprawić, a kiedy zrobić od nowa?",
+  title: "Modernizacja starej strony: kiedy warto?",
   description:
     "Sprawdź, jak bezpiecznie zmodernizować starą stronę firmową bez utraty pozycji w Google, ile to kosztuje i kiedy lepiej zbudować nową witrynę od zera.",
   alternates: { canonical: "/poradnik/modernizacja-starej-strony-kiedy-warto-i-ile-kosztuje" },

@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter } from "../SiteChrome";
 
 export const metadata: Metadata = {
   title: "Przykłady zaplecza firmy",
-  description: "Demonstracje paneli obsługi klientów, transportu i zleceń. Przetestuj przykładowe procesy.",
+  description: "Demonstracje paneli obsługi klientów, transportu, warsztatów i zleceń marki Zielona Marka. Przetestuj przykładowe procesy firmowe online.",
   alternates: { canonical: "/przyklady-zaplecza" },
   openGraph: {
     type: "website",

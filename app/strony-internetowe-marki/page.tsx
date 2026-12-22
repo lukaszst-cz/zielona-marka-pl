@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
 import Link from "../SafeLink";
 import ContactForm from "../ContactForm";
+import { GuideFaq } from "../GuideElements";
 import { QuickWhatsApp, SiteFooter, SiteHeader } from "../SiteChrome";
 
-export const metadata: Metadata = { title: "Strony internetowe Marki | Projekt i modernizacja", description: "Projektowanie i modernizacja stron internetowych dla firm z Marek. Czytelna oferta, dobra wersja mobilna i zachowanie ważnych adresów przy przebudowie.", alternates: { canonical: "/strony-internetowe-marki" },
-  openGraph: { type: "website", url: "/strony-internetowe-marki", title: "Strony internetowe Marki | Projekt i modernizacja | Zielona Marka", description: "Projektowanie i modernizacja stron internetowych dla firm z Marek. Czytelna oferta, dobra wersja mobilna i zachowanie ważnych adresów przy przebudowie.", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Zielona Marka: strony WWW i narzędzia dla firm" }] },
-  twitter: { card: "summary_large_image", title: "Strony internetowe Marki | Projekt i modernizacja | Zielona Marka", description: "Projektowanie i modernizacja stron internetowych dla firm z Marek. Czytelna oferta, dobra wersja mobilna i zachowanie ważnych adresów przy przebudowie.", images: ["/og.jpg"] },};
+export const metadata: Metadata = { title: "Strony internetowe Marki i okolice", description: "Projektowanie i modernizacja stron internetowych dla firm z Marek. Czytelna oferta, dobra wersja mobilna i zachowanie ważnych adresów przy przebudowie.", alternates: { canonical: "/strony-internetowe-marki" },
+  openGraph: { type: "website", url: "/strony-internetowe-marki", title: "Strony internetowe Marki i okolice | Zielona Marka", description: "Projektowanie i modernizacja stron internetowych dla firm z Marek. Czytelna oferta, dobra wersja mobilna i zachowanie ważnych adresów przy przebudowie.", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Zielona Marka: strony WWW i narzędzia dla firm" }] },
+  twitter: { card: "summary_large_image", title: "Strony internetowe Marki i okolice | Zielona Marka", description: "Projektowanie i modernizacja stron internetowych dla firm z Marek. Czytelna oferta, dobra wersja mobilna i zachowanie ważnych adresów przy przebudowie.", images: ["/og.jpg"] },};
+
+const markiFaq = [
+  ["Ile kosztuje strona internetowa dla firmy z Marek?", "Wizytówka kosztuje od 899 zł netto, strona jednostronicowa od 1 449 zł netto, a pełna strona firmowa do 6 podstron od 2 999 zł netto. Hosting i certyfikat SSL są w cenie pakietu."],
+  ["Czy możemy spotkać się w Markach albo ustalić wszystko online?", "Współpracę możemy poprowadzić w pełni zdalnie (telefon, mail, krótka ankieta) lub umówić się na rozmowę w okolicach Marek, Ząbek i wschodniej Warszawy."],
+  ["Czy poprawiacie istniejące strony firm z Marek bez utraty pozycji w Google?", "Tak. Przed modernizacją sprawdzamy dotychczasowe podstrony, zachowujemy ważne adresy URL, ustawiamy przekierowania 301 i zgłaszamy zaktualizowaną mapę witryny."],
+  ["Czy zajmujecie się też Profilem Firmy Google i lokalnym SEO?", "Tak. Konfigurujemy lokalne dane strukturalne Schema.org, spójne dane kontaktowe oraz pomagamy uporządkować wizytówkę w Mapach Google."],
+] as const;
 
 export default function LocalPage() {
   const structuredData = [
@@ -17,6 +25,11 @@ export default function LocalPage() {
       areaServed: { "@type": "City", name: "Marki" },
       serviceType: ["Projektowanie stron internetowych", "Modernizacja stron", "Formularze wyceny", "Systemy obsługi klientów"],
       url: "https://zielona-marka.pl/strony-internetowe-marki",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: markiFaq.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
     },
     {
       "@context": "https://schema.org",
@@ -35,5 +48,6 @@ export default function LocalPage() {
     <section className="section shell local-city-value"><div><span className="section-no">MODERNIZACJA STRON W MARKACH</span><h2>Istniejąca strona może być dobrym punktem wyjścia.</h2></div><div><p>Masz działającą stronę firmy z Marek, ale trudno na niej znaleźć usługi albo wysłać zapytanie? Sprawdzam, które podstrony warto zachować, a gdzie przeszkadza układ, słaba wersja mobilna lub nieczytelny kontakt. Często wystarczy poprawić obecną witrynę bez budowania wszystkiego od nowa.</p><p>Przy większych zmianach przygotowuję plan zachowania ważnych adresów, przekierowań i danych potrzebnych wyszukiwarce. Możesz też <Link href="/portfolio">obejrzeć koncepcje i demonstracje stron ↗</Link>. <Link href="/modernizacja-strony">Sprawdź zakres modernizacji strony ↗</Link> albo <Link href="/strony-internetowe/zabki">zobacz ofertę dla firm z Ząbek ↗</Link>.</p></div></section>
     <section className="section shell local-area-links"><div><span className="section-no">OBSZAR DZIAŁANIA</span><h2>Sprawdź rozwiązania dla swojej okolicy.</h2><p>Każda strona opisuje ten sam standard pracy marki Zielona Marka, ale odpowiada na potrzeby klientów z konkretnego miasta lub dzielnicy.</p></div><div><Link href="/strony-internetowe">Wszystkie lokalizacje<span>↗</span></Link>{[["Ząbki","zabki"],["Zielonka","zielonka"],["Kobyłka","kobylka"],["Wołomin","wolomin"],["Radzymin","radzymin"],["Targówek","targowek"],["Białołęka","bialoleka"],["Warszawa","warszawa"]].map(([name,slug]) => <Link key={slug} href={`/strony-internetowe/${slug}`}>{name}<span>↗</span></Link>)}</div></section>
     <section className="section contact-section" id="lokalny-kontakt"><div className="shell contact-grid"><div><span className="section-no">LOKALNA ROZMOWA</span><h2>Najpierw sprawdzimy, czego naprawdę brakuje.</h2><p>Podeślij adres strony albo Profilu Firmy Google. Odpowiem najpóźniej w następnym dniu roboczym, zaczniemy od tego, co już masz.</p></div><ContactForm audit /></div></section>
+    <GuideFaq items={markiFaq} />
   </main><QuickWhatsApp /><SiteFooter /></>;
 }

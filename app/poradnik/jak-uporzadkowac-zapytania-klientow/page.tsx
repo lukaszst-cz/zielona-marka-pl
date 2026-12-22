@@ -4,7 +4,7 @@ import { GuideAuthor, GuideBreadcrumbs } from "../../GuideElements";
 import { QuickWhatsApp, SiteFooter, SiteHeader } from "../../SiteChrome";
 
 export const metadata: Metadata = {
-  title: "Jak uporządkować zapytania klientów bez rozbudowanego CRM?",
+  title: "Jak uporządkować zapytania klientów?",
   description: "Prosty proces obsługi klientów: formularz, status zapytania, właściciel sprawy, termin odpowiedzi i przypomnienie. Praktyczny poradnik dla małej firmy.",
   alternates: { canonical: "/poradnik/jak-uporzadkowac-zapytania-klientow" },
   openGraph: { type: "article", url: "/poradnik/jak-uporzadkowac-zapytania-klientow", title: "Jak uporządkować zapytania klientów bez rozbudowanego CRM? | Zielona Marka", description: "Prosty proces obsługi klientów: formularz, status zapytania, właściciel sprawy, termin odpowiedzi i przypomnienie. Praktyczny poradnik dla małej firmy.", images: [{ url: "/og-poradniki-zielona-marka.png", width: 1200, height: 630, alt: "Blog Zielona Marka: poradniki dla firm" }], publishedTime: "2026-10-14", modifiedTime: "2026-10-14" },
