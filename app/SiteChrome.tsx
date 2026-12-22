@@ -18,6 +18,7 @@ export const offerGroups = [
       ["Modernizacja strony", "/modernizacja-strony"],
       ["Bezpłatna koncepcja", "/bezplatna-koncepcja-strony"],
       ["Bezpłatny skaner strony", "/darmowy-audyt"],
+      ["Raport kondycji stron w Polsce", "/raport-kondycji-stron"],
       ["Opieka nad stroną", "/opieka-nad-strona"],
       ["Standard procesu projektowego", "/standard-jakosci"],
     ],

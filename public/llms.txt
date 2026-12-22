@@ -13,6 +13,7 @@
 - [Portfolio i realizacje](https://zielona-marka.pl/portfolio): Przykłady koncepcji stron, układów przed i po odświeżeniu oraz demonstracje.
 - [ZM Studio: konfigurator](https://zielona-marka.pl/projektuj-strone): Samodzielny podgląd układu strony i orientacyjnej wyceny.
 - [Bezpłatny skaner strony](https://zielona-marka.pl/darmowy-audyt): Automatyczny audyt strony firmowej w 3 sekundy (SEO, RODO, AI, szybkość).
+- [Raport kondycji stron małych firm](https://zielona-marka.pl/raport-kondycji-stron): Aktualne statystyki techniczne polskich stron firmowych (SEO, szybkość mobilna, RODO i gotowość pod AI) wobec standardu 100/100 Zielona Marka.
 - [Kontakt](https://zielona-marka.pl/kontakt): Formularz kontaktowy, e-mail i telefon.
 - [Warunki współpracy](https://zielona-marka.pl/warunki-wspolpracy): Zasady realizacji projektów, rozliczeń i przekazania strony.
 - [Polityka prywatności](https://zielona-marka.pl/polityka-prywatnosci): Informacje o przetwarzaniu danych (RODO) i plikach cookie.
