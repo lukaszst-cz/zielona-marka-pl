@@ -20,6 +20,15 @@ export const blogCategories: { id: "all" | BlogCategory; label: string; descript
 
 export const blogArticles: BlogArticle[] = [
   {
+    href: "/poradnik/jak-pojawic-sie-w-chatgpt-i-ai-google",
+    title: "Jak sprawić, żeby ChatGPT i Google AI polecały Twoją firmę?",
+    summary: "6 konkretnych kroków GEO i SEO: plik llms.txt, dane Schema.org, IndexNow i szybka strona mobilna dla lokalnej firmy.",
+    category: "seo",
+    publishedAt: "2026-12-22T12:00:00+01:00",
+    minutes: 6,
+    featured: true,
+  },
+  {
     href: "/poradnik/ile-kosztuje-projekt-gazetki",
     title: "Ile kosztuje projekt gazetki reklamowej?",
     summary: "Dlaczego dwie gazetki o tej samej liczbie stron mogą kosztować inaczej? Wyjaśniam wpływ zdjęć, materiałów i kolejnych wydań.",
