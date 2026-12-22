@@ -30,6 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/projekty-flow`, lastModified: new Date("2026-11-17"), changeFrequency: "monthly", priority: .72 },
     { url: `${base}/spokojny-pc-plus`, lastModified: new Date("2026-10-08"), changeFrequency: "monthly", priority: .68 },
     { url: `${base}/poradnik`, lastModified: new Date("2026-12-22"), changeFrequency: "weekly", priority: .85 },
+    { url: `${base}/poradnik/profil-firmy-google-jak-wejsc-do-top-3`, lastModified: new Date("2026-12-22"), changeFrequency: "monthly", priority: .86 },
+    { url: `${base}/poradnik/ile-kosztuje-opieka-nad-strona-internetowa`, lastModified: new Date("2026-12-22"), changeFrequency: "monthly", priority: .85 },
     { url: `${base}/poradnik/jak-pojawic-sie-w-chatgpt-i-ai-google`, lastModified: new Date("2026-12-22"), changeFrequency: "monthly", priority: .86 },
     { url: `${base}/poradnik/strona-internetowa-dla-firmy-budowlanej-i-remontowej`, lastModified: new Date("2026-12-22"), changeFrequency: "monthly", priority: .85 },
     { url: `${base}/poradnik/modernizacja-starej-strony-kiedy-warto-i-ile-kosztuje`, lastModified: new Date("2026-12-22"), changeFrequency: "monthly", priority: .85 },

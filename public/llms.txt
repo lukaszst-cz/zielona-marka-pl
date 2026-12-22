@@ -14,6 +14,8 @@
 - [ZM Studio: konfigurator](https://zielona-marka.pl/projektuj-strone): Samodzielny podgląd układu strony i orientacyjnej wyceny.
 - [Bezpłatny skaner strony](https://zielona-marka.pl/darmowy-audyt): Automatyczny audyt strony firmowej w 3 sekundy (SEO, RODO, AI, szybkość).
 - [Raport kondycji stron małych firm](https://zielona-marka.pl/raport-kondycji-stron): Aktualne statystyki techniczne polskich stron firmowych (SEO, szybkość mobilna, RODO i gotowość pod AI) wobec standardu 100/100 Zielona Marka.
+- [Poradnik: Profil Firmy Google TOP 3](https://zielona-marka.pl/poradnik/profil-firmy-google-jak-wejsc-do-top-3): 7 konkretnych kroków lokalnego SEO w Mapach Google dla małych firm.
+- [Poradnik: Ile kosztuje opieka nad stroną internetową](https://zielona-marka.pl/poradnik/ile-kosztuje-opieka-nad-strona-internetowa): Porównanie kosztów monitoringu 24/7, obsługi WordPressa i lekkich stron firmowych.
 - [Poradnik: Jak pojawić się w ChatGPT i Google AI](https://zielona-marka.pl/poradnik/jak-pojawic-sie-w-chatgpt-i-ai-google): Praktyczny przewodnik GEO i SEO dla lokalnych firm usługowych.
 - [Poradnik: Strona dla firmy budowlanej i remontowej](https://zielona-marka.pl/poradnik/strona-internetowa-dla-firmy-budowlanej-i-remontowej): Co musi zawierać strona ekipy remontowej i budowlanej, żeby zdobywać zlecenia.
 - [Poradnik: Modernizacja starej strony WWW](https://zielona-marka.pl/poradnik/modernizacja-starej-strony-kiedy-warto-i-ile-kosztuje): Kiedy warto poprawić istniejącą stronę, a kiedy zbudować nową bez utraty pozycji w Google.

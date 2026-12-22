@@ -20,6 +20,23 @@ export const blogCategories: { id: "all" | BlogCategory; label: string; descript
 
 export const blogArticles: BlogArticle[] = [
   {
+    href: "/poradnik/profil-firmy-google-jak-wejsc-do-top-3",
+    title: "Profil Firmy Google: jak wejść do TOP 3 w Mapach?",
+    summary: "7 kroków lokalnego SEO: kategorie, spójność NAP, opinie, regularne wpisy i szybka strona WWW.",
+    category: "seo",
+    publishedAt: "2026-12-22T23:25:00+01:00",
+    minutes: 6,
+    featured: true,
+  },
+  {
+    href: "/poradnik/ile-kosztuje-opieka-nad-strona-internetowa",
+    title: "Ile kosztuje opieka nad stroną WWW i kiedy warto?",
+    summary: "Monitoring 24/7 od 79 zł netto, WordPress vs lekkie strony oraz kiedy wystarczy jednorazowa pomoc.",
+    category: "www",
+    publishedAt: "2026-12-22T23:20:00+01:00",
+    minutes: 5,
+  },
+  {
     href: "/poradnik/jak-pojawic-sie-w-chatgpt-i-ai-google",
     title: "Jak sprawić, żeby ChatGPT i Google AI polecały Twoją firmę?",
     summary: "6 konkretnych kroków GEO i SEO: plik llms.txt, dane Schema.org, IndexNow i szybka strona mobilna dla lokalnej firmy.",
