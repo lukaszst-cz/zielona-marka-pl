@@ -1,10 +1,17 @@
 import type { MetadataRoute } from "next";
 import { portfolioItems } from "./portfolio/catalog";
+import { listBrandArticles } from "../lib/brand-publications.mjs";
+export const dynamic = "force-dynamic";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  let published: {slug:string;published_at:string}[] = [];
+  try { const { env } = await import("cloudflare:workers"); published = await listBrandArticles((env as unknown as {DB:unknown}).DB); } catch { /* Zachowaj podstawową mapę przy braku bindingu. */ }
   const base = "https://zielona-marka.pl";
   const localCities = ["zabki", "zielonka", "kobylka", "wolomin", "radzymin", "targowek", "bialoleka", "warszawa"];
   return [
+    ...(published.length ? [{url: `${base}/poradnik/nowe`, lastModified: new Date(published[0].published_at)}] : []),
+    ...published.map(article => ({url: `${base}/poradnik/${article.slug}`, lastModified: new Date(article.published_at)})),
     { url: base, lastModified: new Date("2026-11-17"), changeFrequency: "weekly", priority: 1 },
     { url: `${base}/oferta`, lastModified: new Date("2026-11-18"), changeFrequency: "weekly", priority: .9 },
     { url: `${base}/cennik-dodatkow`, lastModified: new Date("2026-11-18"), changeFrequency: "monthly", priority: .8 },

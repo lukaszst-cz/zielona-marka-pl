@@ -56,6 +56,7 @@ export default function GuidesPage() {
       <p>Ile kosztuje strona? Co warto pokazać klientowi na pierwszym ekranie? Jak przygotować plik do drukarni? Piszę o tym bez żargonu, z przykładami, które możesz odnieść do swojej firmy.</p>
       <div className="hero-actions">
         <a className="button" href="#artykuly">Zobacz artykuły <span aria-hidden="true">↗</span></a>
+        <Link className="text-link" href="/poradnik/nowe">Najnowsze poradniki</Link>
         <Link className="text-link" href="/dtp">Oferta DTP <span aria-hidden="true">↗</span></Link>
       </div>
       <aside className="zm-blog-byline" aria-label="Autor artykułów">
