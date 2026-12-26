@@ -22,7 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/darmowy-audyt`, lastModified: new Date("2026-12-22"), changeFrequency: "weekly", priority: .9 },
     { url: `${base}/status-opieki`, lastModified: new Date("2026-12-23"), changeFrequency: "weekly", priority: .8 },
     { url: `${base}/raport-kondycji-stron`, lastModified: new Date("2026-12-22"), changeFrequency: "weekly", priority: .86 },
-    { url: `${base}/regulamin`, lastModified: new Date("2026-12-22"), changeFrequency: "monthly", priority: .55 },
     { url: `${base}/bezplatna-koncepcja-strony`, lastModified: new Date("2026-10-15"), changeFrequency: "weekly", priority: .88 },
     { url: `${base}/portfolio`, lastModified: new Date("2026-11-09"), changeFrequency: "weekly", priority: .9 },
     ...portfolioItems.map(item => ({ url: `${base}/portfolio/${item.slug}`, lastModified: new Date("2026-11-17"), changeFrequency: "monthly" as const, priority: item.featured ? .78 : .66 })),
