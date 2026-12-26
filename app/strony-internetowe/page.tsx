@@ -5,11 +5,11 @@ import ProcessStandard from "../ProcessStandard";
 import { QuickWhatsApp, SiteFooter, SiteHeader } from "../SiteChrome";
 
 export const metadata: Metadata = {
-  title: "Strony internetowe lokalnie | Marki i Ząbki",
-  description: "Tworzenie i modernizacja stron dla firm z Marek, Ząbek, Zielonki i okolic Warszawy. Zobacz ofertę dla swojej miejscowości.",
+  title: "Strony internetowe lokalnie | Marki i okolice",
+  description: "Tworzenie i modernizacja stron dla firm z Marek, Zielonki i okolic Warszawy. Wybierz ofertę dla swojej miejscowości.",
   alternates: { canonical: "/strony-internetowe" },
-  openGraph: { type: "website", url: "/strony-internetowe", title: "Strony internetowe lokalnie | Marki i Ząbki | Zielona Marka", description: "Tworzenie i modernizacja stron dla firm z Marek, Ząbek, Zielonki i okolic Warszawy. Zobacz ofertę dla swojej miejscowości.", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Zielona Marka: strony WWW i narzędzia dla firm" }] },
-  twitter: { card: "summary_large_image", title: "Strony internetowe lokalnie | Marki i Ząbki | Zielona Marka", description: "Tworzenie i modernizacja stron dla firm z Marek, Ząbek, Zielonki i okolic Warszawy. Zobacz ofertę dla swojej miejscowości.", images: ["/og.jpg"] },
+  openGraph: { type: "website", url: "/strony-internetowe", title: "Strony internetowe lokalnie | Marki i okolice | Zielona Marka", description: "Tworzenie i modernizacja stron dla firm z Marek, Zielonki i okolic Warszawy. Wybierz ofertę dla swojej miejscowości.", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Zielona Marka: strony WWW i narzędzia dla firm" }] },
+  twitter: { card: "summary_large_image", title: "Strony internetowe lokalnie | Marki i okolice | Zielona Marka", description: "Tworzenie i modernizacja stron dla firm z Marek, Zielonki i okolic Warszawy. Wybierz ofertę dla swojej miejscowości.", images: ["/og.jpg"] },
 };
 
 const areas = [
