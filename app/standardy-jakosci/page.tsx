@@ -5,7 +5,7 @@ import { QaDocumentCards, QaLocalNav } from "../QaStandardsNavigation";
 
 export const metadata: Metadata = {
   title: "Jakość i normy ISO, standardy pracy i dokumenty",
-  description: "Poznaj standardy kontroli jakości marki Zielona Marka, proces odbioru projektów, zakres sprawdzania stron WWW i plików do druku oraz pobierz firmowe PDF. Uczciwe odniesienia do norm ISO, bez deklaracji certyfikacji.",
+  description: "Standardy kontroli jakości marki Zielona Marka: proces odbioru stron WWW i plików do druku, firmowe PDF oraz uczciwe odniesienia do norm ISO.",
   alternates: { canonical: "/standardy-jakosci" },
   openGraph: { type: "website", url: "/standardy-jakosci", title: "Standardy jakości i normy ISO | Zielona Marka", description: "Jak sprawdzamy strony, sklepy, CRM i pliki do druku? Procedury sprawdzania jakości, punkty odniesienia ISO oraz dokumenty PDF do pobrania." },
 };

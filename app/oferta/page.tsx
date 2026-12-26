@@ -7,7 +7,7 @@ import ProcessStandard from "../ProcessStandard";
 import "../total-cost.css";
 import "../offer-page.css";
 
-const description = "Cztery poziomy stron: Wizytówka od 899 zł, Strona jednostronicowa od 1 449 zł, Strona firmowa od 2 999 zł i rozbudowana od 4 499 zł netto. Hosting bez opłat miesięcznych, jasny zakres i dodatki.";
+const description = "Cztery pakiety stron: Wizytówka od 899 zł, Jednostronicowa od 1 449 zł, Firmowa od 2 999 zł i Rozbudowana od 4 499 zł netto. Bez opłat za hosting.";
 
 export const metadata: Metadata = { title: "Strony internetowe: cennik i zakres pakietów", description, alternates: { canonical: "/oferta" },
   openGraph: { type: "website", url: "/oferta", title: "Strony internetowe: cennik i zakres pakietów | Zielona Marka", description, images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Zielona Marka: strony internetowe, DTP i rozwiązania dla firm" }] },
@@ -43,10 +43,29 @@ const offerStructuredData = {
   },
 };
 
+const offerFaqStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+
+const offerBreadcrumbs = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Strona główna", item: "https://zielona-marka.pl/" },
+    { "@type": "ListItem", position: 2, name: "Oferta i cennik", item: "https://zielona-marka.pl/oferta" },
+  ],
+};
+
 const spaced = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
 
 export default function OfferPage() {
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(offerStructuredData) }} /><SiteHeader /><main className="zm-public">
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([offerStructuredData, offerFaqStructuredData, offerBreadcrumbs]) }} /><SiteHeader /><main className="zm-public">
     <section className="page-hero shell"><span className="eyebrow"><i />STRONY DLA FIRM Z MAREK I OKOLIC</span><h1>Wybierz poziom strony, <em>którego potrzebujesz teraz.</em></h1><p>Cztery pakiety, jasne ceny i dokładny opis tego, co dostajesz. Wszystkie kwoty są netto, a przy każdej podajemy też cenę brutto. Hosting jest w cenie, bez opłat miesięcznych.</p><div className="hero-actions"><Link className="button" href="/kontakt">Poproś o dokładną wycenę <span>↗</span></Link><Link className="text-link" href="/cennik-dodatkow">Cennik dodatków ↗</Link><Link className="text-link" href="/portfolio?kategoria=www">Zobacz portfolio stron ↗</Link></div></section>
 
     <section className="section shell" id="pakiety" aria-labelledby="levels-title"><div className="zm-levels-intro"><span className="section-no">CZTERY POZIOMY</span><h2 id="levels-title">Strona rośnie razem z firmą.</h2><p>Wybierasz poziom, którego potrzebujesz teraz, a na wyższy przechodzisz w każdej chwili, dopłacając różnicę. Każdy kolejny pakiet zawiera wszystko z poprzedniego.</p></div>

@@ -15,6 +15,9 @@
 .zm-footer2-brand .brand-signature{width:100%;max-width:100%;min-width:0}
 .zm-footer2-brand .brand-wordmark{min-width:0;max-width:100%}
 .zm-footer2-brand .brand-wordmark small{white-space:normal;overflow-wrap:anywhere}
+.zm-footer-quality-stamp{display:inline-flex!important;align-items:center;gap:8px;margin-top:12px;padding:8px 13px;min-height:44px;border-radius:999px;border:1px solid rgba(176,243,108,.45);background:rgba(176,243,108,.1);color:#e9f7dd!important;font:600 13px/1.3 Arial,sans-serif;text-decoration:none!important;width:fit-content;max-width:100%}
+.zm-footer-quality-stamp:hover{background:rgba(176,243,108,.2);border-color:rgba(176,243,108,.75)}
+.zm-footer-quality-dot{width:9px;height:9px;border-radius:999px;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25);flex:0 0 auto}
 .zm-footer2-brand>a{display:block;max-width:100%;overflow:hidden}
 .zm-footer2-brand .brand-wordmark small span{display:block;white-space:normal;overflow-wrap:anywhere}
 

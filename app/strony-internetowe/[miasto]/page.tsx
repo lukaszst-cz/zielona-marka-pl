@@ -14,7 +14,7 @@ const cities: Record<string, LocalCity> = {
 };
 
 const metadataByCity: Record<string, { title: string; description: string }> = {
-  zabki: { title: "Strony internetowe Ząbki | Projekt i modernizacja", description: "Tworzenie i modernizacja stron internetowych dla firm z Ząbek. Czytelna oferta, wersja mobilna, lokalne SEO i prosty kontakt z klientem." },
+  zabki: { title: "Strony internetowe Ząbki | Projekt i opieka", description: "Tworzenie i modernizacja stron internetowych dla firm z Ząbek. Czytelna oferta, wersja mobilna, lokalne SEO i prosty kontakt z klientem." },
   zielonka: { title: "Modernizacja stron internetowych Zielonka", description: "Modernizacja strony firmowej w Zielonce. Poprawa oferty, układu mobilnego i kontaktu bez niepotrzebnej przebudowy od zera." },
   kobylka: { title: "Tworzenie stron internetowych Kobyłka", description: "Nowe strony dla firm z Kobyłki: czytelna oferta, zdjęcia realizacji, obszar dojazdu i prosty formularz wyceny." },
   wolomin: { title: "Modernizacja stron internetowych Wołomin", description: "Modernizacja strony firmy z Wołomina. Uporządkowanie usług, zasięgu działania, formularzy i ważnych adresów URL." },

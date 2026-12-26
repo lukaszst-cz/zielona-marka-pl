@@ -1,0 +1,31 @@
+# Zielona Marka
+
+> Tworzenie i modernizacja stron internetowych, sklepów WWW, formularzy wyceny, prostych systemów CRM oraz projektów DTP dla firm lokalnych z Marek, Ząbek, Warszawy i okolic oraz zdalnie w całej Polsce.
+
+## Najważniejsze podstrony
+- [Strona główna](https://zielona-marka.pl/): Projektowanie i modernizacja stron internetowych dla firm usługowych i lokalnych.
+- [Oferta i cennik pakietów](https://zielona-marka.pl/oferta): Pakiety stron WWW (wizytówka od 899 zł netto), kalkulator kosztów i zakres prac.
+- [Cennik dodatków](https://zielona-marka.pl/cennik-dodatkow): Dodatkowe moduły, podstrony, integracje i rozbudowy stron.
+- [Modernizacja strony](https://zielona-marka.pl/modernizacja-strony): Odświeżenie istniejącej witryny z zachowaniem domeny i linków SEO.
+- [Opieka nad stroną](https://zielona-marka.pl/opieka-nad-strona): Stały monitoring techniczny 24/7, aktualizacje, bezpieczeństwo i wsparcie.
+- [Mały CRM dla firm](https://zielona-marka.pl/maly-crm-dla-firm): Proste systemy obsługi zapytań i zleceń połączone ze stroną WWW.
+- [DTP i materiały do druku](https://zielona-marka.pl/dtp): Gazetki promocyjne, katalogi i identyfikacja wizualna gotowe do druku.
+- [Portfolio i realizacje](https://zielona-marka.pl/portfolio): Przykłady koncepcji stron, układów przed i po odświeżeniu oraz demonstracje.
+- [ZM Studio: konfigurator](https://zielona-marka.pl/projektuj-strone): Samodzielny podgląd układu strony i orientacyjnej wyceny.
+- [Bezpłatny skaner strony](https://zielona-marka.pl/darmowy-audyt): Automatyczny audyt strony firmowej w 3 sekundy (SEO, RODO, AI, szybkość).
+- [Raport kondycji stron małych firm](https://zielona-marka.pl/raport-kondycji-stron): Aktualne statystyki techniczne polskich stron firmowych (SEO, szybkość mobilna, RODO i gotowość pod AI) wobec standardu 100/100 Zielona Marka.
+- [Poradnik: Profil Firmy Google TOP 3](https://zielona-marka.pl/poradnik/profil-firmy-google-jak-wejsc-do-top-3): 7 konkretnych kroków lokalnego SEO w Mapach Google dla małych firm.
+- [Poradnik: Ile kosztuje opieka nad stroną internetową](https://zielona-marka.pl/poradnik/ile-kosztuje-opieka-nad-strona-internetowa): Porównanie kosztów monitoringu 24/7, obsługi WordPressa i lekkich stron firmowych.
+- [Poradnik: Jak pojawić się w ChatGPT i Google AI](https://zielona-marka.pl/poradnik/jak-pojawic-sie-w-chatgpt-i-ai-google): Praktyczny przewodnik GEO i SEO dla lokalnych firm usługowych.
+- [Poradnik: Strona dla firmy budowlanej i remontowej](https://zielona-marka.pl/poradnik/strona-internetowa-dla-firmy-budowlanej-i-remontowej): Co musi zawierać strona ekipy remontowej i budowlanej, żeby zdobywać zlecenia.
+- [Poradnik: Modernizacja starej strony WWW](https://zielona-marka.pl/poradnik/modernizacja-starej-strony-kiedy-warto-i-ile-kosztuje): Kiedy warto poprawić istniejącą stronę, a kiedy zbudować nową bez utraty pozycji w Google.
+- [Kontakt](https://zielona-marka.pl/kontakt): Formularz kontaktowy, e-mail i telefon.
+- [Warunki współpracy](https://zielona-marka.pl/warunki-wspolpracy): Zasady realizacji projektów, rozliczeń i przekazania strony.
+- [Polityka prywatności](https://zielona-marka.pl/polityka-prywatnosci): Informacje o przetwarzaniu danych (RODO) i plikach cookie.
+- [Regulamin](https://zielona-marka.pl/regulamin): Regulamin świadczenia usług drogą elektroniczną.
+
+## Obszar działania i kontakt
+- Lokalizacja: Marki, Ząbki, Zielonka, Kobyłka, Wołomin, Radzymin, Targówek, Białołęka, Warszawa oraz zdalnie cała Polska.
+- E-mail: kontakt@zielona-marka.pl
+- Telefon: +48 450 458 466
+- Mapa witryny: https://zielona-marka.pl/sitemap.xml

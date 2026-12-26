@@ -83,7 +83,7 @@ test("Marki and Ząbki have distinct local SEO content and links to modernizatio
   assert.match(marki, /Strony internetowe w Markach/);
   assert.match(marki, /href="\/modernizacja-strony"/);
   assert.match(marki, /href="\/strony-internetowe\/zabki"/);
-  assert.match(cities, /Strony internetowe Ząbki \| Projekt i modernizacja/);
+  assert.match(cities, /Strony internetowe Ząbki \| Projekt i opieka/);
   assert.match(cityPage, /Strony internetowe dla firm z Ząbek/);
   assert.match(cityPage, /href="\/strony-internetowe-marki"/);
   assert.match(cityPage, /href="\/modernizacja-strony"/);

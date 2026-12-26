@@ -4,7 +4,7 @@ import { QuickWhatsApp, SiteFooter, SiteHeader } from "../SiteChrome";
 import { addOns } from "../site-data";
 import "../offer-page.css";
 
-const description = "Pełny cennik dodatków do pakietów stron internetowych Zielona Marka: teksty, formularze, sekcje, podstrony, Profil Firmy Google, panel edycji, wersje językowe i rozwiązania dodatkowe. Ceny netto.";
+const description = "Cennik dodatków do stron WWW Zielona Marka: teksty, formularze, podstrony, Profil Firmy Google, panel edycji i wersje językowe. Ceny netto.";
 
 export const metadata: Metadata = {
   title: "Cennik dodatków do stron internetowych",

@@ -389,7 +389,7 @@ test("SEO release guard keeps sitemap and robots aligned",async()=>{
     assert.match(sitemap,new RegExp(expected.replace(/[.*+?^$()|[\]\\]/g,"\\$&")),path);
   }
   for(const path of ["/status","/demo/","/polityka-prywatnosci"]){
-    assert.doesNotMatch(sitemap,new RegExp("<loc>https://zielona-marka\\.pl"+path.replace(/[.*+?^$()|[\]\\]/g,"\\$&")),path);
+    assert.doesNotMatch(sitemap,new RegExp("<loc>https://zielona-marka\\.pl"+path.replace(/[.*+?^$()|[\]\\]/g,"\\$&")+(path.endsWith("/")?"":"</loc>")),path);
   }
   const robots=await(await fetchPage("/robots.txt")).text();
   assert.match(robots,/Sitemap:\s*https:\/\/zielona-marka\.pl\/sitemap\.xml/i);

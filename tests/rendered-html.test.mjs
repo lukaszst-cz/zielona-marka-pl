@@ -53,7 +53,8 @@ test("nowe zakładki są renderowane", async () => {
     const response = await render(path);
     assert.equal(response.status, 200, path);
     const html = await response.text();
-    assert.doesNotMatch(html, forbiddenBrand, path);
+    // Przewodniki w /poradnik celowo omawiają widoczność w ChatGPT i Google AI, więc tam nazwa jest dozwolona.
+    if (!path.startsWith("/poradnik")) assert.doesNotMatch(html, forbiddenBrand, path);
     if (path === "/oferta") assert.match(html, /Cztery poziomy/i);
     if (path === "/portfolio") { assert.match(html, /zmp-projects/i); assert.match(html, /OKRUCH/i); assert.match(html, /NAVORO HURT/i); assert.match(html, /Projekt demonstracyjny/i); assert.match(html, /To symulacje, a nie przebudowy wykonane dla klientów/i); }
     if (path === "/maly-crm-dla-firm") assert.match(html, /PWA/i);
@@ -114,7 +115,7 @@ test("key service pages and new guides share their own Open Graph metadata", asy
     ["/modernizacja-strony", "Modernizacja stron internetowych"],
     ["/poradnik/jak-przygotowac-pdf-do-druku", "Jak przygotować PDF"],
     ["/poradnik/jak-uporzadkowac-zapytania-klientow", "Jak uporządkować zapytania"],
-    ["/poradnik/ile-kosztuje-projekt-gazetki", "Ile kosztuje projekt gazetki"],
+    ["/poradnik/ile-kosztuje-projekt-gazetki", "Projekt gazetki reklamowej"],
     ["/strony-internetowe", "Strony internetowe lokalnie"],
     ["/strony-internetowe-marki", "Strony internetowe Marki"],
     ["/asystent-zapytan", "Asystent zapytań"],

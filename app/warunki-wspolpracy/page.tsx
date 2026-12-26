@@ -6,7 +6,7 @@ import "../offer-page.css";
 
 export const metadata: Metadata = {
   title: "Warunki współpracy",
-  description: "Szczegółowe warunki współpracy Zielona Marka: zakres pakietów, teksty, poprawki, płatności 30/70, prawa autorskie, hosting, domena, przekazanie strony, faktury Bizky i odpowiedzialność.",
+  description: "Warunki współpracy Zielona Marka: zakres pakietów, teksty, poprawki, płatności 30/70, prawa autorskie, hosting, domena i faktury VAT Bizky.",
   alternates: { canonical: "/warunki-wspolpracy" },
   robots: { index: true, follow: true },
 };

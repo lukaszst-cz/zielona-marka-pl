@@ -56,7 +56,7 @@ const katalog: PortfolioItem[] = [
       "Opis etapów współpracy i FAQ",
       "Responsywna strona i kontakt marki Zielona Marka"
     ],
-    "demoUrl": "/demo/fornir-forma/index.html",
+    "demoUrl": "/demo/fornir-forma/",
     "image": "/portfolio/kadry/fornir-forma-ekran.webp",
     "alt": "Podgląd strony FORNIR & FORMA: luksusowa kuchnia, ciemna nawigacja, typografia i sekcja wyceny",
     "status": "projekt demonstracyjny"
@@ -75,7 +75,7 @@ const katalog: PortfolioItem[] = [
       "Orientacyjny kalkulator B2B",
       "Checklista przygotowania plików DTP"
     ],
-    "demoUrl": "/demo/uvset-360/index.html",
+    "demoUrl": "/demo/uvset-360/",
     "image": "/portfolio/kadry/uvset-360-ekran.webp",
     "alt": "Podgląd strony UVSET 360°: industrialna drukarnia, kolorystyka CMYK i techniczna nawigacja",
     "status": "projekt demonstracyjny"

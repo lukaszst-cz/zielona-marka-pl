@@ -20,6 +20,48 @@ export const blogCategories: { id: "all" | BlogCategory; label: string; descript
 
 export const blogArticles: BlogArticle[] = [
   {
+    href: "/poradnik/profil-firmy-google-jak-wejsc-do-top-3",
+    title: "Profil Firmy Google: jak wejść do TOP 3 w Mapach?",
+    summary: "7 kroków lokalnego SEO: kategorie, spójność NAP, opinie, regularne wpisy i szybka strona WWW.",
+    category: "seo",
+    publishedAt: "2026-12-22T23:25:00+01:00",
+    minutes: 6,
+    featured: true,
+  },
+  {
+    href: "/poradnik/ile-kosztuje-opieka-nad-strona-internetowa",
+    title: "Ile kosztuje opieka nad stroną WWW i kiedy warto?",
+    summary: "Monitoring 24/7 od 79 zł netto, WordPress vs lekkie strony oraz kiedy wystarczy jednorazowa pomoc.",
+    category: "www",
+    publishedAt: "2026-12-22T23:20:00+01:00",
+    minutes: 5,
+  },
+  {
+    href: "/poradnik/jak-pojawic-sie-w-chatgpt-i-ai-google",
+    title: "Jak sprawić, żeby ChatGPT i Google AI polecały Twoją firmę?",
+    summary: "6 konkretnych kroków GEO i SEO: plik llms.txt, dane Schema.org, IndexNow i szybka strona mobilna dla lokalnej firmy.",
+    category: "seo",
+    publishedAt: "2026-12-22T12:00:00+01:00",
+    minutes: 6,
+    featured: true,
+  },
+  {
+    href: "/poradnik/strona-internetowa-dla-firmy-budowlanej-i-remontowej",
+    title: "Strona dla firmy budowlanej i remontowej: co musi zawierać?",
+    summary: "Zdjęcia przed i po, obszar dojazdu, prosty formularz wyceny i szybka wersja mobilna, czyli co realnie przynosi zlecenia.",
+    category: "www",
+    publishedAt: "2026-12-22T11:30:00+01:00",
+    minutes: 7,
+  },
+  {
+    href: "/poradnik/modernizacja-starej-strony-kiedy-warto-i-ile-kosztuje",
+    title: "Modernizacja starej strony WWW: poprawić czy zrobić od nowa?",
+    summary: "5 prostych kryteriów decyzji, zachowanie domeny i pozycji w Google oraz realne widełki czasowe i cenowe.",
+    category: "seo",
+    publishedAt: "2026-12-22T11:00:00+01:00",
+    minutes: 6,
+  },
+  {
     href: "/poradnik/ile-kosztuje-projekt-gazetki",
     title: "Ile kosztuje projekt gazetki reklamowej?",
     summary: "Dlaczego dwie gazetki o tej samej liczbie stron mogą kosztować inaczej? Wyjaśniam wpływ zdjęć, materiałów i kolejnych wydań.",

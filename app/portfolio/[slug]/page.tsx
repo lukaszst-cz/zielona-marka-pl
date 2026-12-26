@@ -37,7 +37,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     "przed-po": "porównanie przed i po",
   };
   return {
-    title: `${item.title} | ${titleSuffix[item.category]}`,
+    // Layout doklada ' | Zielona Marka'; sufiks kategorii tylko gdy calosc <= 60 znakow.
+    title: `${item.title} | ${titleSuffix[item.category]} | Zielona Marka`.length <= 60
+      ? `${item.title} | ${titleSuffix[item.category]}`
+      : item.title,
     description,
     alternates: { canonical: `/portfolio/${slug}` },
     openGraph: {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import "./tailwind.css";
 import "./botanical-brand.css";
 import "./brand-system.css";
 import "./fern-public.css";
@@ -204,6 +204,7 @@ export default async function RootLayout({
   return (
     <html lang={language}>
       <head>
+        <link rel="stylesheet" href="/styles/zm-base.css" />
         <script
           dangerouslySetInnerHTML={{
             __html: "window['ga-disable-G-B3QJ910M2Q']=true;window['ga-disable-G-CYFQ326JRF']=true;",
