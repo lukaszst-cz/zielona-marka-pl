@@ -49,7 +49,7 @@ export default function AuditClient() {
           website_hp: hp,
         }),
       });
-      const data = await r.json().catch(() => ({}));
+      const data = (await r.json().catch(() => ({}))) as { error?: string } & Partial<AuditResult>;
       if (!r.ok) {
         throw new Error(data.error || "Nie udało się przeskanować tej strony. Sprawdź adres URL.");
       }

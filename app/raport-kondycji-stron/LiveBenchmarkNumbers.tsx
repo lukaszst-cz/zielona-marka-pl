@@ -44,7 +44,7 @@ export default function LiveBenchmarkNumbers() {
   useEffect(() => {
     let active = true;
     fetch("https://webcontrol.webcontrol-cloudflare.workers.dev/api/public-benchmark")
-      .then((r) => (r.ok ? r.json() : null))
+      .then((r) => (r.ok ? (r.json() as Promise<Partial<BenchmarkData>>) : null))
       .then((d) => {
         if (active && d && typeof d.average_health_score === "number") {
           setData(d as BenchmarkData);
