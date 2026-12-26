@@ -64,7 +64,7 @@ export default async function ConceptPage({ params }: { params: Promise<{ slug: 
     isAccessibleForFree: true,
   };
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(conceptStructuredData) }} /><main className={`zm-public concept-page concept-${slug}`} style={{ "--concept": project.accent } as React.CSSProperties}>
-    <nav className="demo-simple-nav" aria-label="Powrót do serwisu"><Link href="/">← Wróć do strony głównej</Link><Link href="/realizacje">Wszystkie projekty ↗</Link></nav>
+    <nav className="demo-simple-nav" aria-label="Powrót do serwisu"><Link href="/">← Wróć do strony głównej</Link><Link href="/portfolio">Wszystkie projekty ↗</Link></nav>
     <header className="concept-hero shell">
       <div><span className="section-no">PROJEKT KONCEPCYJNY / {project.category}</span><h1>{project.name}</h1><p>{project.headline}</p></div>
       <figure><Image src={project.image} alt={`Koncepcyjny wizerunek marki ${project.name}`} width={1200} height={800} priority unoptimized /></figure>
