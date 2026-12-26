@@ -114,7 +114,7 @@ test("key service pages and new guides share their own Open Graph metadata", asy
     ["/modernizacja-strony", "Modernizacja stron internetowych"],
     ["/poradnik/jak-przygotowac-pdf-do-druku", "Jak przygotować PDF"],
     ["/poradnik/jak-uporzadkowac-zapytania-klientow", "Jak uporządkować zapytania"],
-    ["/poradnik/ile-kosztuje-projekt-gazetki", "Ile kosztuje projekt gazetki"],
+    ["/poradnik/ile-kosztuje-projekt-gazetki", "Projekt gazetki reklamowej"],
     ["/strony-internetowe", "Strony internetowe lokalnie"],
     ["/strony-internetowe-marki", "Strony internetowe Marki"],
     ["/asystent-zapytan", "Asystent zapytań"],
