@@ -1,9 +1,9 @@
 /** One SQL write chooses the winning lead even when identical submissions race. */
-export async function saveInquiryOnce(binding, data, cutoff) {
+export async function saveInquiryOnce(binding, data, cutoff, quarantine = false) {
   const {name,email,company,budget,message}=data;
   const existing = () => binding.prepare('SELECT id FROM inquiries WHERE email = ? AND name = ? AND company = ? AND budget = ? AND message = ? AND created_at >= ? ORDER BY id DESC LIMIT 1').bind(email,name,company,budget,message,cutoff).first();
-  const inserted = await binding.prepare("INSERT INTO inquiries (name,email,company,budget,message,status,created_at) SELECT ?,?,?,?,?, 'Nowe',? WHERE NOT EXISTS (SELECT 1 FROM inquiries WHERE email = ? AND name = ? AND company = ? AND budget = ? AND message = ? AND created_at >= ?) RETURNING id")
-    .bind(name,email,company,budget,message,new Date().toISOString(),email,name,company,budget,message,cutoff).first();
+  const inserted = await binding.prepare("INSERT INTO inquiries (name,email,company,budget,message,status,created_at) SELECT ?,?,?,?,?, ?,? WHERE NOT EXISTS (SELECT 1 FROM inquiries WHERE email = ? AND name = ? AND company = ? AND budget = ? AND message = ? AND created_at >= ?) RETURNING id")
+    .bind(name,email,company,budget,message,quarantine ? "Kwarantanna" : "Nowe",new Date().toISOString(),email,name,company,budget,message,cutoff).first();
   if (inserted) return {id:inserted.id,duplicate:false};
   const previous = await existing();
   if (!previous) throw new Error('Inquiry was not saved.');

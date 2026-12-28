@@ -1,3 +1,4 @@
+import { campaignSpam } from "../../bots.mjs";
 import { checkEdgeRateLimit } from "../../edge-rate-limit.mjs";
 import { isSameSiteMutation, limitedRequestBody } from "../../request-security.mjs";
 import { deliverInquiryOnce, saveInquiryOnce } from "../../inquiry-journal.mjs";
@@ -124,6 +125,7 @@ export async function POST(request: Request) {
 
     // Zgłoszenia wysyłane maszynowo (reklama usług mailingowych, testy botów)
     // kończą się tak samo jak pułapka honeypot: cicho, bez zapisu i powiadomienia.
+    const flagged = campaignSpam(company, message);
     if (looksLikeFormSpam({ name, email, company, message, website: plain(payload.website) })) {
       return wantsJson
         ? Response.json({ ok: true }, { status: 201, headers: { "Cache-Control": "no-store" } })
@@ -160,7 +162,13 @@ export async function POST(request: Request) {
       return response;
     }
 
-    const inserted = await saveInquiryOnce(runtime.DB, {name,email,company,budget,message}, cutoff);
+    const quarantine = flagged && (runtime as NotificationEnv & { SPAM_MODE?: string }).SPAM_MODE === "quarantine";
+    const inserted = await saveInquiryOnce(runtime.DB, {name,email,company,budget,message}, cutoff, quarantine);
+    if (quarantine) {
+      return wantsJson
+        ? Response.json({ ok: true, reference: inserted.id }, { status: 201, headers: { "Cache-Control": "no-store" } })
+        : Response.redirect(new URL("/kontakt?wyslano=1", request.url), 303);
+    }
     try {
       const delivery = await deliverInquiryOnce(runtime.DB, inserted.id, async () => {
         if (runtime.SMTP_PASSWORD) return sendSmtpInquiry({ id: inserted.id, name, email, company, message, title: plain(payload.formTitle).replace(/[\r\n]/g, " ").slice(0, 120) }, runtime);
