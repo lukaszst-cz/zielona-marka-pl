@@ -1,5 +1,6 @@
 "use client";
 
+import { mountBots } from "./bot-panel.mjs";
 import Link from "../SafeLink";
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -9,7 +10,7 @@ type Task = { id:number; title:string; projectId:number|null; status:string; pri
 type Inquiry = { notificationState?:string; id:number; name:string; email:string; company:string; budget:string; message:string; status:string; createdAt:string };
 type Data = { leads:Lead[]; projects:Project[]; tasks:Task[]; inquiries:Inquiry[] };
 const empty:Data = { leads:[], projects:[], tasks:[], inquiries:[] };
-const tabs = [["pulpit","Pulpit"],["zapytania","Zapytania"],["sprzedaz","Sprzedaż"],["projekty","Projekty"],["zadania","Zadania"]];
+const tabs = [["pulpit","Pulpit"],["zapytania","Zapytania"],["boty","Boty"],["sprzedaz","Sprzedaż"],["projekty","Projekty"],["zadania","Zadania"]];
 const leadStages = ["Nowy kontakt","Brief","Oferta","Decyzja","Realizacja","Zakończony","Utracony"];
 const projectStages = ["Planowanie","Treści","Projekt graficzny","Wdrożenie","Testy","Opublikowany","Opieka"];
 
@@ -61,7 +62,7 @@ export default function StudioClient({ ownerEmail }:{ ownerEmail:string }) {
     })));
     if(results.every(result => result.ok)){flash("Dodano checklistę QA");await load()}else flash("Nie udało się dodać całej checklisty");
   }
-  async function patch(entity:string,id:number,changes:Record<string,unknown>){ const res=await fetch(`/api/studio/${entity}/${id}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(changes)}); if(res.ok){flash("Zaktualizowano");await load()} }
+  async function patch(entity:string,id:number,changes:Record<string,unknown>){ const res=await fetch(`/api/studio/${entity}/${id}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(changes)}); if(res.ok){flash("Zaktualizowano");await load()} else {flash("Nie udało się zapisać zmiany")} }
   async function remove(entity:string,id:number){ if(!confirm("Usunąć ten rekord?"))return; const res=await fetch(`/api/studio/${entity}/${id}`,{method:"DELETE"}); if(res.ok){flash("Usunięto");await load()} }
   function flash(text:string){setNotice(text);setTimeout(()=>setNotice(""),1800)}
   if(loading) return <main className="studio-loading">Ładuję zaplecze marki Zielona Marka…</main>;
@@ -69,8 +70,9 @@ export default function StudioClient({ ownerEmail }:{ ownerEmail:string }) {
   return <main className="studio-app studio-admin zm-public">
     <aside className="studio-sidebar"><div className="studio-panel-name"><span className="section-no">PRYWATNE ZAPLECZE</span><strong>Panel administratora</strong></div><nav>{tabs.map(([id,label])=><button key={id} className={tab===id?"active":""} onClick={()=>setTab(id)}><span>{id==="pulpit"?"⌂":id==="zapytania"?"↗":id==="sprzedaz"?"◎":id==="projekty"?"▦":"✓"}</span>{label}{id==="zapytania"&&kpi.newInquiries>0?<b>{kpi.newInquiries}</b>:null}</button>)}<Link className="studio-archive-nav" href="/studio/archiwum"><span aria-hidden="true">▤</span>Archiwum projektów</Link></nav><div className="studio-account"><small>Zalogowany administrator</small><span>{ownerEmail}</span><form method="post" action="/api/studio/session"><input type="hidden" name="_action" value="logout"/><button type="submit">Wyloguj</button></form></div></aside>
     <div className="studio-content"><header><div><span className="section-no">ZAPLECZE OPERACYJNE</span><h1>{tabs.find(x=>x[0]===tab)?.[1]}</h1></div><div className="studio-header-links"><button type="button" onClick={()=>void load()}>Odśwież dane ↻</button><a href="/studio/archiwum">Archiwum projektów ↗</a><a href="/umowa-przykladowa">Wzór umowy ↗</a><a href="/">Podgląd strony ↗</a></div></header>{refreshError&&<div className="studio-refresh-error" role="status">Nie udało się odświeżyć danych. Pokazuję ostatnio pobraną wersję. <button type="button" onClick={()=>void load()}>Spróbuj ponownie</button></div>}{notice&&<div className="toast">{notice}</div>}
+      {tab==="boty"&&<Bots data={data} patch={patch}/>}
       {tab==="pulpit"&&<Dashboard data={data} kpi={kpi} setTab={setTab}/>} 
-      {tab==="zapytania"&&<Inquiries rows={data.inquiries} patch={patch} remove={remove}/>} 
+      {tab==="zapytania"&&<Inquiries rows={data.inquiries.filter(x=>x.status!=="Kwarantanna")} patch={patch} remove={remove}/>} 
       {tab==="sprzedaz"&&<Leads rows={data.leads} create={create} patch={patch} remove={remove}/>} 
       {tab==="projekty"&&<Projects rows={data.projects} create={create} patch={patch} remove={remove} addQaTasks={addQaTasks}/>}
       {tab==="zadania"&&<Tasks rows={data.tasks} projects={data.projects} create={create} patch={patch} remove={remove}/>} 
@@ -82,7 +84,7 @@ function Dashboard({data,kpi,setTab}:{data:Data;kpi:{pipeline:number;active:numb
 
 function Workflow({setTab}:{setTab:(tab:string)=>void}){const steps=[["01","Odbierz brief","Zapytanie ze strony lub kontakt ręczny trafia do skrzynki.","zapytania"],["02","Zapisz szansę","Dodaj wartość, następny krok i termin w sprzedaży.","sprzedaz"],["03","Zarejestruj projekt","Nadaj kod klienta, zakres, termin i status umowy.","projekty"],["04","Dopilnuj QA","Dodaj gotową checklistę przed przekazaniem projektu.","zadania"]] as const;return <section className="admin-card studio-workflow"><div className="admin-head"><div><span className="section-no">JAK PRACOWAĆ W STUDIO</span><h2>Jeden prosty obieg zlecenia.</h2></div></div><div>{steps.map(([number,title,description,tab])=><button key={number} onClick={()=>setTab(tab)}><b>{number}</b><span><strong>{title}</strong><small>{description}</small></span><i>↗</i></button>)}</div><p>Nie dodawaj danych klientów do GitHuba ani do portfolio bez ich zgody. Publiczny kod statusu pokazuje wyłącznie jeden projekt.</p></section>}
 
-function Inquiries({rows,patch,remove}:{rows:Inquiry[];patch:Function;remove:Function}){return <section className="admin-card"><div className="admin-head"><div><span className="section-no">SKRZYNKA ZE STRONY</span><h2>Zapytania klientów</h2></div></div><div className="inquiry-grid">{rows.map(x=><article key={x.id} className={x.status==="Nowe"?"new":""}><div className="inquiry-top"><div><b>{x.name}{x.company?` · ${x.company}`:""}</b><a href={`mailto:${x.email}`}>{x.email}</a></div><select value={x.status} onChange={e=>patch("inquiry",x.id,{status:e.target.value})}><option>Nowe</option><option>W kontakcie</option><option>Zamknięte</option></select></div><p>{x.message}</p><p role="status"><b>Powiadomienie e-mail: </b>{x.notificationState==="sent"?"przyjęte przez serwer pocztowy":x.notificationState==="pending"?"oczekuje na potwierdzenie, sprawdź pocztę przed ponowieniem":x.notificationState==="failed"?"brak potwierdzenia, sprawdź pocztę i obsłuż zgłoszenie z panelu":"brak historycznego potwierdzenia w rejestrze"}</p><footer><span>Budżet: {x.budget||"nie podano"}</span><span>{new Date(x.createdAt).toLocaleDateString("pl-PL")}</span><button onClick={()=>remove("inquiry",x.id)}>Usuń</button></footer></article>)}{!rows.length&&<Empty text="Nowe formularze ze strony pojawią się tutaj."/>}</div></section>}
+function Inquiries({rows,patch,remove}:{rows:Inquiry[];patch:Function;remove:Function}){return <section className="admin-card"><div className="admin-head"><div><span className="section-no">SKRZYNKA ZE STRONY</span><h2>Zapytania klientów</h2></div></div><div className="inquiry-grid">{rows.map(x=><article key={x.id} className={x.status==="Nowe"?"new":""}><div className="inquiry-top"><div><b>{x.name}{x.company?` · ${x.company}`:""}</b><a href={`mailto:${x.email}`}>{x.email}</a></div><select value={x.status} onChange={e=>patch("inquiry",x.id,{status:e.target.value})}><option>Nowe</option><option>Kwarantanna</option><option>W kontakcie</option><option>Zamknięte</option></select></div><p>{x.message}</p><p role="status"><b>Powiadomienie e-mail: </b>{x.notificationState==="sent"?"przyjęte przez serwer pocztowy":x.notificationState==="pending"?"oczekuje na potwierdzenie, sprawdź pocztę przed ponowieniem":x.notificationState==="failed"?"brak potwierdzenia, sprawdź pocztę i obsłuż zgłoszenie z panelu":"brak historycznego potwierdzenia w rejestrze"}</p><footer><span>Budżet: {x.budget||"nie podano"}</span><span>{new Date(x.createdAt).toLocaleDateString("pl-PL")}</span><button onClick={()=>remove("inquiry",x.id)}>Usuń</button></footer></article>)}{!rows.length&&<Empty text="Nowe formularze ze strony pojawią się tutaj."/>}</div></section>}
 
 function Leads({rows,create,patch,remove}:{rows:Lead[];create:Function;patch:Function;remove:Function}){return <><FormCard title="Dodaj kontakt sprzedażowy"><form onSubmit={e=>{e.preventDefault();create("lead",e.currentTarget)}} className="admin-form"><label>Imię<input name="name" required/></label><label>Firma<input name="company" required/></label><label>E-mail<input name="email" type="email"/></label><label>Wartość<input name="value" type="number" min="0"/></label><label>Następny krok<input name="nextAction" defaultValue="Skontaktować się"/></label><label>Termin<input name="dueDate" type="date"/></label><button className="button">Dodaj kontakt <span>+</span></button></form></FormCard><section className="admin-card"><div className="admin-table"><div className="admin-table-head"><span>Klient</span><span>Wartość</span><span>Etap</span><span>Następny krok</span><span/></div>{rows.map(x=><div className="admin-table-row" key={x.id}><div><b>{x.company}</b><small>{x.name} · {x.email}</small></div><strong>{x.value.toLocaleString("pl-PL")} zł</strong><select value={x.stage} onChange={e=>patch("lead",x.id,{stage:e.target.value})}>{leadStages.map(s=><option key={s}>{s}</option>)}</select><input value={x.nextAction} onChange={e=>patch("lead",x.id,{nextAction:e.target.value})}/><button className="icon-button" onClick={()=>remove("lead",x.id)}>×</button></div>)}</div></section></>}
 
@@ -92,3 +94,13 @@ function Tasks({rows,projects,create,patch,remove}:{rows:Task[];projects:Project
 
 function FormCard({title,children}:{title:string;children:React.ReactNode}){return <section className="admin-card form-card"><div className="admin-head"><div><span className="section-no">NOWY REKORD</span><h2>{title}</h2></div></div>{children}</section>}
 function Empty({text}:{text:string}){return <div className="admin-empty"><span>○</span><p>{text}</p></div>}
+
+function Bots({data,patch}:{data:Data;patch:Function}) {
+  const root = useRef<HTMLDivElement>(null);
+  const latest = useRef(patch);
+  latest.current = patch;
+  useEffect(()=>{
+    if (root.current) mountBots(root.current, data, (id:number)=>latest.current("inquiry",id,{status:"Nowe"}));
+  },[data]);
+  return <div ref={root} className="admin-card" />;
+}

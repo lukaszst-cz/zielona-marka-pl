@@ -59,3 +59,11 @@ test('simultaneous identical submissions save one inquiry and share its referenc
  assert.equal(db.prepare('SELECT count(*) AS n FROM inquiries').get().n,1);
  db.close();
 });
+
+test("kwarantanna zachowuje jeden rekord bez powiadomienia", async()=>{
+ const {db,binding}=database();
+ const data={name:"A",email:"a@example.com",company:"google",budget:"",message:"Read the news"};
+ for(let i=0;i<2;i++) await saveInquiryOnce(binding,data,"2020",true);
+ assert.deepEqual(db.prepare("SELECT status FROM inquiries").all().map(x=>x.status),["Kwarantanna"]);
+ assert.equal(db.prepare("SELECT count(*) n FROM inquiry_deliveries").get().n,0);
+});
