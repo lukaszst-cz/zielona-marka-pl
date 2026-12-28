@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "../../SafeLink";
 import { GuideAuthor, GuideBreadcrumbs } from "../../GuideElements";
 import { QuickWhatsApp, SiteFooter, SiteHeader } from "../../SiteChrome";
+import { asMoney, priceDtp } from "../../dtp-pricing.mjs";
 
 export const metadata: Metadata = {
   title: "Projekt gazetki reklamowej: ile kosztuje?",
@@ -11,7 +12,17 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "Projekt gazetki reklamowej: ile kosztuje? | Zielona Marka", description: "Ile kosztuje projekt gazetki? Zobacz, od czego zależy cena: liczba stron, produkty, zdjęcia, pliki do druku i rabaty za kolejne wydania. Kalkulator DTP.", images: ["/og-poradniki-zielona-marka.png"] },
 };
 
+// Kwoty liczy ten sam model co kalkulator DTP, więc poradnik i konfigurator nie rozjadą się.
+const gazetka = { kind: "gazetka", format: "a4" };
+const priceRows = [4, 8, 16].map((pages) => ({
+  pages,
+  ready: priceDtp({ ...gazetka, pages, projectStatus: "ready" }).first,
+  scratch: priceDtp({ ...gazetka, pages, projectStatus: "none" }).first,
+}));
+const monthly = priceDtp({ ...gazetka, pages: 8, projectStatus: "ready", frequency: "monthly", editions: 6, changeLevel: "minor" }).series;
+
 const faq = [
+  ["Ile kosztuje projekt gazetki ośmiostronicowej?", `Orientacyjnie od ${asMoney(priceRows[1].ready)} netto, gdy masz makietę i materiały, oraz od ${asMoney(priceRows[1].scratch)} netto, gdy makieta powstaje od zera. Kwoty dotyczą składu i przygotowania do druku, bez druku, papieru i licencji na zdjęcia. Dokładną cenę policzysz w kalkulatorze DTP.`],
   ["Czy projekt gazetki obejmuje jej druk?", "Nie. Wycenę projektu, składu i przygotowania produkcyjnego oddzielamy od kosztów drukarni, papieru, uszlachetniania i dostawy."],
   ["Czy regularne gazetki są tańsze?", "Mogą być. Zyskujemy, gdy pozostają format, identyfikacja wizualna, makieta i część elementów. W Zielonej Marce rabat progresywny rośnie z kolejnymi wydaniami, zależnie od zakresu zmian."],
   ["Czy wystarczy arkusz z produktami i cenami?", "To dobry punkt wyjścia. Przydatne będą jeszcze zdjęcia lub numery produktów, nazwy, opisy, warianty, daty obowiązywania promocji i informacja o kolejności ważności treści."],
@@ -31,6 +42,12 @@ export default function PriceGuideDtp() {
     description: metadata.description,
   };
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+  };
+
   const breadcrumbs = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -43,6 +60,7 @@ export default function PriceGuideDtp() {
   return <><SiteHeader/><main className="zm-public guide-page">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured) }}/>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     <article>
       <header className="page-hero shell"><GuideBreadcrumbs current="Ile kosztuje projekt gazetki reklamowej?" /><span className="eyebrow"><i/>PORADNIK DTP / CENNIK</span>
         <h1>Ile kosztuje projekt gazetki reklamowej <em>i jak obniżyć cenę kolejnych wydań?</em></h1>
@@ -56,6 +74,13 @@ export default function PriceGuideDtp() {
       </aside>
       <section className="section shell guide-intro"><div><span className="section-no">JAK POWSTAJE WYCENA</span><h2>Ta sama liczba stron może oznaczać zupełnie inną ilość pracy.</h2></div>
         <p>Ośmiostronicowa gazetka z gotowym szablonem, uporządkowanym arkuszem Excel i przygotowanymi zdjęciami wymaga mniej pracy niż ośmiostronicowy projekt z niekompletnymi cenami, zdjęciami różnej jakości i bez określonego układu. Różnice dotyczą przygotowania, składu, weryfikacji i poprawek.</p></section>
+      <section className="section shell" aria-label="Orientacyjne ceny projektu gazetki"><div className="section-head"><div><span className="section-no">ORIENTACYJNE CENY</span><h2>Projekt gazetki A4, kwoty netto.</h2></div><p>Skład i przygotowanie produkcyjne, bez druku, papieru, dostawy i licencji na zdjęcia. To kwoty z kalkulatora DTP, a nie wiążąca oferta.</p></div>
+        <div className="local-benefit-grid">
+          {priceRows.map((row) => <article key={row.pages}><b>{row.pages} str.</b><h3>od {asMoney(row.ready)}</h3><p>Gdy masz makietę i materiały. Gdy makieta powstaje od zera: od {asMoney(row.scratch)}.</p></article>)}
+        </div>
+        <p>Przykład gazetki wydawanej co miesiąc (8 stron, mało zmian): pierwsze wydanie {asMoney(monthly[0].amount)}, drugie {asMoney(monthly[1].amount)}, szóste {asMoney(monthly[5].amount)}. Rabat dotyczy powtarzalnego składu, nie nowych tekstów, pilnych prac ani zakupu zdjęć.</p>
+        <Link className="button" href="/dtp#kalkulator-dtp">Policz własny wariant ↗</Link>
+      </section>
       <section className="section shell"><div className="section-head"><div><span className="section-no">CO WPŁYWA NA CENĘ</span><h2>Sześć rzeczy, które warto przekazać przed zamówieniem.</h2></div></div>
         <div className="local-benefit-grid">
           <article><b>01</b><h3>Format i objętość</h3><p>Format A4, A5 lub DL, liczba stron bądź paneli oraz sposób składania.</p></article>
