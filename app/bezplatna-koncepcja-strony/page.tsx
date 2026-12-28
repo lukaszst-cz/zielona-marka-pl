@@ -49,7 +49,7 @@ export default function FreeConceptPage() {
 
       <section className="section dark-section zm-concept-scope" aria-labelledby="koncept-scope">
         <div className="shell zm-concept-scope-grid">
-          <div><p className="zm-concept-kicker">JAK TO DZIAŁA</p><h2 id="koncept-scope">Trzy proste kroki.<br /><em>Jasny rezultat.</em></h2><p>Wystarczy link do obecnej strony, zdjęcie gazetki albo kilka zdań o firmie. Nie potrzebuję od Ciebie gotowego projektu ani listy technicznych wymagań.</p><Link href="#zgloszenie">Przejdź do krótkiego formularza ↗</Link></div>
+          <div><p className="zm-concept-kicker">JAK TO DZIAŁA</p><h2 id="koncept-scope">Trzy proste kroki.<br /><em>Jasny rezultat.</em></h2><p>Wystarczy link do obecnej strony, zdjęcie gazetki albo kilka zdań o firmie. Nie potrzebuję od Ciebie gotowego projektu ani listy technicznych wymagań.</p><Link href="#zgloszenie">Przejdź do krótkiego formularza ↗</Link> <Link href="/poradnik/ile-kosztuje-projekt-gazetki">Ile kosztuje projekt gazetki ↗</Link></div>
           <ol><li><span>01</span><div><h3>Opisujesz firmę</h3><p>Podajesz e-mail oraz link do strony albo krótki opis działalności.</p></div></li><li><span>02</span><div><h3>Przygotowuję kierunek</h3><p>Najpierw potwierdzę, czy mogę przyjąć zgłoszenie. Następnie przygotuję jeden kierunek wizualny z krótkim wyjaśnieniem pomysłu.</p></div></li><li><span>03</span><div><h3>Otrzymujesz materiał</h3><p>Po przygotowaniu wyślę koncepcję na wskazany adres e-mail. Możesz na tym poprzestać albo porozmawiać o kolejnym etapie.</p></div></li></ol>
         </div>
       </section>
