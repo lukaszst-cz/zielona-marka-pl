@@ -20,7 +20,7 @@ export function mountBots(root, data, restore, create) {
   const matches=data.inquiries.filter(x=>x.status==="Nowe" && campaignSpam(x.company,x.message));
   add(root,"span","OCHRONA FORMULARZA","section-no");
   add(root,"h2","Kwarantanna · "+held.length);
-  add(root,"p","Nowe zapytania z nazwą firmy Google i frazą „Read the news and” w treści: "+matches.length+". Sprawdzisz je w zakładce Zapytania.");
+  add(root,"p","Nowe zapytania z nazwą firmy Google i frazą „Read the news and” w treści: "+matches.length+". Sprawdzisz je w zakładce Zapytania. Zapytania trafiają do kwarantanny dopiero po włączeniu trybu quarantine na serwerze; do tego czasu wzorzec jest tylko obserwowany.");
   for(const x of held){
     const row=card(root,"#"+x.id+" · "+x.name+" · "+x.email);
     add(row,"p",campaignSpam(x.company,x.message)?"Wzorzec kampanii „Read the news”":"Przeniesiono do kwarantanny");
@@ -53,7 +53,7 @@ export function mountBots(root, data, restore, create) {
   link.href="https://webcontrol.webcontrol-cloudflare.workers.dev/api/leads.csv";
   link.target="_blank";
   link.rel="noopener noreferrer";
-  add(root,"p","Wczytaj eksport po zalogowaniu do WebControl. Pomijam nazwy obecne w CRM. Zapis kontaktu odświeży panel i wyczyści szkice. Nie wysyła wiadomości.");
+  add(root,"p","Wczytaj eksport po zalogowaniu do WebControl. Pomijam nazwy obecne w CRM. Zapis kontaktu odświeży panel i wyczyści szkice. Nie wysyła wiadomości. To kontakty do ręcznej weryfikacji: zanim napiszesz do firmy z materiałem ofertowym, sprawdź podstawę prawną kontaktu (zgoda lub uzasadniony interes przy kontakcie służbowym).");
   const upload=add(root,"input");
   upload.type="file";
   upload.accept=".csv";
@@ -92,8 +92,12 @@ export function mountBots(root, data, restore, create) {
     }catch(error){preview.textContent=error.message;}
   };
   add(root,"span","SEO","section-no");
-  add(root,"h2","Szanse w Google");
-  add(root,"p","Wczytaj CSV z tabeli Zapytania lub Strony w Search Console. Plik pozostaje w przeglądarce. Filtr obejmuje min. 30 wyświetleń, pozycje 11–20 lub pierwszą dziesiątkę z CTR poniżej 3%.");
+  add(root,"h2","Szanse w Google (import ręczny)");
+  const live=add(root,"a","Dane na żywo z Search Console, propozycje title/meta i linkowanie: panel WebControl");
+  live.href="https://webcontrol.webcontrol-cloudflare.workers.dev/";
+  live.target="_blank";
+  live.rel="noopener noreferrer";
+  add(root,"p","WebControl jest głównym źródłem danych SEO (połączony z Search Console, śledzi pozycje i mierzy efekt zmian). Ten import to tryb zapasowy do szybkiego przeglądu pliku bez logowania. Wczytaj CSV z tabeli Zapytania lub Strony w Search Console. Plik pozostaje w przeglądarce. Filtr obejmuje min. 30 wyświetleń, pozycje 11–20 lub pierwszą dziesiątkę z CTR poniżej 3%.");
   const input=add(root,"input");
   input.type="file";
   input.accept=".csv,.tsv";
