@@ -13,6 +13,8 @@ const wrangler = spawn(
   npx,
   ["--no-install", "vinext", "start", "--port", String(port)],
   {
+    // Windows: npx.cmd wymaga powłoki (Node blokuje spawn plików .cmd bez shell: spawn EINVAL).
+    shell: process.platform === "win32",
     stdio: ["ignore", "pipe", "pipe"],
     env: {
       ...process.env,
@@ -87,6 +89,11 @@ function killPid(pid, signal) {
 
 function signalWorker(signal) {
   if (!wrangler.pid) return;
+  if (process.platform === "win32") {
+    // Na Windows kończymy całe drzewo procesów uruchomionych przez ten skrypt.
+    spawnSync("taskkill", ["/PID", String(wrangler.pid), "/T", "/F"], { stdio: "ignore" });
+    return;
+  }
   for (const pid of descendantPids(wrangler.pid)) killPid(pid, signal);
   if (wrangler.exitCode === null) killPid(wrangler.pid, signal);
 }
