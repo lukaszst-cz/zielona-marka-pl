@@ -70,7 +70,7 @@ export default function StudioClient({ ownerEmail }:{ ownerEmail:string }) {
   return <main className="studio-app studio-admin zm-public">
     <aside className="studio-sidebar"><div className="studio-panel-name"><span className="section-no">PRYWATNE ZAPLECZE</span><strong>Panel administratora</strong></div><nav>{tabs.map(([id,label])=><button key={id} className={tab===id?"active":""} onClick={()=>setTab(id)}><span>{id==="pulpit"?"⌂":id==="zapytania"?"↗":id==="sprzedaz"?"◎":id==="projekty"?"▦":"✓"}</span>{label}{id==="zapytania"&&kpi.newInquiries>0?<b>{kpi.newInquiries}</b>:null}</button>)}<Link className="studio-archive-nav" href="/studio/archiwum"><span aria-hidden="true">▤</span>Archiwum projektów</Link></nav><div className="studio-account"><small>Zalogowany administrator</small><span>{ownerEmail}</span><form method="post" action="/api/studio/session"><input type="hidden" name="_action" value="logout"/><button type="submit">Wyloguj</button></form></div></aside>
     <div className="studio-content"><header><div><span className="section-no">ZAPLECZE OPERACYJNE</span><h1>{tabs.find(x=>x[0]===tab)?.[1]}</h1></div><div className="studio-header-links"><button type="button" onClick={()=>void load()}>Odśwież dane ↻</button><a href="/studio/archiwum">Archiwum projektów ↗</a><a href="/umowa-przykladowa">Wzór umowy ↗</a><a href="/">Podgląd strony ↗</a></div></header>{refreshError&&<div className="studio-refresh-error" role="status">Nie udało się odświeżyć danych. Pokazuję ostatnio pobraną wersję. <button type="button" onClick={()=>void load()}>Spróbuj ponownie</button></div>}{notice&&<div className="toast">{notice}</div>}
-      {tab==="boty"&&<Bots data={data} patch={patch}/>}
+      {tab==="boty"&&<Bots data={data} create={create} patch={patch}/>}
       {tab==="pulpit"&&<Dashboard data={data} kpi={kpi} setTab={setTab}/>} 
       {tab==="zapytania"&&<Inquiries rows={data.inquiries.filter(x=>x.status!=="Kwarantanna")} patch={patch} remove={remove}/>} 
       {tab==="sprzedaz"&&<Leads rows={data.leads} create={create} patch={patch} remove={remove}/>} 
@@ -95,12 +95,13 @@ function Tasks({rows,projects,create,patch,remove}:{rows:Task[];projects:Project
 function FormCard({title,children}:{title:string;children:React.ReactNode}){return <section className="admin-card form-card"><div className="admin-head"><div><span className="section-no">NOWY REKORD</span><h2>{title}</h2></div></div>{children}</section>}
 function Empty({text}:{text:string}){return <div className="admin-empty"><span>○</span><p>{text}</p></div>}
 
-function Bots({data,patch}:{data:Data;patch:Function}) {
+function Bots({data,patch,create}:{data:Data;patch:Function;create:Function}) {
   const root = useRef<HTMLDivElement>(null);
-  const latest = useRef(patch);
-  latest.current = patch;
+  const latest = useRef({patch,create});
+  useEffect(()=>{latest.current={patch,create};},[patch,create]);
   useEffect(()=>{
-    if (root.current) mountBots(root.current, data, (id:number)=>latest.current("inquiry",id,{status:"Nowe"}));
+    if (root.current) mountBots(root.current, data, (id:number)=>latest.current.patch("inquiry",id,{status:"Nowe"}),
+      (entity:string,form:HTMLFormElement)=>latest.current.create(entity,form));
   },[data]);
   return <div ref={root} className="admin-card" />;
 }

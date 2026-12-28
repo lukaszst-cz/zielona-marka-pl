@@ -56,3 +56,30 @@ export function searchReport(source) {
   return results.filter(x=>x.views>=30 && x.position<=20 && (x.position>10 || x.ctr<0.03))
     .sort((a,b)=>b.views-a.views);
 }
+export function prospects(csv, leads) {
+  const rows=[];
+  let row=[], value="", quoted=false;
+  for(let i=0;i<csv.length;i++){
+    const c=csv[i];
+    if(c==='"' && quoted && csv[i+1]==='"'){value+=c;i++;}
+    else if(c==='"') quoted=!quoted;
+    else if(!quoted && c===","){row.push(value);value="";}
+    else if(!quoted && c==="\n"){rows.push([...row,value.trim()]);value="";row=[];}
+    else value+=c;
+  }
+  if(value || row.length) rows.push([...row,value]);
+  if(quoted || rows.shift()?.join(",").trim()!=="id,nazwa,url,email,telefon,priorytet,punkty,cms,adres,problemy,wiadomosc_ofertowa")
+    throw Error("Wybierz plik leads.csv z WebControl.");
+  const seen=new Set(leads.map(x=>x.company.trim().toLowerCase()));
+  const found=[];
+  for(const columns of rows){
+    if(columns.length===1 && !columns[0]) continue;
+    if(columns.length!==11) throw Error("Niepełny wiersz w leads.csv.");
+    const [,company,url,email,phone,priority,score,,,issues,pitch]=columns;
+    const key=company.trim().toLowerCase();
+    if(!key || seen.has(key)) continue;
+    seen.add(key);
+    found.push({company,url,email,phone,priority,score,issues,pitch});
+  }
+  return found;
+}

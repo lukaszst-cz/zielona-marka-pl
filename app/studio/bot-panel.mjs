@@ -1,6 +1,6 @@
-import {campaignSpam, opportunities, searchReport} from "../bots.mjs";
+import {campaignSpam, opportunities, searchReport, prospects} from "../bots.mjs";
 
-export function mountBots(root, data, restore) {
+export function mountBots(root, data, restore, create) {
   root.replaceChildren();
   root.style.cssText="display:grid;grid-template-columns:minmax(0,1fr);gap:18px;overflow-wrap:anywhere";
   function add(parent,tag,text="",className="") {
@@ -48,6 +48,49 @@ export function mountBots(root, data, restore) {
       catch{area.select();copy.textContent="Skopiuj zaznaczony tekst ręcznie";}
     };
   }
+  add(root,"h2","Firmy z ClientFindera");
+  const link=add(root,"a","Pobierz leads.csv z WebControl");
+  link.href="https://webcontrol.webcontrol-cloudflare.workers.dev/api/leads.csv";
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+  add(root,"p","Wczytaj eksport po zalogowaniu do WebControl. Pomijam nazwy obecne w CRM. Zapis kontaktu odświeży panel i wyczyści szkice. Nie wysyła wiadomości.");
+  const upload=add(root,"input");
+  upload.type="file";
+  upload.accept=".csv";
+  upload.style.maxWidth="100%";
+  upload.setAttribute("aria-label","Firmy z WebControl");
+  const preview=add(root,"div");
+  upload.onchange=async()=>{
+    preview.replaceChildren();
+    const file=upload.files[0];
+    if(!file) return;
+    try{
+      if(file.size>3000000) throw Error("Limit pliku to 3 MB.");
+      const list=prospects(await file.text(),data.leads);
+      add(preview,"p","Nowe firmy: "+list.length);
+      for(const x of list){
+        const row=card(preview,x.company+" · "+x.priority+" · "+(x.score||"brak oceny"));
+        add(row,"p",x.url+" · "+x.email+" · "+x.phone);
+        add(row,"p",x.issues);
+        if(x.pitch) add(row,"p",x.pitch);
+        const form=add(row,"form");
+        const fields={company:x.company,name:x.company,email:x.email,phone:x.phone,
+          nextAction:("Zweryfikuj możliwość kontaktu · "+x.url+" · "+x.issues).slice(0,500)};
+        for(const [name,value] of Object.entries(fields)){
+          const field=add(form,"input");
+          Object.assign(field,{type:"hidden",name,value});
+        }
+        const save=add(form,"button","Dodaj do CRM","button");
+        form.onsubmit=async event=>{
+          event.preventDefault();
+          save.disabled=true;
+          try{await create("lead",form);}
+          catch{add(row,"p","Sprawdź połączenie i stan CRM.");}
+          finally{save.disabled=false;}
+        };
+      }
+    }catch(error){preview.textContent=error.message;}
+  };
   add(root,"span","SEO","section-no");
   add(root,"h2","Szanse w Google");
   add(root,"p","Wczytaj CSV z tabeli Zapytania lub Strony w Search Console. Plik pozostaje w przeglądarce. Filtr obejmuje min. 30 wyświetleń, pozycje 11–20 lub pierwszą dziesiątkę z CTR poniżej 3%.");
