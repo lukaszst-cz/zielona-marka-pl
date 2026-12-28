@@ -24,7 +24,10 @@ const priceRows = [4, 8, 16].map((pages) => ({
 }));
 const monthly = priceDtp({ ...gazetka, pages: 8, projectStatus: "ready", frequency: "monthly", editions: 6, changeLevel: "minor" }).series;
 
+const preflight = priceDtp({ kind: "preflight", pages: 1 }).first;
+
 const faq = [
+  ["Czy pomagasz przy druku i plikach produkcyjnych?", `Tak. Przygotowuję pliki produkcyjne do druku, a gotowy PDF mogę sprawdzić już od ${asMoney(preflight)} netto. Mogę też polecić drukarnię. Sam druk, papier i dostawa to osobny koszt ustalany z drukarnią.`],
   ["Ile trwa przygotowanie gazetki?", `Pierwsza wersja ośmiostronicowej gazetki powstaje zwykle w ${turnaround[8]} od otrzymania kompletu materiałów, czterostronicowej w ${turnaround[4]}, a szesnastostronicowej w ${turnaround[16]}. Do tego dochodzi czas na Twoje uwagi i poprawki. Kolejne wydania z gotową makietą zwykle idą szybciej.`],
   ["Ile kosztuje projekt gazetki ośmiostronicowej?", `Orientacyjnie od ${asMoney(priceRows[1].ready)} netto, gdy masz makietę i materiały, oraz od ${asMoney(priceRows[1].scratch)} netto, gdy makieta powstaje od zera. Kwoty dotyczą składu i przygotowania do druku, bez druku, papieru i licencji na zdjęcia. Dokładną cenę policzysz w kalkulatorze DTP.`],
   ["Czy projekt gazetki obejmuje jej druk?", "Nie. Wycenę projektu, składu i przygotowania produkcyjnego oddzielamy od kosztów drukarni, papieru, uszlachetniania i dostawy."],
