@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { trackAnalyticsEvent } from "./CookieConsent";
 import { buildContactEmailDraft, type ContactEmailDraft } from "./EmailContact";
 
 type ApiResult = { enabled?: boolean; ok?: boolean; saved?: boolean; reference?: number; error?: string };
@@ -31,6 +32,7 @@ export function useInquirySubmission(title: string) {
       });
       const result = resultObject(await response.json());
       if (result.saved === true || (response.ok && result.ok === true && Number.isInteger(result.reference))) {
+        trackAnalyticsEvent("generate_lead", { form_name: form.dataset.analyticsForm || title, page_path: window.location.pathname });
         setState({ kind: "saved", message: result.error || `Zgłoszenie nr ${result.reference} zostało zapisane. Odpowiem na podany adres e-mail.` });
         return;
       }

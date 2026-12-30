@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   title: "DTP, wizytówki, ulotki i przygotowanie do druku",
   description: "Projektowanie wizytówek, ulotek, folderów i gazetek z przygotowaniem do druku. Kontrola PDF, spady, CMYK i współpraca z drukarnią. Cała Polska.",
   alternates: { canonical: "/dtp" },
-  openGraph: { type: "website", url: "/dtp", title: "DTP, wizytówki, ulotki i przygotowanie do druku | Zielona Marka", description: "Projektowanie wizytówek, ulotek, folderów i gazetek z przygotowaniem do druku. Kontrola PDF, spady, CMYK i współpraca z drukarnią. Cała Polska.", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Zielona Marka: strony internetowe, DTP i rozwiązania dla firm" }] },
-  twitter: { card: "summary_large_image", title: "DTP, wizytówki, ulotki i przygotowanie do druku | Zielona Marka", description: "Projektowanie wizytówek, ulotek, folderów i gazetek z przygotowaniem do druku. Kontrola PDF, spady, CMYK i współpraca z drukarnią. Cała Polska.", images: ["/og.jpg"] },
+  openGraph: { type: "website", url: "/dtp", title: "DTP, wizytówki, ulotki i przygotowanie do druku | Zielona Marka", description: "Projektowanie wizytówek, ulotek, folderów i gazetek z przygotowaniem do druku. Kontrola PDF, spady, CMYK i współpraca z drukarnią. Cała Polska.", images: [{ url: "/og-zielona-marka-20261230.jpg", width: 1200, height: 630, alt: "Zielona Marka: strony internetowe, DTP i rozwiązania dla firm" }] },
+  twitter: { card: "summary_large_image", title: "DTP, wizytówki, ulotki i przygotowanie do druku | Zielona Marka", description: "Projektowanie wizytówek, ulotek, folderów i gazetek z przygotowaniem do druku. Kontrola PDF, spady, CMYK i współpraca z drukarnią. Cała Polska.", images: ["/og-zielona-marka-20261230.jpg"] },
 };
 
 const services = [

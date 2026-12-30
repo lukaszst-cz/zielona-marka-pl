@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 export default function Privacy() {
   return (
     <><SiteHeader /><main className="zm-public legal shell">
-      <span className="section-no">INFORMACJE PRAWNE · AKTUALIZACJA 29.10.2026</span>
+      <span className="section-no">INFORMACJE PRAWNE · AKTUALIZACJA 30.12.2026</span>
       <h1>Polityka prywatności</h1>
       <p className="legal-lead">
-        Krótko i konkretnie: zbieramy tylko dane potrzebne do odpowiedzi na
-        zapytanie lub realizacji projektu. Nie sprzedajemy danych i nie używamy
+        Krótko i konkretnie: zbieram tylko dane potrzebne do odpowiedzi na
+        zapytanie lub realizacji projektu. Nie sprzedaję danych i nie używam
         reklamowych plików cookie.
       </p>
       <section>
@@ -29,7 +29,7 @@ export default function Privacy() {
           {" lub zadzwoń pod "}
           <a href="tel:+48450458466">+48 450 458 466</a>.
         </p>
-        <h2>2. Jakie dane zbieramy</h2>
+        <h2>2. Jakie dane zbieram</h2>
         <p>
           Formularze mogą zawierać imię, adres e-mail oraz wiadomość. Opcjonalnie
           możesz podać także numer telefonu, nazwę firmy, adres obecnej strony,
@@ -40,7 +40,7 @@ export default function Privacy() {
         </p>
         <h2>3. Po co i na jakiej podstawie</h2>
         <p>
-          Dane z formularza przetwarzamy, aby odpowiedzieć na zapytanie i
+          Dane z formularza przetwarzam, aby odpowiedzieć na zapytanie i
           przygotować ofertę na podstawie działań przed zawarciem umowy
           podejmowanych na Twoje żądanie. Jeżeli dojdzie do współpracy, dane są
           wykorzystywane także do realizacji umowy i rozliczeń. Ograniczony zakres
@@ -59,7 +59,7 @@ export default function Privacy() {
         </p>
         <h2>5. Czas przechowywania</h2>
         <p>
-          Zapytanie bez zawartej umowy przechowujemy maksymalnie przez 12 miesięcy
+          Zapytanie bez zawartej umowy przechowuję maksymalnie przez 12 miesięcy
           od zakończenia korespondencji, chyba że wcześniej poprosisz o usunięcie
           danych. Dane związane z umową lub rozliczeniami mogą być przechowywane
           dłużej, jeśli wymagają tego przepisy lub jest to potrzebne do ochrony
@@ -75,12 +75,21 @@ export default function Privacy() {
         <h2>7. Cookie, analityka i bezpieczeństwo</h2>
         <p>
           Po wyrażeniu zgody strona korzysta z Google Analytics 4, aby mierzyć
-          odwiedziny, źródła ruchu, oglądane podstrony i zdarzenia prowadzące do
+          odwiedziny, źródła ruchu, oglądane podstrony i sekcje oraz zdarzenia prowadzące do
           kontaktu, na przykład kliknięcie telefonu lub wysłanie formularza.
-          Nie przekazujemy do Google Analytics treści pól formularza, adresu
+          Nie przekazuję do Google Analytics treści pól formularza, adresu
           e-mail, imienia ani wiadomości. Pomiar nie służy do reklam ani
           profilowania użytkowników. Zgoda jest dobrowolna i można ją zmienić
           w każdej chwili.
+        </p>
+        <p>
+          Niezależnie od tej zgody strona korzysta z Cloudflare Web Analytics,
+          które pokazuje ogólne statystyki: liczbę wizyt, oglądane podstrony,
+          stronę, z której nastąpiło wejście, kraj, rodzaj przeglądarki
+          i urządzenia oraz szybkość ładowania. To narzędzie nie używa plików
+          cookie, nie zapisuje niczego w przeglądarce i nie śledzi konkretnych
+          osób. Statystyki służą mi do sprawdzania, czy strona działa i czy jest
+          przydatna.
         </p>
         <p>
           Decyzja o zgodzie na analitykę jest zapisywana lokalnie w przeglądarce.

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: "Raport kondycji stron małych firm w Polsce | Zielona Marka",
     description:
       "Zobacz najczęstsze błędy techniczne na stronach małych firm i porównaj własną witrynę ze standardem 100/100 marki Zielona Marka.",
-    images: [{ url: "/og.jpg", alt: "Raport kondycji stron internetowych marki Zielona Marka" }],
+    images: [{ url: "/og-zielona-marka-20261230.jpg", alt: "Raport kondycji stron internetowych marki Zielona Marka" }],
   },
 };
 

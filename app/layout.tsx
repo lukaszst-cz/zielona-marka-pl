@@ -48,25 +48,25 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     locale: "pl_PL",
-    title: "Zielona Marka | strony i systemy zapytań dla firm usługowych",
+    title: "Masz dobrą firmę. Pokażmy ją z dobrej strony | Zielona Marka",
     description:
-      "Strony, formularze wyceny i proste systemy dla lokalnych firm usługowych.",
+      "Strony internetowe dla małych firm z Marek, Warszawy i okolic. Pierwszy ekran zobaczysz za darmo.",
     siteName: "Zielona Marka",
     images: [
       {
-        url: "/og.jpg",
+        url: "/og-zielona-marka-20261230.jpg",
         width: 1200,
         height: 630,
-        alt: "Zielona Marka, strony, w których marki rosną",
+        alt: "Zielona Marka: Masz dobrą firmę. Pokażmy ją z dobrej strony.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zielona Marka | strony i systemy zapytań dla firm usługowych",
+    title: "Masz dobrą firmę. Pokażmy ją z dobrej strony | Zielona Marka",
     description:
-      "Strony, formularze wyceny i proste systemy dla lokalnych firm usługowych.",
-    images: ["/og.jpg"],
+      "Strony internetowe dla małych firm z Marek, Warszawy i okolic. Pierwszy ekran zobaczysz za darmo.",
+    images: ["/og-zielona-marka-20261230.jpg"],
   },
   icons: {
     icon: [
@@ -98,7 +98,7 @@ export default async function RootLayout({
     description: "Tworzę nowoczesne i szybkie strony internetowe dla firm usługowych oraz wdrażam automatyzacje biznesowe, proste systemy CRM, formularze wyceny i czatboty AI. Pomagam lokalnym przedsiębiorcom zdobywać więcej klientów z sieci na terenie Marek, Warszawy, Nowego Dworu Mazowieckiego oraz całego województwa mazowieckiego.",
     url: "https://zielona-marka.pl",
     logo: "https://zielona-marka.pl/logo-zielona-marka-transparent-v1.webp",
-    image: "https://zielona-marka.pl/og.jpg",
+    image: "https://zielona-marka.pl/og-zielona-marka-20261230.jpg",
     email: "kontakt@zielona-marka.pl",
     telephone: "+48450458466",
     address: {

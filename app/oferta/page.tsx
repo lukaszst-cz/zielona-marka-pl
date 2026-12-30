@@ -10,8 +10,8 @@ import "../offer-page.css";
 const description = "Cztery pakiety stron: Wizytówka od 899 zł, Jednostronicowa od 1 449 zł, Firmowa od 2 999 zł i Rozbudowana od 4 499 zł netto. Hosting na start bez opłat.";
 
 export const metadata: Metadata = { title: "Strony internetowe: cennik i zakres pakietów", description, alternates: { canonical: "/oferta" },
-  openGraph: { type: "website", url: "/oferta", title: "Strony internetowe: cennik i zakres pakietów | Zielona Marka", description, images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Zielona Marka: strony internetowe, DTP i rozwiązania dla firm" }] },
-  twitter: { card: "summary_large_image", title: "Strony internetowe: cennik i zakres pakietów | Zielona Marka", description, images: ["/og.jpg"] }, };
+  openGraph: { type: "website", url: "/oferta", title: "Strony internetowe: cennik i zakres pakietów | Zielona Marka", description, images: [{ url: "/og-zielona-marka-20261230.jpg", width: 1200, height: 630, alt: "Zielona Marka: strony internetowe, DTP i rozwiązania dla firm" }] },
+  twitter: { card: "summary_large_image", title: "Strony internetowe: cennik i zakres pakietów | Zielona Marka", description, images: ["/og-zielona-marka-20261230.jpg"] }, };
 
 const featuredAddOns = addOns.filter((item) => item.featured);
 

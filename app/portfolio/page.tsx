@@ -15,13 +15,13 @@ export const metadata: Metadata = {
     url: "/portfolio",
     title: "Portfolio projektów | Zielona Marka",
     description: "Koncepcje stron internetowych, projekty demonstracyjne, gazetki i narzędzia dla firm. Zobacz wybrane rozwiązania marki Zielona Marka.",
-    images: ["/og.jpg"],
+    images: ["/og-zielona-marka-20261230.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Portfolio projektów | Zielona Marka",
     description: "Autorskie projekty i demonstracje: strony internetowe, gazetki, logo, aplikacje i arkusze. Obejrzyj portfolio marki Zielona Marka.",
-    images: ["/og.jpg"],
+    images: ["/og-zielona-marka-20261230.jpg"],
   },
 };
 

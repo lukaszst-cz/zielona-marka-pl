@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     modifiedTime: "2026-12-22",
     images: [
       {
-        url: "/og.jpg",
+        url: "/og-zielona-marka-20261230.jpg",
         width: 1200,
         height: 630,
         alt: "Jak pojawić się w ChatGPT i Google AI, poradnik marki Zielona Marka",
@@ -81,7 +81,7 @@ export default function AiSeoGuidePage() {
     "@id": "https://zielona-marka.pl/poradnik/jak-pojawic-sie-w-chatgpt-i-ai-google#article",
     headline: "Jak sprawić, żeby ChatGPT i Google AI polecały Twoją lokalną firmę?",
     description: metadata.description,
-    image: "https://zielona-marka.pl/og.jpg",
+    image: "https://zielona-marka.pl/og-zielona-marka-20261230.jpg",
     datePublished: "2026-12-22",
     dateModified: "2026-12-22",
     author: { "@id": "https://zielona-marka.pl/#lukasz-st-cz" },

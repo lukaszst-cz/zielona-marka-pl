@@ -15,13 +15,13 @@ export const metadata: Metadata = {
     locale: "en_GB",
     title: "Zielona Marka | Websites and business systems",
     description: "Websites for service businesses, enquiry forms, online shops and CRM. Work directly with Łukasz Staniewicz, from the first conversation to your approval before launch.",
-    images: ["/og.jpg"],
+    images: ["/og-zielona-marka-20261230.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Zielona Marka | Websites and business systems",
     description: "Websites for service businesses, enquiry forms, online shops and CRM. Work directly with Łukasz Staniewicz, from the first conversation to your approval before launch.",
-    images: ["/og.jpg"],
+    images: ["/og-zielona-marka-20261230.jpg"],
   },
 };
 

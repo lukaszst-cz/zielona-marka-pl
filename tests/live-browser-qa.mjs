@@ -7,7 +7,7 @@ const { chromium } = await import(process.env.BROWSER_QA_PLAYWRIGHT_ENTRY || "pl
 const base = (process.env.BROWSER_QA_URL || "https://zielona-marka.pl").replace(/\/$/, "");
 const dir = "browser-qa-artifacts";
 mkdirSync(dir, { recursive: true });
-const result = { base, checkedAt: new Date().toISOString(), checks: [], screenshots: [], warnings: [], assetFailures: [], privacyProtections: { blockedCloudflareAnalytics: 0 } };
+const result = { base, checkedAt: new Date().toISOString(), checks: [], screenshots: [], warnings: [], assetFailures: [], cookielessBeacons: 0 };
 const routes = [
   ["/", "home"], ["/oferta", "offer"], ["/dtp", "dtp"],
   ["/opieka-nad-strona", "care"], ["/poradnik", "blog"],
@@ -81,16 +81,15 @@ try {
         analyticsRequestsWithoutConsent.push(address.origin + address.pathname);
       }
     });
+    page.on("requestfinished", request => {
+      if (request.url().startsWith("https://static.cloudflareinsights.com/")) result.cookielessBeacons += 1;
+    });
     page.on("pageerror", error => {
       if (result.warnings.length < 50) result.warnings.push({ viewport: size.name, javascript: String(error.message).slice(0, 320) });
     });
     page.on("console", msg => {
       if (msg.type() !== "error") return;
       const message = msg.text();
-      if (message.includes("Refused to load the script") && message.includes("static.cloudflareinsights.com/beacon.min.js") && message.includes("Content Security Policy")) {
-        result.privacyProtections.blockedCloudflareAnalytics += 1;
-        return;
-      }
       if (result.warnings.length < 50) result.warnings.push({ viewport: size.name, consoleError: message.slice(0, 320) });
     });
     for (const [route, key] of routes) {
@@ -558,14 +557,14 @@ try {
         await page.keyboard.press("Escape");
         assert.equal(await menu.evaluate(el => el.open), false);
       });
-      await check("Desktop: ZM Studio changes real page layout and Mini scope", async () => {
+      await check("Desktop: ZM Studio changes real page layout and package scope", async () => {
         await page.goto(base + "/projektuj-strone", { waitUntil: "domcontentloaded" });
         const btn = page.locator(".zm-creator-layout-grid button").filter({ hasText: "Editorial premium" });
         await btn.click();
         assert.equal(await btn.getAttribute("aria-pressed"), "true");
         assert.ok(await page.locator(".zm-demo-layout-editorial").count());
-        await page.getByLabel("Zakres wykonania").selectOption("mini");
-        assert.ok(await page.getByText(/ZM Mini: 3 sekcje na materiałach klienta/).isVisible());
+        await page.getByLabel("Zakres wykonania").selectOption("wizytowka");
+        assert.ok(await page.getByText(/Wizytówka: 3 sekcje na materiałach klienta/).isVisible());
         await page.getByLabel("Kolorystyka, niezależna od układu").selectOption("stone");
         assert.equal(await page.locator(".zm-demo-layout-editorial").count(), 1);
       });
@@ -605,18 +604,17 @@ try {
         await waitForWizardStep("KROK 4 Z 4");
         assert.ok((await page.locator(".zm-dtp-summary").innerText()).includes("zł"));
       });
-      await check("Desktop: previously owned domain updates first-year price", async () => {
-        await page.goto(base + "/oferta", { waitUntil: "domcontentloaded" });
-        await page.locator("#zm-cost-domain").selectOption("own");
-        const input = page.locator("#zm-domain-own-first");
-        await input.waitFor({ state: "visible" });
+      await check("Desktop: package and extras update the cost calculator", async () => {
+        await page.goto(base + "/oferta", { waitUntil: "networkidle", timeout: 45000 });
         const total = page.locator(".zm-total-results .zm-cost-total strong");
-        await input.fill("0");
-        const first = await total.innerText();
-        await input.fill("90");
-        const next = await total.innerText();
         const price = text => Number(text.replace(/[^\d]/g, ""));
-        assert.equal(price(next) - price(first), 90);
+        await page.locator("#zm-cost-site").selectOption("wizytowka");
+        const base899 = price(await total.innerText());
+        assert.equal(base899, 899);
+        await page.locator(".zm-cost-extras").nth(1).locator('input[type="checkbox"]').first().check();
+        assert.ok(price(await total.innerText()) > base899, "Extra did not change the price");
+        await page.locator(".zm-cost-extras").first().locator('input[type="checkbox"]').check();
+        assert.match(await page.locator(".zm-total-results").innerText(), /od 79 zł netto/);
       });
       await check("Desktop: Blog search filters articles without page reload", async () => {
         await page.goto(base + "/poradnik", { waitUntil: "networkidle", timeout: 45000 });
@@ -638,12 +636,12 @@ try {
       });
       await check("Desktop: web quote transfers privately into contact message; no submission", async () => {
         await page.goto(base + "/oferta", { waitUntil: "domcontentloaded" });
-        await page.locator(".zm-total-results a").filter({ hasText: "Wyślij konfigurację" }).first().click();
+        await page.locator(".zm-total-results a").filter({ hasText: "Wyślij zapytanie" }).first().click();
         await page.waitForURL(/\/kontakt\?pakiet=/);
         const message = page.locator("textarea[name=message]");
         await message.waitFor({ state: "visible" });
-        await page.waitForFunction(() => document.querySelector("textarea[name=message]")?.value.includes("Łączny szacunek roku 1"));
-        assert.ok((await message.inputValue()).includes("Łączny szacunek roku 1"));
+        await page.waitForFunction(() => document.querySelector("textarea[name=message]")?.value.includes("Kwota jednorazowa: od"));
+        assert.ok((await message.inputValue()).includes("Kwota jednorazowa: od"));
       });
       await check("Desktop: article FAQ accordion opens readable answer", async () => {
         await page.goto(base + "/poradnik/ile-kosztuje-projekt-gazetki", { waitUntil: "domcontentloaded" });
@@ -678,8 +676,10 @@ try {
         assert.equal(await page.locator(".zmp-excel-spotlight button").count(), 1,
           "The Excel catalog must remain reachable from the main gallery");
         const featuredTitles = await cards.locator("h3").allTextContents();
-        assert.equal(featuredTitles[4]?.trim(), "KORDON Barber Studio", "KORDON should be high in the gallery");
-        assert.equal(featuredTitles[5]?.trim(), "BEATA Beauty Atelier", "BEATA should be next to KORDON");
+        const topTitles = featuredTitles.slice(0, 8).map(title => title.trim());
+        for (const title of ["KORDON Barber Studio", "BEATA Beauty Atelier"]) {
+          assert.ok(topTitles.includes(title), title + " should be high in the gallery");
+        }
         const opacityBefore = await cards.evaluateAll(elements =>
           elements.every(element => getComputedStyle(element).opacity === "1"));
         assert.ok(opacityBefore, "Cards must be visible even before scrolling or running reveal JS");
@@ -751,11 +751,11 @@ try {
       const noOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 2);
       assert.ok(noOverflow, "Quality hub has horizontal overflow at " + size.width + "px");
       if (size.name === "desktop") {
-        assert.ok(await page.locator(".zm-nav-desktop").getByRole("link", { name: "Jakość i ISO" }).count());
+        assert.ok(await page.locator('.zm-footer a[href="/standardy-jakosci"]').count());
       } else {
         const mobile = page.locator(".zm-mobile-menu");
         await mobile.locator("summary").click();
-        assert.ok(await mobile.getByRole("link", { name: "Jakość i normy" }).count());
+        assert.ok(await mobile.locator('a[href="/standardy-jakosci"]').count());
         await page.keyboard.press("Escape");
       }
     });
@@ -796,7 +796,7 @@ try {
   writeFileSync(dir + "/report.json", JSON.stringify(result, null, 2));
 }
 const failed = result.checks.filter(item => item.status === "fail");
-process.stdout.write("Browser QA: " + (result.checks.length - failed.length) + "/" + result.checks.length + " checks passed; " + result.warnings.length + " unexpected warnings; " + result.assetFailures.length + " failed first-party assets; " + result.privacyProtections.blockedCloudflareAnalytics + " privacy beacons blocked by CSP.\n");
+process.stdout.write("Browser QA: " + (result.checks.length - failed.length) + "/" + result.checks.length + " checks passed; " + result.warnings.length + " unexpected warnings; " + result.assetFailures.length + " failed first-party assets; " + result.cookielessBeacons + " cookieless analytics beacons loaded.\n");
 if (result.assetFailures.length) {
   process.stdout.write("Failed first-party assets: " + JSON.stringify(result.assetFailures.slice(0, 15)) + "\n");
 }

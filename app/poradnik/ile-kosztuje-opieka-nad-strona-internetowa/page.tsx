@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     url: "/poradnik/ile-kosztuje-opieka-nad-strona-internetowa",
     publishedTime: "2026-12-22",
     modifiedTime: "2026-12-22",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Opieka nad stroną internetową marki Zielona Marka" }],
+    images: [{ url: "/og-zielona-marka-20261230.jpg", width: 1200, height: 630, alt: "Opieka nad stroną internetową marki Zielona Marka" }],
   },
 };
 
@@ -67,7 +67,7 @@ export default function WebsiteCareCostGuidePage() {
     "@id": `${url}#article`,
     headline: "Ile kosztuje opieka nad stroną internetową i kiedy warto?",
     description: metadata.description,
-    image: "https://zielona-marka.pl/og.jpg",
+    image: "https://zielona-marka.pl/og-zielona-marka-20261230.jpg",
     datePublished: "2026-12-22",
     dateModified: "2026-12-22",
     author: { "@id": "https://zielona-marka.pl/#lukasz-st-cz" },
