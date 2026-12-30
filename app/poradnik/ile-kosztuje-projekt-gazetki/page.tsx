@@ -34,6 +34,7 @@ const faq = [
   ["Czy regularne gazetki są tańsze?", "Mogą być. Zyskujemy, gdy pozostają format, identyfikacja wizualna, makieta i część elementów. W Zielonej Marce rabat progresywny rośnie z kolejnymi wydaniami, zależnie od zakresu zmian."],
   ["Czy wystarczy arkusz z produktami i cenami?", "To dobry punkt wyjścia. Przydatne będą jeszcze zdjęcia lub numery produktów, nazwy, opisy, warianty, daty obowiązywania promocji i informacja o kolejności ważności treści."],
   ["Jak przygotować pliki do drukarni?", "Parametry PDF, spady, profile i kolory dodatkowe ustala się według wymagań konkretnej drukarni. Plik po eksporcie przechodzi kontrolę techniczną."],
+  ["W jakiej formie dostanę gotową gazetkę?", "Jako plik PDF. Możesz dostać PDF do druku, przygotowany pod wymagania wybranej drukarni, albo wersję cyfrową do publikacji online, na przykład na stronie lub w mediach społecznościowych. Jeśli potrzebujesz obu, ustalamy to na początku, przed składem."],
 ];
 
 export default function PriceGuideDtp() {

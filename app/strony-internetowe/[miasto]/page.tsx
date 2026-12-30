@@ -9,7 +9,7 @@ const packageFaq = (): [string, string][] => {
   return [
     ["Ile kosztuje i ile trwa wykonanie strony dla firmy z Ząbek?", `${card.title} ${card.price}, ${card.time}. ${single.title} ${single.price}, ${single.time}. ${company.title} ${company.price}, ${company.time}. ${extended.title} ${extended.price}, ${extended.time}. Terminy zależą od kompletu materiałów, a dokładny zakres ustalamy po krótkiej rozmowie.`],
     ["Co jest w cenie strony?", `Przy pakiecie ${card.title.toLowerCase()}: ${card.includes.join(", ")}. Pozostałe pakiety mają zakres opisany w ofercie.`],
-    ["Czy muszę przyjeżdżać na spotkanie?", "Nie. Współpraca może odbywać się online, a pierwsze pytania możesz wysłać przez formularz na tej stronie. Odpowiadam najpóźniej w następnym dniu roboczym."],
+    ["Czy mogę spotkać się osobiście, czy tylko online?", "Jedno i drugie. Z firmami z Ząbek mogę spotkać się na miejscu albo porozmawiać online, jak Ci wygodniej. Pierwsze pytania możesz wysłać przez formularz na tej stronie. Odpowiadam najpóźniej w następnym dniu roboczym."],
   ];
 };
 
