@@ -85,6 +85,13 @@ export default function CarePage() {
         <article className="care-plan-card"><span className="section-no">WIDOCZNOŚĆ W GOOGLE</span><h3>Czy Google i asystenci AI dobrze czytają stronę</h3><ul className="check-list"><li>Mapa witryny, robots.txt i dane strukturalne</li><li>Obrazy, teksty alternatywne i spójność nazwy, adresu i telefonu</li><li>Dostęp asystentów AI do strony</li><li>Dane z Search Console: zapytania i szanse na poprawę</li></ul></article>
       </div>
     </section>
+    <section className="section shell" id="przykladowy-raport"><div className="section-head"><div><span className="section-no">RAPORT CO MIESIĄC</span><h2>Dostajesz podsumowanie tego, co się wydarzyło.</h2></div><p>Raport powstaje z pomiarów zebranych przez cały miesiąc. Dostajesz link do strony, którą otworzysz na telefonie albo zapiszesz jako PDF. Poniżej przykład z naszej własnej strony, stan na 30 grudnia 2026.</p></div>
+      <div className="extra-grid care-plans">
+        <article className="care-plan-card"><span className="section-no">PRZYKŁADOWE LICZBY</span><h3>Nasza strona w grudniu 2026</h3><ul className="check-list"><li>Dostępność strony przez 30 dni: 99,97%</li><li>Łączny przestój: 11 minut</li><li>Średni czas usunięcia awarii: 2,8 minuty</li><li>Ogólny wskaźnik kondycji: 100 na 100</li></ul></article>
+        <article className="care-plan-card"><span className="section-no">CO ZNAJDZIESZ W RAPORCIE</span><h3>Sześć stałych części</h3><ul className="check-list"><li>Ogólny wskaźnik i ocena w dziesięciu obszarach</li><li>Dostępność, przestój i czas usunięcia awarii</li><li>Wykonane prace z datami i czasem</li><li>Pozycje w Google dla najważniejszych fraz</li><li>Plan naprawczy z priorytetami</li><li>Historia zgłoszeń z ostatnich 30 dni</li></ul></article>
+      </div>
+      <p className="legal-note">Liczby w przykładzie dotyczą naszej strony i zmieniają się z miesiąca na miesiąc. Nie obiecuję, że Twoja strona osiągnie takie same wyniki. Raport chętnie pokażę w całości przed podjęciem decyzji.</p>
+    </section>
     <GuideFaq items={careFaq} />
   </main><QuickWhatsApp /><SiteFooter /></>;
 }
