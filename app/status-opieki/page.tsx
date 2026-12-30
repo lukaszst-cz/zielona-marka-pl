@@ -66,10 +66,11 @@ export default function CareStatusPage() {
         >
           <div>
             <strong style={{ display: "block", fontSize: 18 }}>
-              Wszystkie monitorowane usługi działają prawidłowo
+              Aktualny stan monitoringu
             </strong>
             <span style={{ fontSize: 14, opacity: 0.85 }}>
-              Strona wzorcowa zielona-marka.pl · 20/20 modułów 24/7 OK · Standard 100/100
+              Strona wzorcowa zielona-marka.pl. Plakietka obok pokazuje stan na teraz, pobierany
+              prosto z systemu monitoringu, razem z dostępnością z ostatnich 30 dni.
             </span>
           </div>
           <img
