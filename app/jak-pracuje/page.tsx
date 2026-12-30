@@ -15,13 +15,13 @@ export const metadata: Metadata = {
     url: "/jak-pracuje",
     title: "Jak wygląda współpraca nad stroną | Zielona Marka",
     description: "Od pierwszego briefu, przez projekt i kontrolę jakości, po publikację strony. Sprawdź jasne zasady współpracy z marką Zielona Marka.",
-    images: ["/og.jpg"],
+    images: ["/og-zielona-marka-20261230.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Jak wygląda współpraca nad stroną | Zielona Marka",
     description: "Od pierwszego briefu, przez projekt i kontrolę jakości, po publikację strony. Sprawdź jasne zasady współpracy z marką Zielona Marka.",
-    images: ["/og.jpg"],
+    images: ["/og-zielona-marka-20261230.jpg"],
   },
 };
 

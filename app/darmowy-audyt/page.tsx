@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Bezpłatny skaner strony WWW | Zielona Marka",
     description: "Sprawdź w 3 sekundy, co obniża pozycję Twojej strony w Google i odstrasza klientów z telefonu.",
-    images: [{ url: "/og.jpg", alt: "Bezpłatny skaner strony WWW marki Zielona Marka" }],
+    images: [{ url: "/og-zielona-marka-20261230.jpg", alt: "Bezpłatny skaner strony WWW marki Zielona Marka" }],
   },
 };
 

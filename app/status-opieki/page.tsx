@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: "Status opieki i monitoringu 24/7 | Zielona Marka",
     description:
       "Sprawdź, jak działa nasz całodobowy monitoring stron internetowych (dostępność co minutę, certyfikaty SSL, formularze i SEO).",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Monitoring 24/7 Zielona Marka" }],
+    images: [{ url: "/og-zielona-marka-20261230.jpg", width: 1200, height: 630, alt: "Monitoring 24/7 Zielona Marka" }],
   },
 };
 

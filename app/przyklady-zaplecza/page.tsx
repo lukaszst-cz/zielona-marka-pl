@@ -11,13 +11,13 @@ export const metadata: Metadata = {
     url: "/przyklady-zaplecza",
     title: "Przykłady paneli i zaplecza dla firm | Zielona Marka",
     description: "Demonstracyjne panele obsługi zapytań, zleceń i transportu. Zobacz działanie przykładowych procesów bez danych prawdziwych klientów.",
-    images: ["/og.jpg"],
+    images: ["/og-zielona-marka-20261230.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Przykłady paneli i zaplecza dla firm | Zielona Marka",
     description: "Demonstracyjne panele obsługi zapytań, zleceń i transportu. Zobacz działanie przykładowych procesów bez danych prawdziwych klientów.",
-    images: ["/og.jpg"],
+    images: ["/og-zielona-marka-20261230.jpg"],
   },
 };
 export default function ExamplesPage() {

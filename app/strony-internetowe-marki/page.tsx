@@ -5,8 +5,8 @@ import { GuideFaq } from "../GuideElements";
 import { QuickWhatsApp, SiteFooter, SiteHeader } from "../SiteChrome";
 
 export const metadata: Metadata = { title: "Strony internetowe Marki i okolice", description: "Projektowanie i modernizacja stron internetowych dla firm z Marek. Czytelna oferta, dobra wersja mobilna i zachowanie ważnych adresów przy przebudowie.", alternates: { canonical: "/strony-internetowe-marki" },
-  openGraph: { type: "website", url: "/strony-internetowe-marki", title: "Strony internetowe Marki i okolice | Zielona Marka", description: "Projektowanie i modernizacja stron internetowych dla firm z Marek. Czytelna oferta, dobra wersja mobilna i zachowanie ważnych adresów przy przebudowie.", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Zielona Marka: strony WWW i narzędzia dla firm" }] },
-  twitter: { card: "summary_large_image", title: "Strony internetowe Marki i okolice | Zielona Marka", description: "Projektowanie i modernizacja stron internetowych dla firm z Marek. Czytelna oferta, dobra wersja mobilna i zachowanie ważnych adresów przy przebudowie.", images: ["/og.jpg"] },};
+  openGraph: { type: "website", url: "/strony-internetowe-marki", title: "Strony internetowe Marki i okolice | Zielona Marka", description: "Projektowanie i modernizacja stron internetowych dla firm z Marek. Czytelna oferta, dobra wersja mobilna i zachowanie ważnych adresów przy przebudowie.", images: [{ url: "/og-zielona-marka-20261230.jpg", width: 1200, height: 630, alt: "Zielona Marka: strony WWW i narzędzia dla firm" }] },
+  twitter: { card: "summary_large_image", title: "Strony internetowe Marki i okolice | Zielona Marka", description: "Projektowanie i modernizacja stron internetowych dla firm z Marek. Czytelna oferta, dobra wersja mobilna i zachowanie ważnych adresów przy przebudowie.", images: ["/og-zielona-marka-20261230.jpg"] },};
 
 const markiFaq = [
   ["Ile kosztuje strona internetowa dla firmy z Marek?", "Wizytówka kosztuje od 899 zł netto, strona jednostronicowa od 1 449 zł netto, a pełna strona firmowa do 6 podstron od 2 999 zł netto. Hosting na start i certyfikat SSL są w cenie pakietu."],

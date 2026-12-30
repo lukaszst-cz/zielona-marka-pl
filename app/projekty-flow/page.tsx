@@ -12,13 +12,13 @@ export const metadata: Metadata = {
     url: "/projekty-flow",
     title: "Projekty Flow: obieg zleceń i arkusze Excel | Zielona Marka",
     description: "Przykłady procesów PrintFlow, TransportFlow i WorkshopFlow. Zobacz aplikacje, etapy pracy i powiązane arkusze Excel.",
-    images: ["/og.jpg"],
+    images: ["/og-zielona-marka-20261230.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Projekty Flow: obieg zleceń i arkusze Excel | Zielona Marka",
     description: "Przykłady procesów PrintFlow, TransportFlow i WorkshopFlow. Zobacz aplikacje, etapy pracy i powiązane arkusze Excel.",
-    images: ["/og.jpg"],
+    images: ["/og-zielona-marka-20261230.jpg"],
   },
 };
 

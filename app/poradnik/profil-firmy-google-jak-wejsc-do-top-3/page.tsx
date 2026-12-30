@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     url: "/poradnik/profil-firmy-google-jak-wejsc-do-top-3",
     publishedTime: "2026-12-22",
     modifiedTime: "2026-12-22",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Profil Firmy Google i lokalne SEO marki Zielona Marka" }],
+    images: [{ url: "/og-zielona-marka-20261230.jpg", width: 1200, height: 630, alt: "Profil Firmy Google i lokalne SEO marki Zielona Marka" }],
   },
 };
 
@@ -79,7 +79,7 @@ export default function GbpTop3GuidePage() {
     "@id": `${url}#article`,
     headline: "Profil Firmy Google: jak wejść do TOP 3 w Mapach Google?",
     description: metadata.description,
-    image: "https://zielona-marka.pl/og.jpg",
+    image: "https://zielona-marka.pl/og-zielona-marka-20261230.jpg",
     datePublished: "2026-12-22",
     dateModified: "2026-12-22",
     author: { "@id": "https://zielona-marka.pl/#lukasz-st-cz" },

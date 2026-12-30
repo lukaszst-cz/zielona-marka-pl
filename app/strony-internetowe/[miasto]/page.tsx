@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ miasto: s
   if (!city) return {};
   const title = metadataByCity[miasto].title;
   const description = metadataByCity[miasto].description;
-  return { title, description, alternates: { canonical: `/strony-internetowe/${miasto}` }, openGraph: { title: `${title} | Zielona Marka`, description, images: ["/og.jpg"] }, twitter: { card: "summary_large_image", title: `${title} | Zielona Marka`, description, images: ["/og.jpg"] } };
+  return { title, description, alternates: { canonical: `/strony-internetowe/${miasto}` }, openGraph: { title: `${title} | Zielona Marka`, description, images: ["/og-zielona-marka-20261230.jpg"] }, twitter: { card: "summary_large_image", title: `${title} | Zielona Marka`, description, images: ["/og-zielona-marka-20261230.jpg"] } };
 }
 
 export default async function LocalCityRoute({ params }: { params: Promise<{ miasto: string }> }) {

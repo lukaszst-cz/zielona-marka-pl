@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   title: "Strony internetowe lokalnie | Marki i okolice",
   description: "Tworzenie i modernizacja stron dla firm z Marek, Zielonki i okolic Warszawy. Wybierz ofertę dla swojej miejscowości.",
   alternates: { canonical: "/strony-internetowe" },
-  openGraph: { type: "website", url: "/strony-internetowe", title: "Strony internetowe lokalnie | Marki i okolice | Zielona Marka", description: "Tworzenie i modernizacja stron dla firm z Marek, Zielonki i okolic Warszawy. Wybierz ofertę dla swojej miejscowości.", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Zielona Marka: strony WWW i narzędzia dla firm" }] },
-  twitter: { card: "summary_large_image", title: "Strony internetowe lokalnie | Marki i okolice | Zielona Marka", description: "Tworzenie i modernizacja stron dla firm z Marek, Zielonki i okolic Warszawy. Wybierz ofertę dla swojej miejscowości.", images: ["/og.jpg"] },
+  openGraph: { type: "website", url: "/strony-internetowe", title: "Strony internetowe lokalnie | Marki i okolice | Zielona Marka", description: "Tworzenie i modernizacja stron dla firm z Marek, Zielonki i okolic Warszawy. Wybierz ofertę dla swojej miejscowości.", images: [{ url: "/og-zielona-marka-20261230.jpg", width: 1200, height: 630, alt: "Zielona Marka: strony WWW i narzędzia dla firm" }] },
+  twitter: { card: "summary_large_image", title: "Strony internetowe lokalnie | Marki i okolice | Zielona Marka", description: "Tworzenie i modernizacja stron dla firm z Marek, Zielonki i okolic Warszawy. Wybierz ofertę dla swojej miejscowości.", images: ["/og-zielona-marka-20261230.jpg"] },
 };
 
 const areas = [

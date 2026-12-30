@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Cennik dodatków do stron internetowych",
   description,
   alternates: { canonical: "/cennik-dodatkow" },
-  openGraph: { type: "website", url: "/cennik-dodatkow", title: "Cennik dodatków do stron internetowych | Zielona Marka", description, images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Zielona Marka: cennik dodatków" }] },
+  openGraph: { type: "website", url: "/cennik-dodatkow", title: "Cennik dodatków do stron internetowych | Zielona Marka", description, images: [{ url: "/og-zielona-marka-20261230.jpg", width: 1200, height: 630, alt: "Zielona Marka: cennik dodatków" }] },
 };
 
 export default function AddOnsPage() {

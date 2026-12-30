@@ -15,9 +15,9 @@ export const metadata: Metadata = {
     url: "/poradnik/co-powinna-miec-strona-firmy-uslugowej",
     publishedTime: "2026-10-07",
     modifiedTime: "2026-10-07",
-    images: ["/og.jpg"],
+    images: ["/og-zielona-marka-20261230.jpg"],
   },
-  twitter: { card: "summary_large_image", images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", images: ["/og-zielona-marka-20261230.jpg"] },
 };
 
 const elements = [
@@ -46,7 +46,7 @@ export default function ServiceBusinessGuidePage() {
     "@type": "Article",
     headline: "Co powinna mieć strona firmy usługowej?",
     description: metadata.description,
-    image: "https://zielona-marka.pl/og.jpg",
+    image: "https://zielona-marka.pl/og-zielona-marka-20261230.jpg",
     datePublished: "2026-10-07",
     dateModified: "2026-10-07",
     author: { "@id": "https://zielona-marka.pl/#lukasz-st-cz" },

@@ -8,8 +8,8 @@ export const metadata: Metadata = {
  title: "Standard jakości: jak realizuję projekty",
  description: "Zobacz osiem etapów realizacji stron WWW, sklepów, grafiki i systemów oraz zasady kontroli jakości marki Zielona Marka. Własne procedury inspirowane normami ISO.",
  alternates: {canonical:"/standard-jakosci"},
-  openGraph: { type: "website", url: "/standard-jakosci", title: "Standard jakości projektów WWW i systemów | Zielona Marka", description: "Zobacz osiem etapów realizacji stron WWW, sklepów, grafiki i systemów oraz zasady kontroli jakości marki Zielona Marka. Własne procedury inspirowane normami ISO.", images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Standard jakości projektów marki Zielona Marka: etapy realizacji i kontroli" }] },
-  twitter: { card: "summary_large_image", title: "Standard jakości projektów WWW i systemów | Zielona Marka", description: "Zobacz osiem etapów realizacji stron WWW, sklepów, grafiki i systemów oraz zasady kontroli jakości marki Zielona Marka. Własne procedury inspirowane normami ISO.", images: ["/og.jpg"] },
+  openGraph: { type: "website", url: "/standard-jakosci", title: "Standard jakości projektów WWW i systemów | Zielona Marka", description: "Zobacz osiem etapów realizacji stron WWW, sklepów, grafiki i systemów oraz zasady kontroli jakości marki Zielona Marka. Własne procedury inspirowane normami ISO.", images: [{ url: "/og-zielona-marka-20261230.jpg", width: 1200, height: 630, alt: "Standard jakości projektów marki Zielona Marka: etapy realizacji i kontroli" }] },
+  twitter: { card: "summary_large_image", title: "Standard jakości projektów WWW i systemów | Zielona Marka", description: "Zobacz osiem etapów realizacji stron WWW, sklepów, grafiki i systemów oraz zasady kontroli jakości marki Zielona Marka. Własne procedury inspirowane normami ISO.", images: ["/og-zielona-marka-20261230.jpg"] },
 };
 const steps=[
  ["01","Zapytanie i kwalifikacja","Poznaję firmę, cel projektu, termin i wstępny zakres."],

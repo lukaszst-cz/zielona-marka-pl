@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     url: "/poradnik/strona-internetowa-dla-firmy-budowlanej-i-remontowej",
     publishedTime: "2026-12-22",
     modifiedTime: "2026-12-22",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Strona internetowa dla firmy budowlanej i remontowej marki Zielona Marka" }],
+    images: [{ url: "/og-zielona-marka-20261230.jpg", width: 1200, height: 630, alt: "Strona internetowa dla firmy budowlanej i remontowej marki Zielona Marka" }],
   },
 };
 
@@ -74,7 +74,7 @@ export default function ConstructionGuidePage() {
     "@id": "https://zielona-marka.pl/poradnik/strona-internetowa-dla-firmy-budowlanej-i-remontowej#article",
     headline: "Strona internetowa dla firmy budowlanej i remontowej: co powinna zawierać?",
     description: metadata.description,
-    image: "https://zielona-marka.pl/og.jpg",
+    image: "https://zielona-marka.pl/og-zielona-marka-20261230.jpg",
     datePublished: "2026-12-22",
     dateModified: "2026-12-22",
     author: { "@id": "https://zielona-marka.pl/#lukasz-st-cz" },

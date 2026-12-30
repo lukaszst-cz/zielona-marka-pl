@@ -13,13 +13,13 @@ export const metadata: Metadata = {
     url: "/raport-qa",
     title: "Przykładowy raport kontroli jakości strony | Zielona Marka",
     description: "Zobacz, jak sprawdzamy stronę internetową przed publikacją: widoki mobilne, formularze, szybkość, SEO i listę wyników kontroli.",
-    images: ["/og.jpg"],
+    images: ["/og-zielona-marka-20261230.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Przykładowy raport kontroli jakości strony | Zielona Marka",
     description: "Zobacz, jak sprawdzamy stronę internetową przed publikacją: widoki mobilne, formularze, szybkość, SEO i listę wyników kontroli.",
-    images: ["/og.jpg"],
+    images: ["/og-zielona-marka-20261230.jpg"],
   },
 };
 

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Praktyczne narzędzia i aplikacje | Zielona Marka",
     description: "Sprawdź bezpłatne narzędzia, demonstracje i kod projektów marki Zielona Marka.",
-    images: [{ url: "/og.jpg", alt: "Praktyczne narzędzia i aplikacje marki Zielona Marka" }],
+    images: [{ url: "/og-zielona-marka-20261230.jpg", alt: "Praktyczne narzędzia i aplikacje marki Zielona Marka" }],
   },
 };
 

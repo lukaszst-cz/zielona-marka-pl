@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     url: "/bezplatna-koncepcja-strony",
     title: "Bezpłatna koncepcja wizualna | Zielona Marka",
     description: "Pokaż swoją firmę i zobacz, jak może wyglądać jej nowa odsłona. Jedna bezpłatna koncepcja strony, logo lub gazetki.",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Zielona Marka: strony internetowe i rozwiązania dla firm" }]
+    images: [{ url: "/og-zielona-marka-20261230.jpg", width: 1200, height: 630, alt: "Zielona Marka: strony internetowe i rozwiązania dla firm" }]
   }
 };
 

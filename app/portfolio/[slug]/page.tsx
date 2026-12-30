@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url: `/portfolio/${slug}`,
       title: `${item.title} | Zielona Marka`,
       description: item.summary,
-      images: [item.image || "/og.jpg"],
+      images: [item.image || "/og-zielona-marka-20261230.jpg"],
     },
   };
 }
