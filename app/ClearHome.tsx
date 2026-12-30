@@ -17,6 +17,13 @@ const facts = [
   ["1 kontakt", "od pierwszej rozmowy do publikacji"],
 ] as const;
 
+const benefits = [
+  ["Cała oferta w jednym miejscu", "Każda usługa ma swój opis i zdjęcia, a jeśli chcesz, także cenę. Układamy to tak, żeby najważniejsze było na początku."],
+  ["Twoja praca z bliska", "Pokazujesz realizacje, sposób pracy i to, czym się wyróżniasz. Klient wie, czego się spodziewać."],
+  ["Jeden link do wszystkiego", "Podajesz go w wizytówce Google, na Facebooku, Instagramie, w wiadomości i na samochodzie."],
+  ["Prosta droga do kontaktu", "Klient czyta, ogląda i od razu dzwoni albo pisze. Telefon jest zawsze pod ręką."],
+] as const;
+
 const reasons = [
   ["Efekt zobaczysz, zanim zapłacisz", "Pierwszy ekran projektuję za darmo, na podstawie Twojej oferty. Nie podoba Ci się? Nie płacisz ani złotówki."],
   ["Cenę znasz, zanim zacznę", "Zakres, koszt i termin ustalamy przed startem. Nic nie trafia do internetu bez Twojej zgody."],
@@ -25,9 +32,9 @@ const reasons = [
 ] as const;
 
 const services = [
-  ["Nie masz strony", "Klient szuka Twojej usługi w Google i znajduje konkurencję. Zróbmy stronę, na której od razu zobaczy ofertę, telefon i dojazd.", "Zobacz pakiety", "/oferta#pakiety"],
-  ["Masz stronę, ale nikt nie dzwoni", "Sprawdzę, co zniechęca klientów, i to poprawię. Adres strony i wszystko, co działa, zostaje.", "Zobacz, jak to wygląda", "/modernizacja-strony"],
-  ["Potrzebujesz materiałów do druku", "Wizytówki, ulotki i gazetki w tym samym stylu co strona. Dostajesz pliki gotowe do drukarni.", "Zobacz zakres i ceny", "/dtp"],
+  ["Pierwsza strona", "Zbieramy Twoją ofertę w jednym miejscu: usługi, zdjęcia, telefon i dojazd. Ty mówisz, co jest ważne, ja układam to na stronie.", "Zobacz pakiety", "/oferta#pakiety"],
+  ["Nowe życie obecnej strony", "Odświeżam wygląd, porządkuję ofertę i ułatwiam kontakt. Adres strony i wszystko, co działa, zostaje.", "Zobacz, jak to wygląda", "/modernizacja-strony"],
+  ["Materiały do druku", "Wizytówki, ulotki i gazetki w tym samym stylu co strona. Dostajesz pliki gotowe do drukarni.", "Zobacz zakres i ceny", "/dtp"],
 ] as const;
 
 const projects = [
@@ -40,7 +47,7 @@ const projects = [
 ] as const;
 
 const steps = [
-  ["Opisujesz firmę", "Wystarczy kilka zdań w formularzu albo krótka rozmowa."],
+  ["Opowiadasz o ofercie", "Co robisz, dla kogo i z czego jesteś dumny. Wystarczy kilka zdań albo krótka rozmowa."],
   ["Dostajesz makietę", "Widzisz, jak może wyglądać pierwszy ekran Twojej strony."],
   ["Ustalamy zakres i cenę", "Decydujesz, czy robimy dalej i w którym pakiecie."],
   ["Akceptujesz i publikuję", "Sprawdzasz gotową stronę, a ja uruchamiam ją pod Twoim adresem."],
@@ -72,37 +79,43 @@ export function ClearHome() {
     <div className="zmh-forest">
       <div className="zmh-opening"><ForestHero /><SiteHeader />
         <section className="zmh-hero zc-wrap" aria-labelledby="hero-title"><div className="zmh-hero-copy">
-          <h1 id="hero-title"><span className="zc-kicker">Strony internetowe dla małych firm z&nbsp;Marek, Warszawy i&nbsp;okolic</span>{" "}Klient sprawdza Cię w&nbsp;internecie. <em>Niech wybierze Ciebie.</em></h1>
-          <p className="zc-lead">Zrobię Ci stronę, na której w&nbsp;kilka sekund widać, co robisz, dlaczego warto i&nbsp;jak do Ciebie zadzwonić. Pierwszy ekran pokażę Ci za darmo.</p>
+          <h1 id="hero-title"><span className="zc-kicker">Strony internetowe dla małych firm z&nbsp;Marek, Warszawy i&nbsp;okolic</span>{" "}Masz dobrą ofertę. <em>Pokażmy ją w&nbsp;całości.</em></h1>
+          <p className="zc-lead">Klient trafia na Ciebie w&nbsp;Google, na Facebooku albo Instagramie. Zrobię Ci stronę, na której zobaczy wszystko, co oferujesz: usługi, realizacje, ceny i&nbsp;prosty kontakt.</p>
           <div className="zc-actions"><Link className="zc-button" href="#makieta">Zamów bezpłatną makietę <Arrow /></Link><Link className="zc-button zc-button-outline" href="#przyklady">Zobacz przykłady</Link></div>
         </div></section>
         <dl className="zc-facts zc-wrap">{facts.map(([value, label]) => <div key={value}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       </div>
 
       <section className="zc-section zc-wrap" id="dlaczego" aria-labelledby="dlaczego-title">
-        <p className="zc-kicker">Dlaczego warto</p>
-        <h2 id="dlaczego-title">Nie kupujesz kota w&nbsp;worku. <em>Najpierw widzisz, potem płacisz.</em></h2>
-        <div className="zc-reasons">{reasons.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
+        <p className="zc-kicker">Po co Ci strona</p>
+        <h2 id="dlaczego-title">Google i Facebook przyprowadzają klienta. <em>Strona pokazuje mu całą ofertę.</em></h2>
+        <div className="zc-reasons">{benefits.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
       </section>
 
       <section className="zc-section zc-wrap" id="oferta" aria-labelledby="oferta-title">
-        <p className="zc-kicker">Oferta</p>
-        <h2 id="oferta-title">Co dziś zabiera Ci <em>klientów?</em></h2>
+        <p className="zc-kicker">Jak mogę pomóc</p>
+        <h2 id="oferta-title">Zaczynamy od tego, <em>czego dziś potrzebujesz</em></h2>
         <div className="zc-services">{services.map(([title, text, action, href]) => <Link className="zc-card" key={title} href={href}><h3>{title}</h3><p>{text}</p><span>{action} <Arrow /></span></Link>)}</div>
         <p className="zc-note">Stronę można rozbudować o <Link href="/oferta#wiecej">sklep i płatności</Link> albo <Link href="/maly-crm-dla-firm">prosty system do obsługi klientów (CRM)</Link>.</p>
       </section>
 
       <section className="zc-section zc-wrap" id="przyklady" aria-labelledby="przyklady-title">
         <p className="zc-kicker">Przykłady</p>
-        <div className="zc-heading"><h2 id="przyklady-title">Tak może wyglądać <em>Twoja firma w&nbsp;internecie</em></h2><p>To moje projekty pokazowe dla różnych branż, a nie zlecenia klientów. Tak samo zaprojektuję pierwszy ekran dla Ciebie.</p></div>
+        <div className="zc-heading"><h2 id="przyklady-title">Tak można pokazać ofertę <em>w&nbsp;Twojej branży</em></h2><p>To moje projekty pokazowe dla różnych branż, a nie zlecenia klientów. Każdy pokazuje ofertę inaczej, bo każda firma ma inne atuty.</p></div>
         <HomeShowcase projects={projects} />
         <Link className="zc-link" href="/portfolio">Zobacz wszystkie projekty <Arrow /></Link>
       </section>
 
       <section className="zc-section zc-wrap" id="jak-to-dziala" aria-labelledby="kroki-title">
-        <p className="zc-kicker">Jak to działa</p>
+        <p className="zc-kicker">Jak pracujemy</p>
         <h2 id="kroki-title">Od pierwszej wiadomości <em>do gotowej strony</em></h2>
         <ol className="zc-steps">{steps.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
+      </section>
+
+      <section className="zc-section zc-wrap" id="zasady" aria-labelledby="zasady-title">
+        <p className="zc-kicker">Uczciwe zasady</p>
+        <h2 id="zasady-title">Najpierw widzisz, <em>potem decydujesz</em></h2>
+        <div className="zc-reasons">{reasons.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
       </section>
 
       <section className="zc-section zc-wrap" id="cennik" aria-labelledby="cennik-title">
@@ -125,7 +138,7 @@ export function ClearHome() {
           <div>
             <p className="zc-kicker">Kto za tym stoi</p>
             <h2 id="o-mnie-title">Cześć, jestem Łukasz. <em>To&nbsp;ja&nbsp;poprowadzę Twój&nbsp;projekt.</em></h2>
-            <p>Prowadzę w Markach studio stron internetowych Zielona Marka. Nie przekazuję Cię między działami: to ze mną rozmawiasz i to ja odpowiadam za efekt. Pracuję dla firm z <Link href="/strony-internetowe-marki">Marek</Link>, <Link href="/strony-internetowe/zabki">Ząbek</Link>, <Link href="/strony-internetowe">Warszawy i okolic</Link>, a zdalnie w całej Polsce.</p>
+            <p>Prowadzę w Markach studio stron internetowych Zielona Marka. Najpierw pytam, co oferujesz i komu, a potem układam to tak, żeby klient łatwo zrozumiał, dlaczego warto do Ciebie przyjść. Rozmawiasz ze mną od początku do końca. Pracuję dla firm z <Link href="/strony-internetowe-marki">Marek</Link>, <Link href="/strony-internetowe/zabki">Ząbek</Link>, <Link href="/strony-internetowe">Warszawy i okolic</Link>, a zdalnie w całej Polsce.</p>
             <Link className="zc-link" href="/jak-pracuje">Zobacz, jak pracuję <Arrow /></Link>
           </div>
         </div>
@@ -135,7 +148,7 @@ export function ClearHome() {
         <div id="kontakt">
           <p className="zc-kicker">Bezpłatna makieta</p>
           <h2 id="makieta-title">Masz dobrą firmę. <em>Pokażmy ją z&nbsp;dobrej strony.</em></h2>
-          <p>Napisz w dwóch zdaniach, czym się zajmujesz. Odpiszę najpóźniej następnego dnia roboczego i powiem, kiedy zobaczysz pierwszy ekran swojej strony.</p>
+          <p>Napisz w kilku zdaniach, co oferujesz. Odpiszę najpóźniej następnego dnia roboczego i powiem, kiedy zobaczysz pierwszy ekran swojej strony.</p>
           <p>To bezpłatny podgląd, a nie gotowa strona. Do niczego Cię nie zobowiązuje.</p>
           <p className="zc-direct">Wolisz porozmawiać?<a href="tel:+48450458466">+48 450 458 466</a><a className="zc-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />Napisz na WhatsApp</a></p>
         </div>

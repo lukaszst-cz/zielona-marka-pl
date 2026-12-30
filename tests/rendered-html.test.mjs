@@ -22,9 +22,9 @@ test("strona główna wyjaśnia ofertę, korzyści, ceny i drogę do bezpłatnej
   const response = await render();
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Klient sprawdza Cię/i);
+  assert.match(html, /Masz dobrą ofertę/i);
   assert.match(html, /Strony internetowe dla małych/i);
-  for (const section of ["dlaczego", "oferta", "przyklady", "jak-to-dziala", "cennik", "o-mnie", "makieta"]) {
+  for (const section of ["dlaczego", "oferta", "przyklady", "jak-to-dziala", "zasady", "cennik", "o-mnie", "makieta"]) {
     assert.ok(html.includes(`id="${section}"`), "Brak sekcji: " + section);
   }
   for (const legacyAnchor of ["kontakt", "krotki-brief"]) assert.ok(html.includes(`id="${legacyAnchor}"`), legacyAnchor);

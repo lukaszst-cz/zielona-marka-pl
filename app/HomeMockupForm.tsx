@@ -14,7 +14,7 @@ export default function HomeMockupForm() {
       <label>Imię<input required name="name" maxLength={120} autoComplete="name" /></label>
       <label>E-mail<input required name="email" maxLength={254} type="email" autoComplete="email" /></label>
     </div>
-    <label>Czym zajmuje się Twoja firma?<textarea required name="message" maxLength={8000} rows={4} placeholder="Np. montuję klimatyzację w Markach i okolicach. Klienci najczęściej pytają o cenę i termin." /></label>
+    <label>Co oferuje Twoja firma?<textarea required name="message" maxLength={8000} rows={4} placeholder="Np. montuję i serwisuję klimatyzację w Markach i okolicach. Chcę pokazać realizacje i ceny montażu." /></label>
     <div className="zc-form-row">
       <label><span>Telefon <small>(opcjonalnie)</small></span><input name="phone" maxLength={40} type="tel" autoComplete="tel" /></label>
       <label><span>Obecna strona <small>(opcjonalnie)</small></span><input name="website" maxLength={500} type="text" inputMode="url" autoComplete="url" /></label>
