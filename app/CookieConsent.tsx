@@ -138,14 +138,12 @@ export default function CookieConsent() {
   return (
     <aside ref={bannerRef} className="cookie-banner" aria-label="Ustawienia plików cookie">
       <div>
-        <span>PRYWATNOŚĆ I POMIAR</span>
         <b>Czy mogę mierzyć odwiedziny strony?</b>
-        <p>Jeśli wyrazisz zgodę, Google Analytics pomoże mi sprawdzać ruch na stronie i wysłane zapytania. Nie wykorzystuję tych danych do wyświetlania reklam ani profilowania.</p>
+        <p>Za Twoją zgodą Google Analytics pokaże mi ruch na stronie i wysłane zapytania. Bez reklam i profilowania. <a href="/polityka-prywatnosci">Dowiedz się więcej</a></p>
       </div>
       <div className="cookie-actions">
         <button type="button" className="cookie-decline" onClick={() => save("denied")}>Tylko niezbędne</button>
         <button type="button" className="cookie-accept" onClick={() => save("accepted")}>Akceptuję analitykę</button>
-        <a href="/polityka-prywatnosci">Dowiedz się więcej</a>
       </div>
     </aside>
   );

@@ -150,7 +150,7 @@ export function ClearHome() {
           <h2 id="makieta-title">Masz dobrą firmę. <em>Pokażmy ją z&nbsp;dobrej strony.</em></h2>
           <p>Napisz w kilku zdaniach, co oferujesz. Odpiszę najpóźniej następnego dnia roboczego i powiem, kiedy zobaczysz pierwszy ekran swojej strony.</p>
           <p>To bezpłatny podgląd, a nie gotowa strona. Do niczego Cię nie zobowiązuje.</p>
-          <p className="zc-direct">Wolisz porozmawiać?<a href="tel:+48450458466">+48 450 458 466</a><a className="zc-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />Napisz na WhatsApp</a></p>
+          <p className="zc-direct">Wolisz zadzwonić albo napisać?<a href="tel:+48450458466">+48 450 458 466</a><a className="zc-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />WhatsApp: 603 806 833</a></p>
         </div>
         <div id="krotki-brief"><HomeMockupForm /></div>
       </section>

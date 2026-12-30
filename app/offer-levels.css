@@ -117,3 +117,13 @@ html body .zm-footer .zm-footer2-billing>p{margin-top:4px!important}
   html body .zm-footer .zm-footer2-col a{min-height:30px!important}
 }
 html body .zm-footer .zm-footer-whatsapp svg{width:17px;height:17px;flex:none;color:#25d366}
+
+html body .zm-footer .zm-footer2-brand>.zm-footer-whatsapp{display:inline-flex;align-items:center;gap:6px}
+html body .cookie-banner{right:0;bottom:0;left:0;width:auto;padding:12px max(20px,calc(50vw - 590px)) max(12px,env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 32px;background:rgba(4,25,15,.96);border:0;border-top:1px solid rgba(197,222,186,.3);border-radius:0;box-shadow:none}
+html body .cookie-banner b{margin:0;font:700 14px/1.4 Arial,Helvetica,sans-serif;color:#f5f8f1}
+html body .cookie-banner p{margin:2px 0 0;font-size:13px;line-height:1.45;color:#dce8d5}
+html body .cookie-banner p a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+html body .cookie-actions{flex-direction:row;gap:10px;min-width:0}
+html body .cookie-actions button{min-height:44px;padding:0 20px;border:1px solid #b5f36f;border-radius:999px;background:transparent;font:700 13px/1 Arial,Helvetica,sans-serif;color:#f5f8f1;white-space:nowrap}
+html body .cookie-actions button:hover{background:#b5f36f;color:#062e19}
+@media(max-width:760px){html body .cookie-banner{grid-template-columns:1fr;padding:12px 16px max(12px,env(safe-area-inset-bottom))}html body .cookie-actions button{flex:1;padding:0 8px}}
