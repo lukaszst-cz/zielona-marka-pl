@@ -131,3 +131,6 @@ html body .cookie-actions button:hover{background:#b5f36f;color:#062e19}
 html body main.zm-public.guide-page{background:linear-gradient(90deg,rgba(3,23,14,.86),rgba(3,23,14,.61)),url("/brand-review-v3/forest-continuous.webp") center top/cover fixed #03170e!important}
 html body main.zm-public.guide-page::before{content:none}
 @media(max-width:700px){html body main.zm-public.guide-page{background-attachment:scroll!important}}
+
+.zm-levels-offer{margin:22px 0 0;padding:16px 20px;max-width:none!important;border:1px solid rgba(176,243,108,.6);border-radius:14px;background:rgba(176,243,108,.1);line-height:1.6}
+.zm-levels-offer a{text-decoration:underline;text-underline-offset:4px}

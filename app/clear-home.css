@@ -238,3 +238,21 @@ html body .zm-v5.zc-home .zc-hero-preview figcaption{width:fit-content;margin-to
 html body .zm-v5.zc-home .zmh-media-controls>button{width:44px;min-width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%}
 html body .zm-v5.zc-home .zmh-media-controls .zmh-control-icon{width:auto;height:auto;margin:0;border:0;background:none;flex-basis:auto}
 html body .zm-v5.zc-home .zmh-media-controls .zmh-control-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Oferta na start. */
+html body .zm-v5.zc-home .zc-hero-offer{display:inline-flex;flex-wrap:wrap;gap:0 8px;align-items:center;min-height:44px;margin-top:18px;padding:8px 18px;border:1px solid rgba(176,243,108,.7);border-radius:22px;background:rgba(4,25,15,.72);font-size:15px;line-height:1.5;color:#f5f7ef}
+html body .zm-v5.zc-home .zc-hero-offer b{color:var(--zm-ds-leaf)}
+html body .zm-v5.zc-home .zc-hero-offer:hover{background:rgba(4,25,15,.92)}
+html body .zm-v5.zc-home .zc-offer{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(26px,4vw,56px);align-items:center;padding:clamp(24px,3.4vw,46px);border:1px solid rgba(176,243,108,.55);border-radius:var(--zm-ds-radius);background:linear-gradient(120deg,rgba(26,82,48,.72),rgba(8,40,25,.72))}
+html body .zm-v5.zc-home .zc-offer h2+p{margin-top:16px}
+html body .zm-v5.zc-home .zc-offer p+p{margin-top:10px}
+html body .zm-v5.zc-home .zc-offer ul{display:grid;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+html body .zm-v5.zc-home .zc-offer li{position:relative;padding-left:26px;font-size:15px;line-height:1.55;color:var(--zm-ds-ink)}
+html body .zm-v5.zc-home .zc-offer li::before{content:"";position:absolute;left:3px;top:.38em;width:11px;height:6px;border:solid var(--zm-ds-leaf);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+html body .zm-v5.zc-home .zc-offer-price{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(20px,2.4vw,30px);border-radius:var(--zm-ds-radius);background:rgba(3,22,13,.72)}
+html body .zm-v5.zc-home .zc-offer-price strong{margin-top:6px;font-size:clamp(46px,5vw,64px);font-weight:400;line-height:1.1;letter-spacing:-.03em;white-space:nowrap;color:var(--zm-ds-leaf)}
+html body .zm-v5.zc-home .zc-offer-price strong small{font-size:18px;letter-spacing:0}
+html body .zm-v5.zc-home .zc-offer-price .zc-button{width:100%;margin:20px 0 14px}
+html body .zm-v5.zc-home .zc-offer-price>small{font-size:14px;line-height:1.55;color:var(--zm-ds-muted)}
+html body .zm-v5.zc-home .zc-price-note{align-self:flex-start;margin:-2px 0 10px;padding:5px 12px;border-radius:999px;background:var(--zm-ds-leaf);color:#082112;font-size:14px;font-weight:700;line-height:1.5}
+@media(max-width:900px){html body .zm-v5.zc-home .zc-offer{grid-template-columns:minmax(0,1fr)}}

@@ -4,6 +4,8 @@ import ForestHero from "./ForestHero";
 import HomeShowcase from "./HomeShowcase";
 import HomeMockupForm from "./HomeMockupForm";
 import HomeWhatsAppFloat from "./HomeWhatsAppFloat";
+import LaunchOfferGate from "./LaunchOfferGate";
+import { launchOffer } from "./launch-offer";
 import { SiteFooter, SiteHeader, WhatsAppIcon } from "./SiteChrome";
 import "./home-v5.css";
 import "./clear-home.css";
@@ -44,6 +46,13 @@ const projects = [
   { title: "NAVORO HURT", branch: "Hurtownia", text: "Katalog produktów, gazetka i lista do wyceny.", image: "navoro-hurt-ekran", width: 1600, height: 1200, href: "/portfolio/navoro-hurt" },
   { title: "Black Harbor", branch: "Detailing i auta", text: "Duże zdjęcia i pakiety usług.", image: "black-harbor-ekran", width: 1600, height: 1200, href: "/portfolio/black-harbor" },
   { title: "ELTRAVIA", branch: "Elektryk", text: "Zakres usług i narzędzia dla wykonawców.", image: "eltravia", width: 1600, height: 1200, href: "/portfolio/eltravia" },
+] as const;
+
+const offerScope = [
+  "6 lub 7 sekcji, na przykład usługi, realizacje, o firmie i kontakt",
+  "Formularz z powiadomieniem na e-mail, WhatsApp i klikalny telefon",
+  "Teksty piszę ja, na podstawie krótkiej ankiety",
+  "Widok na telefon, hosting i SSL na start",
 ] as const;
 
 const steps = [
@@ -89,6 +98,7 @@ export function ClearHome() {
           <h1 id="hero-title"><span className="zc-kicker">Strony internetowe dla małych firm z&nbsp;Marek, Warszawy i&nbsp;okolic</span>{" "}Masz dobrą firmę. <em>Pokażmy ją z&nbsp;dobrej strony.</em></h1>
           <p className="zc-lead">Klient trafia na Ciebie w&nbsp;Google, na Facebooku albo Instagramie. Zrobię Ci stronę, na której zobaczy wszystko, co oferujesz: usługi, realizacje, ceny i&nbsp;prosty kontakt.</p>
           <div className="zc-actions"><Link className="zc-button" href="#makieta">Zamów bezpłatną makietę <Arrow /></Link><Link className="zc-button zc-button-outline" href="#przyklady">Zobacz przykłady</Link></div>
+          <LaunchOfferGate><Link className="zc-hero-offer" href="#oferta-na-start"><b>{launchOffer.price} netto zamiast {launchOffer.regularPrice}</b> <span>za stronę jednostronicową, do 31&nbsp;stycznia</span></Link></LaunchOfferGate>
         </div>
           <figure className="zc-hero-preview">
             <Link href="/portfolio/solidom" aria-label="Zobacz projekt SOLIDOM">
@@ -121,6 +131,25 @@ export function ClearHome() {
         <Link className="zc-link" href="/portfolio">Zobacz wszystkie projekty <Arrow /></Link>
       </section>
 
+      <LaunchOfferGate><section className="zc-section zc-wrap" id="oferta-na-start" aria-labelledby="oferta-na-start-title">
+        <div className="zc-offer">
+          <div>
+            <p className="zc-kicker">Oferta na start, do {launchOffer.until}</p>
+            <h2 id="oferta-na-start-title">Większa strona <em>w&nbsp;cenie wizytówki</em></h2>
+            <p>Buduję portfolio realizacji dla prawdziwych firm, dlatego trzy pierwsze strony jednostronicowe robię taniej. Zakres jest pełny, taki sam jak w&nbsp;zwykłej cenie.</p>
+            <p>W&nbsp;zamian proszę o&nbsp;jedno: zgodę na pokazanie Twojej strony w&nbsp;moim portfolio.</p>
+            <ul>{offerScope.map((item) => <li key={item}>{item}</li>)}</ul>
+          </div>
+          <div className="zc-offer-price">
+            <p>Strona jednostronicowa</p>
+            <strong>{launchOffer.price} <small>netto</small></strong>
+            <p>zamiast <s>{launchOffer.regularPrice}</s>, zostaje Ci {launchOffer.saving}</p>
+            <Link className="zc-button" href={launchOffer.contactHref}>Biorę tę ofertę <Arrow /></Link>
+            <small>Liczy się zamówienie potwierdzone do {launchOffer.until}. Bezpłatną makietę zobaczysz przed decyzją.</small>
+          </div>
+        </div>
+      </section></LaunchOfferGate>
+
       <section className="zc-section zc-wrap" id="jak-to-dziala" aria-labelledby="kroki-title">
         <p className="zc-kicker">Krok po kroku</p>
         <h2 id="kroki-title">Od pierwszej wiadomości <em>do gotowej strony</em></h2>
@@ -137,7 +166,7 @@ export function ClearHome() {
         <p className="zc-kicker">Cennik</p>
         <div className="zc-heading"><h2 id="cennik-title">Ceny poznajesz, <em>zanim zadzwonisz</em></h2><p>Ceny netto za opisany zakres. Na wyższy pakiet możesz przejść później, dopłacając różnicę.</p></div>
         <div className="zc-packages">{packages.map(([title, scope, price, time, query]) => <article className="zc-card" key={title}>
-          <h3>{title}</h3><strong>od {price}</strong><p>{scope}</p><small>{time}</small>
+          <h3>{title}</h3><strong>od {price}</strong>{query === "Strona jednostronicowa" && <LaunchOfferGate><a className="zc-price-note" href="#oferta-na-start">Do 31&nbsp;stycznia: {launchOffer.price}</a></LaunchOfferGate>}<p>{scope}</p><small>{time}</small>
           <Link className="zc-link" href={`/kontakt?pakiet=${encodeURIComponent(query)}`} aria-label={`Zapytaj o pakiet ${title}`}>Zapytaj o ten pakiet <Arrow /></Link>
         </article>)}</div>
         <div className="zc-included">
