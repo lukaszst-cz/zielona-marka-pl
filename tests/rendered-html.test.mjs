@@ -18,33 +18,24 @@ function headMarkup(html) {
   return match[0];
 }
 
-test("strona główna prowadzi przez pięć etapów od strony do relacji", async () => {
+test("strona główna wyjaśnia ofertę, korzyści, ceny i drogę do bezpłatnej makiety", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Masz dobrą firmę/i);
-  assert.match(html, /Pokażmy ją z dobrej strony/i);
-  assert.match(html, /TWOJA STRONA/i);
-  assert.match(html, /FORMULARZE/i);
-  assert.match(html, /SKLEP I PŁATNOŚCI/i);
-  assert.match(html, /CRM I OBSŁUGA ZLECEŃ/i);
-  assert.match(html, /KONTAKT PO USŁUDZE/i);
-  assert.doesNotMatch(html, /\d\d \/ TWOJA STRONA/i);
-  assert.match(html, /modernizacja-strony#miniaudyt/i);
-  assert.match(html, /Wyślij zgłoszenie/i);
-  assert.match(html, /Zróbmy miejsce/i);
-  assert.match(html, /Nowa strona czy modernizacja\?/i);
-  assert.match(html, /Napisz, czego potrzebuje Twoja firma/i);
-  assert.doesNotMatch(html, /Dobry pomysł\.<br\s*\/>\s*<em>Zacznijmy od rozmowy/i);
+  assert.match(html, /Masz dobrą ofertę/i);
+  assert.match(html, /Strony internetowe dla małych/i);
+  for (const section of ["dlaczego", "oferta", "przyklady", "jak-to-dziala", "zasady", "cennik", "o-mnie", "makieta"]) {
+    assert.ok(html.includes(`id="${section}"`), "Brak sekcji: " + section);
+  }
+  for (const legacyAnchor of ["kontakt", "krotki-brief"]) assert.ok(html.includes(`id="${legacyAnchor}"`), legacyAnchor);
+  for (const price of ["899 zł", "1 449 zł", "2 999 zł", "4 499 zł"]) assert.ok(html.includes(price), price);
+  assert.match(html, /Zamów bezpłatną makietę/i);
+  assert.match(html, /uprzedzę Cię 30 dni wcześniej/i);
+  assert.match(html, /projekty pokazowe dla różnych branż, a nie zlecenia klientów/i);
   assert.match(html, /href="\/portfolio"/i);
-  assert.match(html, /Zobacz nasze prace/i);
-  assert.match(html, /Projekty i koncepcje/i);
-  assert.match(html, /projekty pokazowe, a nie wdrożenia wykonane dla klientów/i);
-  assert.doesNotMatch(html, /Dobra strona to także dobrze poprowadzony projekt/i);
-  // bezplatna koncepcja ma w tresci glownej jedno wejscie, w sekcji podgladu
-  assert.match(html, /href="\/bezplatna-koncepcja-strony#zgloszenie"/i);
-  assert.doesNotMatch(html, /Zamów bezpłatną koncepcję swojej strony/i);
-  assert.doesNotMatch(html, /Zobacz bezpłatną koncepcję/i);
+  assert.match(html, /href="\/modernizacja-strony"/i);
+  assert.match(html, /name="consent"/);
+  assert.doesNotMatch(html, /Panel administratora/i);
   assert.doesNotMatch(html, forbiddenBrand);
 });
 
@@ -210,7 +201,7 @@ test("Premium clarity and ZM Mini pricing are consistent in public website", asy
   const studio = await (await render("/projektuj-strone")).text();
   assert.match(studio, /899 zł/);
   const home = await (await render("/")).text();
-  assert.match(home, /zmh-social-panel/);
+  assert.match(home, /zm-footer-social-links/);
   assert.match(home, /\/icon-github-zielona-marka\.svg/);
   assert.match(home, /href="\/projektuj-strone/i);
   const article = await (await render("/poradnik/jak-przygotowac-pdf-do-druku")).text();
@@ -336,7 +327,8 @@ test("Cennik i nawigacja zachowują czytelność najważniejszych informacji", a
   assert.match(home, /icon-facebook\.png/);
   assert.match(home, /icon-instagram\.png/);
   assert.match(home, /icon-github-zielona-marka\.svg/);
-  assert.match(home, /class="zm-contact-dock"/);
+  assert.match(home, /zc-whatsapp-float/);
+  assert.match(await (await render("/kontakt")).text(), /class="zm-contact-dock"/);
 
   const offer = await (await render("/oferta")).text();
   assert.match(offer, /Strona rośnie razem z firmą/);

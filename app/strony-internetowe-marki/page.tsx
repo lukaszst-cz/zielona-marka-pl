@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Strony internetowe Marki i okolice",
   twitter: { card: "summary_large_image", title: "Strony internetowe Marki i okolice | Zielona Marka", description: "Projektowanie i modernizacja stron internetowych dla firm z Marek. Czytelna oferta, dobra wersja mobilna i zachowanie ważnych adresów przy przebudowie.", images: ["/og.jpg"] },};
 
 const markiFaq = [
-  ["Ile kosztuje strona internetowa dla firmy z Marek?", "Wizytówka kosztuje od 899 zł netto, strona jednostronicowa od 1 449 zł netto, a pełna strona firmowa do 6 podstron od 2 999 zł netto. Hosting i certyfikat SSL są w cenie pakietu."],
+  ["Ile kosztuje strona internetowa dla firmy z Marek?", "Wizytówka kosztuje od 899 zł netto, strona jednostronicowa od 1 449 zł netto, a pełna strona firmowa do 6 podstron od 2 999 zł netto. Hosting na start i certyfikat SSL są w cenie pakietu."],
   ["Czy możemy spotkać się w Markach albo ustalić wszystko online?", "Współpracę możemy poprowadzić w pełni zdalnie (telefon, mail, krótka ankieta) lub umówić się na rozmowę w okolicach Marek, Ząbek i wschodniej Warszawy."],
   ["Czy poprawiacie istniejące strony firm z Marek bez utraty pozycji w Google?", "Tak. Przed modernizacją sprawdzamy dotychczasowe podstrony, zachowujemy ważne adresy URL, ustawiamy przekierowania 301 i zgłaszamy zaktualizowaną mapę witryny."],
   ["Czy zajmujecie się też Profilem Firmy Google i lokalnym SEO?", "Tak. Konfigurujemy lokalne dane strukturalne Schema.org, spójne dane kontaktowe oraz pomagamy uporządkować wizytówkę w Mapach Google."],

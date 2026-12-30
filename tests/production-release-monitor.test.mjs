@@ -11,7 +11,7 @@ test("checks exact public UI release markers instead of just HTTP 200", () => {
 });
 
 test("requires current shared UI rules in public CSS", () => {
-  assert.equal(missingUiStyles("--zm-ui-card .care-plans .zm-dtp-prices .local-related nav a .inspiration-services .inspiration-story .zm-generated-sample .zmh-contact-concepts .zmh-assembly-board .zmh-piece-concept .zmh-cinema .zmh-flow-item .zm-concept-lightbox .zv5-preview-stage .zm-public.zm-concept .page-hero.zm-concept-hero").length, 0);
+  assert.equal(missingUiStyles("--zm-ui-card .care-plans .zm-dtp-prices .local-related nav a .zc-facts .zc-showcase .zc-packages .zmh-living-forest .zm-generated-sample .zm-concept-lightbox .zv5-preview-stage .zm-public.zm-concept .page-hero.zm-concept-hero").length, 0);
   assert.ok(missingUiStyles("body { background: green }").includes("--zm-ui-card"));
 });
 
@@ -19,7 +19,7 @@ test("fully simulated latest release passes without touching production", async 
   const htmlByRoute = new Map(releasePages.map(({ path, markers }) => [path,
     '<html><head><link rel="stylesheet" href="/_next/static/a234.css"><script src="/_next/static/chunks/ready.js"></script></head><body>' + markers.join(" ") + "</body></html>",
   ]));
-  const css = "--zm-ui-card:rgba(5,30,19,.32);.care-plans{}.zm-dtp-prices{}.local-related nav a{}.inspiration-services{display:none}.inspiration-story{}.zm-generated-sample{}.zmh-contact-concepts{}.zmh-assembly-board{}.zmh-piece-concept{}.zmh-cinema{}.zmh-flow-item{}.zm-concept-lightbox{}.zv5-preview-stage{}.zm-public.zm-concept .page-hero.zm-concept-hero{}";
+  const css = "--zm-ui-card:rgba(5,30,19,.32);.care-plans{}.zm-dtp-prices{}.local-related nav a{}.zc-facts{}.zc-showcase{}.zc-packages{}.zmh-living-forest{}.zm-generated-sample{}.zm-concept-lightbox{}.zv5-preview-stage{}.zm-public.zm-concept .page-hero.zm-concept-hero{}";
   const request = async (url, options) => {
     const path = new URL(url).pathname;
     if (path === "/api/inquiries" && options?.method !== "POST") return Response.json({enabled:true,databaseConfigured:true,notificationConfigured:true});
@@ -54,10 +54,10 @@ test("the release monitor detects the new free-concept UI on production", () => 
 test("homepage marker regression triggers an alert even if the server is up", async () => {
   const home = releasePages.find(({ path }) => path === "/");
   assert.ok(home, "Homepage must be monitored");
-  assert.ok(home.markers.includes("inspiration-story"));
-  assert.ok(home.markers.includes("zm-approved-concept-scene"));
-  const html = home.markers.filter(marker => marker !== "zm-approved-concept-scene").join(" ");
-  assert.deepEqual(missingPageMarkers(html, home.markers), ["zm-approved-concept-scene"]);
+  assert.ok(home.markers.includes("zc-showcase"));
+  assert.ok(home.markers.includes("zc-facts"));
+  const html = home.markers.filter(marker => marker !== "zc-facts").join(" ");
+  assert.deepEqual(missingPageMarkers(html, home.markers), ["zc-facts"]);
 });
 
 test("outdated production correctly fails even with all HTTP 200 responses", async () => {

@@ -51,7 +51,7 @@ const faq = [
   ],
   [
     "Czy w cenie opieki jest domena i hosting?",
-    "W Zielona Marka hosting strony firmowej i certyfikat SSL są w cenie wykonania strony bez opłat miesięcznych. Jedynym obowiązkowym kosztem rocznym jest przedłużenie własnej domeny u rejestratora.",
+    "W Zielona Marka hosting strony firmowej i certyfikat SSL są na start w cenie wykonania strony, bez opłat miesięcznych. Jedynym obowiązkowym kosztem rocznym jest przedłużenie własnej domeny u rejestratora.",
   ],
   [
     "Jak sprawdzić, czy moja obecna strona ma ukryte awarie?",

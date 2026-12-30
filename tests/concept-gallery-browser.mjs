@@ -104,25 +104,12 @@ try {
     await openPage(page, "/", "#krotki-brief input[name=email]");
     const homeField = await page.locator('#krotki-brief input[name="email"]').evaluate(el => {const s=getComputedStyle(el);return {background:s.backgroundColor,color:s.color,radius:s.borderRadius,fontSize:s.fontSize};});
     assert.deepEqual(conceptField, homeField, "Home and concept form fields must share computed styling");
-    assert.equal(await page.locator('.zmh-piece-photo').count(), 0, "Old stock photo must not reappear in the home story");
-    const conceptPiece = page.locator('.zmh-piece-concept');
-    await conceptPiece.scrollIntoViewIfNeeded();
-    await conceptPiece.evaluate(img => (img.complete ? img.decode() : new Promise((resolve, reject) => { img.addEventListener("load", () => img.decode().then(resolve, reject), { once: true }); img.addEventListener("error", reject, { once: true }); })));
-    assert.equal(await page.locator('.zmh-contact-concepts .zm-generated-sample').count(), 1);
-    assert.equal(await page.locator('.zm-approved-concept-scene .zm-generated-sample').count(), 1);
-    assert.ok(await page.locator('.inspiration-services').count());
-    await page.locator('.zmh-contact-concepts .zm-sample-open').click();
-    const homeModal = page.getByRole('dialog', {name: 'Pełny podgląd koncepcji'});
-    await homeModal.waitFor({state:'visible'});
-    const homeBounds = await homeModal.boundingBox();
-    assert.ok(homeBounds.width >= viewport.width - 2 && homeBounds.height >= viewport.height - 2, "Home preview must also fill the screen");
-    await page.keyboard.press('Escape');
-
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2);
     assert.equal(overflow, false, "Home must fit the viewport: " + JSON.stringify(await page.locator("body *").evaluateAll(els => els.filter(el => el.getBoundingClientRect().right > innerWidth + 2).map(el => ({tag:el.tagName,cls:el.className,width:el.getBoundingClientRect().width,right:el.getBoundingClientRect().right})).slice(0,15))));
     await page.screenshot({path: `browser-qa-artifacts/approved-home-${viewport.width}.png`, fullPage:true});
     const cookieChoice=page.getByRole("button",{name:"Tylko niezbędne",exact:true});
     if(await cookieChoice.isVisible()) await cookieChoice.click();
+    await openPage(page, "/kontakt", ".zm-contact-dock");
     await page.getByRole("button", {name:"Wypróbuj asystenta",exact:true}).click();
     const assistant=page.locator(".demo-assistant-panel");
     await assistant.waitFor({state:"visible"});

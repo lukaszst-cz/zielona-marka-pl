@@ -3,7 +3,7 @@ const {chromium}=await import(process.env.BROWSER_QA_PLAYWRIGHT_ENTRY || 'playwr
 const base=process.env.BROWSER_QA_URL || 'http://127.0.0.1:8788';
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 try {
- for(const item of [{path:'/',selector:'#krotki-brief form'},{path:'/kontakt',selector:'form.contact-form'},{path:'/bezplatna-koncepcja-strony',selector:'form.zm-concept-form'},{path:'/',selector:'form.assistant-lead-form',assistant:true}]) {
+ for(const item of [{path:'/',selector:'#krotki-brief form'},{path:'/kontakt',selector:'form.contact-form'},{path:'/bezplatna-koncepcja-strony',selector:'form.zm-concept-form'},{path:'/dtp',selector:'form.assistant-lead-form',assistant:true}]) {
   const page=await browser.newPage({viewport:{width:390,height:844}});
   let posts=0;const bodies=[];let fail=false;
   await page.route('**/api/inquiries',async route=>{
@@ -27,10 +27,10 @@ try {
   const select=form.locator('select[name=projectType]');if(await select.isVisible())await select.selectOption({label:item.path==='/kontakt'?'Strona WWW szyta na miarę':'Strona WWW'});
   const text=form.locator('textarea[name=details],textarea[name=message]');await text.fill('Potrzebuję strony warsztatu z formularzem kontaktowym.');
   await form.locator('input[name=consent]').check();
-  fail=true;await form.getByRole('button',{name:/^Wyślij zgłoszenie/}).click();
+  fail=true;await form.getByRole('button',{name:/^(Wyślij zgłoszenie|Zamów bezpłatną makietę)/}).click();
   await form.getByRole('alert').waitFor({state:'visible'});
   assert.match(await text.inputValue(),/Potrzebuję strony/,'The form must retain the message on failure');
-  fail=false;await form.getByRole('button',{name:/^Wyślij zgłoszenie/}).click();
+  fail=false;await form.getByRole('button',{name:/^(Wyślij zgłoszenie|Zamów bezpłatną makietę)/}).click();
   await form.getByRole('button',{name:/^Zgłoszenie zapisane/}).waitFor({state:'visible'});
   assert.ok(await form.getByRole('button',{name:/^Zgłoszenie zapisane/}).isDisabled());
   assert.match(await form.getByRole('status').innerText(),/nr 71/);
