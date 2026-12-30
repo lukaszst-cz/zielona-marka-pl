@@ -101,6 +101,7 @@ export default function OfferPage() {
           <tr><th scope="row">Teksty</th><td>od Ciebie</td><td>piszę z ankiety</td><td>piszę po rozmowie</td><td>piszę według planu</td></tr>
           <tr><th scope="row">Rundy poprawek</th><td>1</td><td>2</td><td>2</td><td>2</td></tr>
           <tr><th scope="row">Powiązanie z Profilem Firmy Google</th><td>dodatek</td><td>dodatek</td><td>tak</td><td>tak</td></tr>
+          <tr><th scope="row">Statystyki odwiedzin</th><td>dodatek</td><td>dodatek</td><td>tak</td><td>tak</td></tr>
           <tr><th scope="row">Teksty pod Google i asystentów AI</th><td>dodatek</td><td>dodatek</td><td>tak</td><td>tak</td></tr>
           <tr><th scope="row">Podstrony miast i dzielnic</th><td>nie</td><td>nie</td><td>nie</td><td>tak</td></tr>
           <tr><th scope="row">Porady lub aktualności</th><td>nie</td><td>nie</td><td>nie</td><td>tak</td></tr>

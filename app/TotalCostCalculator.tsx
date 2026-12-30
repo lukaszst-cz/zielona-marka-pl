@@ -27,6 +27,7 @@ const extras: Extra[] = [
   { id: "section", name: "Dodatkowa sekcja: +149 zł", price: 149, only: ["wizytowka", "jednostronicowa"] },
   { id: "seotexts", name: "Teksty pod Google i asystentów AI: +290 zł", price: 290, only: ["wizytowka", "jednostronicowa"] },
   { id: "gbp-link", name: "Powiązanie z Profilem Firmy Google: +149 zł", price: 149, only: ["wizytowka", "jednostronicowa"] },
+  { id: "stats", name: "Statystyki odwiedzin: +149 zł", price: 149, only: ["wizytowka", "jednostronicowa"] },
   { id: "page", name: "Dodatkowa podstrona z tekstem: +349 zł", price: 349, only: ["firmowa", "rozbudowana"] },
   { id: "gbp-setup", name: "Założenie lub uporządkowanie Profilu Firmy Google: od 390 zł", price: 390 },
 ];

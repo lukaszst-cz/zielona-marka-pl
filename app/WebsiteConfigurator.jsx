@@ -88,6 +88,7 @@ export default function WebsiteConfigurator() {
   const [extraPages, setExtraPages] = useState(0);
   const [copywriting, setCopywriting] = useState(false);
   const [googleProfile, setGoogleProfile] = useState(false);
+  const [visitStats, setVisitStats] = useState(false);
   const [care, setCare] = useState("none");
   const [gbpSetup, setGbpSetup] = useState(false);
   const [view, setView] = useState("desktop");
@@ -108,6 +109,7 @@ export default function WebsiteConfigurator() {
     if (plan === "wizytowka" && copywriting) items.push(249);
     if (plan === "wizytowka" && extras.includes("contact")) items.push(149);
     if (small && googleProfile) items.push(149);
+    if (small && visitStats) items.push(149);
     if (big && extraPages > 0) items.push(349 * extraPages);
     if (gbpSetup) items.push(390);
     const project = selectedPlan.amount + items.reduce((sum, value) => sum + value, 0);
@@ -117,7 +119,7 @@ export default function WebsiteConfigurator() {
       ...(extras.includes("crm") ? ["Mały CRM"] : []),
     ];
     return { project, gross: project * 1.23, monthly: selectedCare.amount, manualItems };
-  }, [selectedPlan, selectedCare, copywriting, googleProfile, gbpSetup, extraPages, extras, plan]);
+  }, [selectedPlan, selectedCare, copywriting, googleProfile, visitStats, gbpSetup, extraPages, extras, plan]);
 
   function changeIndustry(id) {
     const newChoice = industries.find((x) => x.id === id) ?? industries[0];
@@ -146,7 +148,7 @@ export default function WebsiteConfigurator() {
     "Kolory: " + theme.label + "; układ: " + (siteLayouts.find(x => x.id === siteLayout)?.label ?? "Klasyczny firmowy") + "; pakiet: " + selectedPlan.label,
     "Sekcje na stronie głównej: " + sectionsForPreview.join(", "),
     "Dodatkowe podstrony: " + extraPages + "; funkcje: " + (extras.join(", ") || "brak"),
-    "Dodatki: teksty po rozmowie " + (copywriting && plan === "wizytowka" ? "tak" : "nie") + ", powiązanie z Profilem Firmy Google " + (googleProfile ? "tak" : "nie") + ", założenie lub uporządkowanie Profilu Google " + (gbpSetup ? "tak" : "nie"),
+    "Dodatki: teksty po rozmowie " + (copywriting && plan === "wizytowka" ? "tak" : "nie") + ", powiązanie z Profilem Firmy Google " + (googleProfile ? "tak" : "nie") + ", statystyki odwiedzin " + (visitStats || plan === "firmowa" || plan === "rozbudowana" ? "tak" : "nie") + ", założenie lub uporządkowanie Profilu Google " + (gbpSetup ? "tak" : "nie"),
     "Usługa miesięczna: " + selectedCare.label + (selectedCare.amount ? " (od " + pln(selectedCare.amount) + " netto/mies.)" : ""),
     "Kwota jednorazowa: od " + pln(quote.project) + " netto (" + new Intl.NumberFormat("pl-PL", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(quote.gross) + " zł brutto)",
     quote.manualItems.length ? "DO OSOBNEJ WYCENY: " + quote.manualItems.join(", ") : "Bez pozycji wymagających osobnej wyceny.",
@@ -222,6 +224,7 @@ export default function WebsiteConfigurator() {
           <div className="zm-creator-extra">
             {plan === "wizytowka" && <label><input type="checkbox" checked={copywriting} onChange={(e) => setCopywriting(e.target.checked)} /> Teksty po rozmowie +249 zł</label>}
             {(plan === "wizytowka" || plan === "jednostronicowa") && <label><input type="checkbox" checked={googleProfile} onChange={(e) => setGoogleProfile(e.target.checked)} /> Powiązanie z Profilem Firmy Google +149 zł</label>}
+            {(plan === "wizytowka" || plan === "jednostronicowa") && <label><input type="checkbox" checked={visitStats} onChange={(e) => setVisitStats(e.target.checked)} /> Statystyki odwiedzin +149 zł</label>}
             <label><input type="checkbox" checked={gbpSetup} onChange={(e) => setGbpSetup(e.target.checked)} /> Założenie lub uporządkowanie Profilu Google od 390 zł</label>
           </div>
         </div>

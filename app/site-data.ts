@@ -252,6 +252,7 @@ export const addOns: AddOn[] = [
   { title: "Dodatkowa sekcja", scope: "Wizytówka, Jednostronicowa", price: "+149 zł", text: "Kolejna sekcja na stronie, na przykład realizacje, opinie albo pytania i odpowiedzi.", featured: true },
   { title: "Teksty pod Google i asystentów AI", scope: "Wizytówka, Jednostronicowa", price: "+290 zł", text: "Treści, nagłówki i dane strony ułożone tak, aby Google i asystenci AI łatwo rozumieli, czym się zajmujesz i gdzie działasz. W Stronie firmowej i rozbudowanej jest w cenie.", featured: true },
   { title: "Powiązanie z Profilem Firmy Google", scope: "Wizytówka, Jednostronicowa", price: "+149 zł", text: "Spójne dane firmy, mapa, link do opinii i dane strukturalne. W Stronie firmowej i rozbudowanej jest w cenie.", featured: true },
+  { title: "Statystyki odwiedzin", scope: "Wizytówka, Jednostronicowa", price: "+149 zł", text: "Widzisz, ile osób wchodzi na stronę, skąd przychodzą i co oglądają. Podłączam narzędzie i pokazuję, jak czytać wyniki. W Stronie firmowej i rozbudowanej jest w cenie." },
   { title: "Galeria realizacji", scope: "Wizytówka, Jednostronicowa", price: "+199 zł", text: "Galeria zdjęć Twoich realizacji z opisami." },
   { title: "Dodatkowa podstrona z tekstem", scope: "Firmowa, Rozbudowana", price: "+349 zł", text: "Kolejna podstrona z tekstem, zdjęciami i wpisem w mapie witryny." },
   { title: "Założenie lub uporządkowanie Profilu Firmy Google", scope: "Wszystkie pakiety", price: "od 390 zł", text: "Weryfikacja, kategorie, opis, usługi i zdjęcia. Wykonywane jednorazowo, niezależnie od pakietu." },
