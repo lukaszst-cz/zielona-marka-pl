@@ -986,3 +986,12 @@ test("homepage uses the shared header, one stream film and accessible motion", a
   assert.match(showcase, /Zatrzymaj pokaz/);
   assert.match(showcase, /prefers-reduced-motion: reduce/);
 });
+
+test("analytics covers successful leads, mockup clicks and homepage sections", async () => {
+  const read = (name) => readFile(new URL("../app/" + name, import.meta.url), "utf8");
+  const [tracking, submission, showcase, assistant] = await Promise.all(["SiteTracking.tsx", "useInquirySubmission.tsx", "HomeShowcase.tsx", "DemoAssistant.tsx"].map(read));
+  for (const name of ["cta_mockup", "select_package", "section_view", "contact_click"]) assert.ok(tracking.includes(`"${name}"`), name);
+  assert.match(submission, /trackAnalyticsEvent\("generate_lead"/);
+  assert.match(showcase, /trackAnalyticsEvent\("select_industry"/);
+  assert.match(assistant, /data-analytics-form="asystent"/);
+});

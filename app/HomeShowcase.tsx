@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "./SafeLink";
 import StaticImage from "./StaticImage";
+import { trackAnalyticsEvent } from "./CookieConsent";
 
 export type ShowcaseProject = { title: string; branch: string; text: string; image: string; width: number; height: number; href: string };
 
@@ -43,7 +44,7 @@ export default function HomeShowcase({ projects }: { projects: readonly Showcase
     </div>
     <div className="zc-showcase-side">
       <p>Wybierz branżę</p>
-      <ul>{projects.map((project, index) => <li key={project.image}><button type="button" aria-pressed={index === active} onClick={() => { setActive(index); setPlaying(false); }}>{project.branch}</button></li>)}</ul>
+      <ul>{projects.map((project, index) => <li key={project.image}><button type="button" aria-pressed={index === active} onClick={() => { setActive(index); setPlaying(false); trackAnalyticsEvent("select_industry", { industry: project.branch }); }}>{project.branch}</button></li>)}</ul>
       <button className="zc-showcase-toggle" type="button" onClick={() => setPlaying((value) => !value)}>{playing ? "Zatrzymaj pokaz" : "Włącz pokaz"}</button>
     </div>
   </div>;

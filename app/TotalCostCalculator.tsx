@@ -66,7 +66,8 @@ export default function TotalCostCalculator() {
     cleanWish ? "Potrzebuję też: " + cleanWish : "",
   ].filter(Boolean).join("\n");
 
-  const url = "/kontakt?pakiet=" + encodeURIComponent(selectedPack.name.split(",")[0]);
+  const packageName = selectedPack.name.split(",")[0];
+  const url = "/kontakt?pakiet=" + encodeURIComponent(packageName);
 
   return <div className="zm-total-builder" id="kalkulator-pelnego-kosztu">
     <div className="zm-total-fields">
@@ -95,7 +96,7 @@ export default function TotalCostCalculator() {
       <div className="zm-cost-next"><span>Brutto z 23% VAT</span><strong>{plnGross(result.oneTime)}</strong></div>
       <div className="zm-cost-next"><span>Miesięcznie (opcjonalnie)</span><strong>{result.monthly ? "od " + pln(result.monthly) + " netto" : "0 zł"}</strong></div>
       <p>Kwoty są orientacyjne i nie stanowią wiążącej oferty. Dokładny zakres, termin i cenę potwierdzam w ofercie po rozmowie. Płatność jest rozliczana w układzie 30/70. Domena jest rejestrowana na Ciebie, a jej koszt płacisz rejestratorowi.</p>
-      <a className="button" href={url} onClick={() => { saveQuoteTransfer(selectedPack.name, summary); trackAnalyticsEvent("website_quote_to_contact", { package_id: pack, care_plan: care ? "yes" : "no", seo_plan: seo }); }}>Wyślij zapytanie <span aria-hidden="true">↗</span></a>
+      <a className="button" href={url} onClick={() => { saveQuoteTransfer(packageName, summary); trackAnalyticsEvent("website_quote_to_contact", { package_id: pack, care_plan: care ? "yes" : "no", seo_plan: seo }); }}>Wyślij zapytanie <span aria-hidden="true">↗</span></a>
       <a className="zm-cost-link" href="/cennik-dodatkow">Zobacz pełny cennik dodatków ↗</a>
     </div>
   </div>;

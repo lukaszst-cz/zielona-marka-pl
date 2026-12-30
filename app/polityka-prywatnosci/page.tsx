@@ -40,7 +40,7 @@ export default function Privacy() {
         </p>
         <h2>3. Po co i na jakiej podstawie</h2>
         <p>
-          Dane z formularza przetwarzamy, aby odpowiedzieć na zapytanie i
+          Dane z formularza przetwarzam, aby odpowiedzieć na zapytanie i
           przygotować ofertę na podstawie działań przed zawarciem umowy
           podejmowanych na Twoje żądanie. Jeżeli dojdzie do współpracy, dane są
           wykorzystywane także do realizacji umowy i rozliczeń. Ograniczony zakres
@@ -59,7 +59,7 @@ export default function Privacy() {
         </p>
         <h2>5. Czas przechowywania</h2>
         <p>
-          Zapytanie bez zawartej umowy przechowujemy maksymalnie przez 12 miesięcy
+          Zapytanie bez zawartej umowy przechowuję maksymalnie przez 12 miesięcy
           od zakończenia korespondencji, chyba że wcześniej poprosisz o usunięcie
           danych. Dane związane z umową lub rozliczeniami mogą być przechowywane
           dłużej, jeśli wymagają tego przepisy lub jest to potrzebne do ochrony
@@ -75,9 +75,9 @@ export default function Privacy() {
         <h2>7. Cookie, analityka i bezpieczeństwo</h2>
         <p>
           Po wyrażeniu zgody strona korzysta z Google Analytics 4, aby mierzyć
-          odwiedziny, źródła ruchu, oglądane podstrony i zdarzenia prowadzące do
+          odwiedziny, źródła ruchu, oglądane podstrony i sekcje oraz zdarzenia prowadzące do
           kontaktu, na przykład kliknięcie telefonu lub wysłanie formularza.
-          Nie przekazujemy do Google Analytics treści pól formularza, adresu
+          Nie przekazuję do Google Analytics treści pól formularza, adresu
           e-mail, imienia ani wiadomości. Pomiar nie służy do reklam ani
           profilowania użytkowników. Zgoda jest dobrowolna i można ją zmienić
           w każdej chwili.

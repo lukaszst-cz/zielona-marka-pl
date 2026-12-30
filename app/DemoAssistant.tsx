@@ -45,7 +45,7 @@ export default function DemoAssistant() {
         {goal && industry && <div className="assistant-step"><div className="user-message">{industry}</div>
           {goal === "Ceny i terminy" && <div className="bot-message"><p><b>Orientacyjnie:</b> Wizytówka od 899 zł netto, Strona jednostronicowa od 1 449 zł netto, Strona firmowa od 2 999 zł netto, Strona rozbudowana od 4 499 zł netto. Terminy liczę od kompletu materiałów, a dokładną cenę potwierdzam w ofercie po rozmowie.</p><small>30% na start, 70% po odbiorze, przed publikacją. Hosting na start jest w cenie pakietu, bez opłat miesięcznych.</small></div>}
           <p>Zostaw kontakt i opisz sprawę. Zapiszę zgłoszenie i odpowiem na podany e-mail.</p>
-          <form className="assistant-lead-form" method="post" action={submission.action} encType={submission.encType} onSubmit={(event) => void submission.submit(event)}>
+          <form className="assistant-lead-form" data-analytics-form="asystent" method="post" action={submission.action} encType={submission.encType} onSubmit={(event) => void submission.submit(event)}>
             <input className="form-trap" name="_honey" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
             <input type="hidden" name="cel" value={goal} />
             <input type="hidden" name="branza" value={industry} />

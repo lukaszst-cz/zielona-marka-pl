@@ -40,12 +40,25 @@ export default function SiteTracking() {
       if (href.startsWith("/poradnik") && !pathname.startsWith("/poradnik")) trackAnalyticsEvent("guide_entry_click", { link_url: analyticsHref, source_path: pathname });
       if (pathname.startsWith("/poradnik") && href.startsWith("/") && !href.startsWith("/poradnik")) trackAnalyticsEvent("guide_cta_click", { link_url: analyticsHref, source_path: pathname, link_text: (link.textContent ?? "").trim().slice(0, 80) });
       const linkText = (link.textContent ?? "").trim().slice(0, 80);
+      const packageName = new URL(link.href, window.location.href).searchParams.get("pakiet");
+      if (packageName) trackAnalyticsEvent("select_package", { package_name: packageName.slice(0, 80), source_path: pathname });
+      if (/#(makieta|zgloszenie)$/.test(href)) trackAnalyticsEvent("cta_mockup", { link_text: linkText, source_path: pathname });
       if (href.startsWith("tel:")) { trackAnalyticsEvent("contact_click", { method: "phone", link_url: analyticsHref, source_path: pathname }); trackAnalyticsEvent("click_phone", { link_url: analyticsHref, source_path: pathname }); }
       else if (href.startsWith("mailto:")) { trackAnalyticsEvent("contact_click", { method: "email", link_url: analyticsHref, source_path: pathname }); trackAnalyticsEvent("click_email", { link_url: analyticsHref, source_path: pathname }); }
       else if (href.includes("wa.me/")) { trackAnalyticsEvent("contact_click", { method: "whatsapp", link_url: analyticsHref, source_path: pathname }); trackAnalyticsEvent("click_whatsapp", { link_url: analyticsHref, source_path: pathname }); }
       else if (link.target === "_blank") trackAnalyticsEvent("outbound_click", { link_url: link.href.split("?")[0], source_path: pathname });
       else if (href.includes("/kontakt") || href.startsWith("#lokalny-kontakt")) { trackAnalyticsEvent("cta_click", { link_url: analyticsHref, link_text: linkText, source_path: pathname }); trackAnalyticsEvent("cta_contact", { link_url: analyticsHref, link_text: linkText, source_path: pathname }); }
     };
+    const reading = new Map<Element, number>();
+    const sections = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
+      window.clearTimeout(reading.get(target));
+      if (!isIntersecting) return;
+      reading.set(target, window.setTimeout(() => {
+        sections.unobserve(target);
+        trackAnalyticsEvent("section_view", { section_id: target.id, page_path: pathname });
+      }, 1500));
+    }), { rootMargin: "-45% 0px -45% 0px" });
+    if (pathname === "/") document.querySelectorAll("main section[id]").forEach((section) => sections.observe(section));
     const startedForms = new Set<HTMLFormElement>();
     const onFormFocus = (event: FocusEvent) => {
       const form = (event.target as Element | null)?.closest<HTMLFormElement>("form[data-analytics-form]");
@@ -58,7 +71,7 @@ export default function SiteTracking() {
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("click", onClick);
     document.addEventListener("focusin", onFormFocus);
-    return () => { window.removeEventListener("scroll", onScroll); document.removeEventListener("click", onClick); document.removeEventListener("focusin", onFormFocus); };
+    return () => { sections.disconnect(); reading.forEach((timer) => window.clearTimeout(timer)); window.removeEventListener("scroll", onScroll); document.removeEventListener("click", onClick); document.removeEventListener("focusin", onFormFocus); };
   }, [pathname]);
 
   return null;
