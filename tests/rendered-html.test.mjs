@@ -22,7 +22,7 @@ test("strona główna wyjaśnia ofertę, korzyści, ceny i drogę do bezpłatnej
   const response = await render();
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Masz dobrą ofertę/i);
+  assert.match(html, /Masz dobrą firmę/i);
   assert.match(html, /Strony internetowe dla małych/i);
   for (const section of ["dlaczego", "oferta", "przyklady", "jak-to-dziala", "zasady", "cennik", "po-publikacji", "o-mnie", "makieta"]) {
     assert.ok(html.includes(`id="${section}"`), "Brak sekcji: " + section);

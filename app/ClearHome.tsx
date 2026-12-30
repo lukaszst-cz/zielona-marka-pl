@@ -86,7 +86,7 @@ export function ClearHome() {
     <div className="zmh-forest">
       <div className="zmh-opening"><ForestHero /><SiteHeader />
         <section className="zmh-hero zc-wrap" aria-labelledby="hero-title"><div className="zmh-hero-copy">
-          <h1 id="hero-title"><span className="zc-kicker">Strony internetowe dla małych firm z&nbsp;Marek, Warszawy i&nbsp;okolic</span>{" "}Masz dobrą ofertę. <em>Pokażmy ją w&nbsp;całości.</em></h1>
+          <h1 id="hero-title"><span className="zc-kicker">Strony internetowe dla małych firm z&nbsp;Marek, Warszawy i&nbsp;okolic</span>{" "}Masz dobrą firmę. <em>Pokażmy ją z&nbsp;dobrej strony.</em></h1>
           <p className="zc-lead">Klient trafia na Ciebie w&nbsp;Google, na Facebooku albo Instagramie. Zrobię Ci stronę, na której zobaczy wszystko, co oferujesz: usługi, realizacje, ceny i&nbsp;prosty kontakt.</p>
           <div className="zc-actions"><Link className="zc-button" href="#makieta">Zamów bezpłatną makietę <Arrow /></Link><Link className="zc-button zc-button-outline" href="#przyklady">Zobacz przykłady</Link></div>
         </div></section>
@@ -161,7 +161,7 @@ export function ClearHome() {
       <section className="zc-section zc-wrap zc-contact" id="makieta" aria-labelledby="makieta-title">
         <div id="kontakt">
           <p className="zc-kicker">Bezpłatna makieta</p>
-          <h2 id="makieta-title">Masz dobrą firmę. <em>Pokażmy ją z&nbsp;dobrej strony.</em></h2>
+          <h2 id="makieta-title">Opowiedz, co robisz. <em>Pokażę Ci pierwszy ekran.</em></h2>
           <p>Napisz w kilku zdaniach, co oferujesz. Odpiszę najpóźniej następnego dnia roboczego i powiem, kiedy zobaczysz pierwszy ekran swojej strony.</p>
           <p>To bezpłatny podgląd, a nie gotowa strona. Do niczego Cię nie zobowiązuje.</p>
           <p className="zc-direct">Wolisz zadzwonić albo napisać?<a href="tel:+48450458466">+48 450 458 466</a><a className="zc-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />WhatsApp: 603 806 833</a></p>
