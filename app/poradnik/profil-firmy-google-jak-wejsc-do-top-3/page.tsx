@@ -67,7 +67,7 @@ const faq = [
   ],
   [
     "Jak sprawdzić, czy moja strona dobrze wspiera wizytówkę Google?",
-    "Uruchom nasz bezpłatny skaner na stronie darmowego audytu. W 3 sekundy sprawdzisz szybkość mobilną, dane strukturalne Schema.org, klikalny telefon i podstawy lokalnego SEO.",
+    "Uruchom mój bezpłatny skaner na stronie darmowego audytu. W 3 sekundy sprawdzisz szybkość mobilną, dane strukturalne Schema.org, klikalny telefon i podstawy lokalnego SEO.",
   ],
 ] as const;
 
@@ -185,9 +185,9 @@ export default function GbpTop3GuidePage() {
               <span className="section-no">POŁĄCZENIE WIZYTÓWKI ZE STRONĄ</span>
               <h2>Wizytówka Google i strona WWW działają razem.</h2>
               <p>
-                Zobacz nasz <Link href="/raport-kondycji-stron">raport kondycji stron małych firm</Link>, sprawdź
+                Zobacz mój <Link href="/raport-kondycji-stron">raport kondycji stron małych firm</Link>, sprawdź
                 pakiety <Link href="/opieka-nad-strona">obsługi Profilu Google i lokalnej widoczności</Link> oraz
-                zobacz, jak układamy <Link href="/strony-internetowe-marki">strony dla lokalnych firm w Markach i Warszawie</Link>.
+                zobacz, jak układam <Link href="/strony-internetowe-marki">strony dla lokalnych firm w Markach i Warszawie</Link>.
               </p>
             </div>
             <ul>
@@ -208,7 +208,7 @@ export default function GbpTop3GuidePage() {
               <span className="section-no">SPRAWDŹ SWOJĄ WIDOCZNOŚĆ</span>
               <h2>Przetestuj swoją stronę w 3 sekundy zanim zainwestujesz w reklamy.</h2>
               <p>
-                Nasz skaner sprawdzi podstawy SEO, lokalnych danych Schema.org, szybkości na telefonie oraz gotowości
+                Mój skaner sprawdzi podstawy SEO, lokalnych danych Schema.org, szybkości na telefonie oraz gotowości
                 pod wyszukiwarki AI całkowicie bezpłatnie.
               </p>
               <Link className="button" href="/darmowy-audyt">

@@ -59,7 +59,7 @@ const faq = [
   ],
   [
     "Co jeśli nie mam jeszcze profesjonalnych zdjęć z budów?",
-    "Na start wystarczą czyste, wyraźne zdjęcia zrobione współczesnym telefonem w świetle dziennym. Pomagamy je odpowiednio wykadrować, skompresować i opisać pod Google.",
+    "Na start wystarczą czyste, wyraźne zdjęcia zrobione współczesnym telefonem w świetle dziennym. Pomagam je odpowiednio wykadrować, skompresować i opisać pod Google.",
   ],
   [
     "Jak szybko strona może zacząć zdobywać zapytania lokalne?",

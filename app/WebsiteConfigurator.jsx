@@ -212,7 +212,7 @@ export default function WebsiteConfigurator() {
             <span>{x.label} <small>({x.hint})</small></span>
           </label>)}
         </fieldset>
-        <p className="zm-creator-scope-note">{plan === "wizytowka" ? "Wizytówka: 3 sekcje na materiałach klienta. Formularz i teksty to dodatki. Rezerwacje i CRM wyceniamy indywidualnie." : "Formularz kontaktowy jest w cenie pakietu. Rezerwacje i CRM wyceniamy indywidualnie."}</p>
+        <p className="zm-creator-scope-note">{plan === "wizytowka" ? "Wizytówka: 3 sekcje na materiałach klienta. Formularz i teksty to dodatki. Rezerwacje i CRM wyceniam indywidualnie." : "Formularz kontaktowy jest w cenie pakietu. Rezerwacje i CRM wyceniam indywidualnie."}</p>
         <div className="zm-creator-pair">
           <label>Dodatkowe podstrony
             <select value={extraPages} onChange={(e) => setExtraPages(Number(e.target.value))}>
@@ -231,7 +231,7 @@ export default function WebsiteConfigurator() {
             {careOptions.map((x) => <option key={x.id} value={x.id}>{x.amount ? x.label + ", od " + pln(x.amount) + " netto/mies." : x.label}</option>)}
           </select>
         </label>
-        <p className="zm-creator-note">Hosting na start i certyfikat SSL są w cenie pakietu, bez opłat miesięcznych. Domena jest rejestrowana na Ciebie, a jej koszt płacisz rejestratorowi. Opieka obejmuje monitoring, a zmiany wyceniamy osobno.</p>
+        <p className="zm-creator-note">Hosting na start i certyfikat SSL są w cenie pakietu, bez opłat miesięcznych. Domena jest rejestrowana na Ciebie, a jej koszt płacisz rejestratorowi. Opieka obejmuje monitoring, a zmiany wyceniam osobno.</p>
       </div>
       <aside className="zm-creator-quote" aria-live="polite" aria-label="Orientacyjna wycena projektu i utrzymania">
         <span className="section-no">TWÓJ BUDŻET / NA BIEŻĄCO</span>
@@ -244,7 +244,7 @@ export default function WebsiteConfigurator() {
         {quote.manualItems.length > 0 &&
           <div className="zm-creator-manual"><strong>Do indywidualnej wyceny:</strong>
             <span>{quote.manualItems.join(", ")}</span></div>}
-        <p>Kwoty są orientacyjne. Dokładny zakres i cenę potwierdzamy w ofercie po rozmowie, a płatność rozliczamy w układzie 30/70.</p>
+        <p>Kwoty są orientacyjne. Dokładny zakres i cenę potwierdzam w ofercie po rozmowie, a płatność rozliczam w układzie 30/70.</p>
         <a href={quoteUrl} className="button" onClick={() => { saveQuoteTransfer("Projekt WWW z ZM Studio", summary); trackAnalyticsEvent("website_creator_lead", { industry, palette, plan, extras: extras.length }); }}>Wyślij projekt i wycenę ↗</a>
         <a className="zm-creator-secondary-link" href="/oferta#pakiety">Szczegóły pakietów i dodatków ↗</a>
       </aside>

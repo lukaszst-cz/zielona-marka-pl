@@ -210,7 +210,7 @@ export default function PortfolioExplorer({ items }: { items: PortfolioItem[] })
       <section className="zmp-hero shell" aria-labelledby="zmp-title">
         <div className="zmp-hero-text">
           <span className="zmp-overline">PORTFOLIO ZIELONA MARKA</span>
-          <h1 id="zmp-title">Zobacz, co <em>tworzymy.</em></h1>
+          <h1 id="zmp-title">Zobacz, co <em>tworzę.</em></h1>
           <p>Autorskie koncepcje stron, sklepów, gazetek i narzędzi dla firm. Zobacz działające demonstracje i sprawdź pomysły, które można dopasować do własnej działalności.</p>
         </div>
 
@@ -401,7 +401,7 @@ export default function PortfolioExplorer({ items }: { items: PortfolioItem[] })
 
         <div className="zmp-pdf-footer">
           <div><span className="zmp-overline">DO OBEJRZENIA I ZAPISANIA</span><h2>Portfolio także w PDF</h2>
-            <p>Możesz zapisać pełne portfolio jako dokument PDF. Jeśli interesuje Cię konkretna branża, napisz, a dobierzemy odpowiednie przykłady.</p></div>
+            <p>Możesz zapisać pełne portfolio jako dokument PDF. Jeśli interesuje Cię konkretna branża, napisz, a dobiorę odpowiednie przykłady.</p></div>
           <div className="zmp-pdf-actions">
             <Link className="zmp-btn zmp-btn-strong" href="/portfolio/druk" target="_blank" rel="noopener noreferrer">Otwórz portfolio do PDF ↗</Link>
             <Link className="zmp-btn zmp-btn-outline" href="/kontakt">Skontaktuj się ↗</Link>

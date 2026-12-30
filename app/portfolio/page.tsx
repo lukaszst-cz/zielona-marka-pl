@@ -53,7 +53,7 @@ export default function PortfolioPage() {
             <input id="zmp-concept-site" name="strona" type="text" inputMode="url" autoComplete="url" maxLength={200} placeholder="twojastrona.pl" />
             <button type="submit" className="zmp-btn zmp-btn-strong">Pokaż moją stronę w nowej wersji ↗</button>
           </div>
-          <p className="zmp-concept-note">Nie masz jeszcze strony? <a href="/bezplatna-koncepcja-strony">Zamów koncepcję dla nowej firmy ↗</a> albo <a href="/kontakt">napisz do nas ↗</a>.</p>
+          <p className="zmp-concept-note">Nie masz jeszcze strony? <a href="/bezplatna-koncepcja-strony">Zamów koncepcję dla nowej firmy ↗</a> albo <a href="/kontakt">napisz do mnie ↗</a>.</p>
         </form>
       </section>
     </main>

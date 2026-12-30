@@ -30,8 +30,8 @@ const faq = [
   ["Czy pomagasz przy druku i plikach produkcyjnych?", `Tak. Przygotowuję pliki produkcyjne do druku, a gotowy PDF mogę sprawdzić już od ${asMoney(preflight)} netto. Mogę też polecić drukarnię. Sam druk, papier i dostawa to osobny koszt ustalany z drukarnią.`],
   ["Ile trwa przygotowanie gazetki?", `Pierwsza wersja ośmiostronicowej gazetki powstaje zwykle w ${turnaround[8]} od otrzymania kompletu materiałów, czterostronicowej w ${turnaround[4]}, a szesnastostronicowej w ${turnaround[16]}. Do tego dochodzi czas na Twoje uwagi i poprawki. Kolejne wydania z gotową makietą zwykle idą szybciej.`],
   ["Ile kosztuje projekt gazetki ośmiostronicowej?", `Orientacyjnie od ${asMoney(priceRows[1].ready)} netto, gdy masz makietę i materiały, oraz od ${asMoney(priceRows[1].scratch)} netto, gdy makieta powstaje od zera. Kwoty dotyczą składu i przygotowania do druku, bez druku, papieru i licencji na zdjęcia. Dokładną cenę policzysz w kalkulatorze DTP.`],
-  ["Czy projekt gazetki obejmuje jej druk?", "Nie. Wycenę projektu, składu i przygotowania produkcyjnego oddzielamy od kosztów drukarni, papieru, uszlachetniania i dostawy."],
-  ["Czy regularne gazetki są tańsze?", "Mogą być. Zyskujemy, gdy pozostają format, identyfikacja wizualna, makieta i część elementów. W Zielonej Marce rabat progresywny rośnie z kolejnymi wydaniami, zależnie od zakresu zmian."],
+  ["Czy projekt gazetki obejmuje jej druk?", "Nie. Wycenę projektu, składu i przygotowania produkcyjnego oddzielam od kosztów drukarni, papieru, uszlachetniania i dostawy."],
+  ["Czy regularne gazetki są tańsze?", "Mogą być. Koszt spada, gdy pozostają format, identyfikacja wizualna, makieta i część elementów. W Zielonej Marce rabat progresywny rośnie z kolejnymi wydaniami, zależnie od zakresu zmian."],
   ["Czy wystarczy arkusz z produktami i cenami?", "To dobry punkt wyjścia. Przydatne będą jeszcze zdjęcia lub numery produktów, nazwy, opisy, warianty, daty obowiązywania promocji i informacja o kolejności ważności treści."],
   ["Jak przygotować pliki do drukarni?", "Parametry PDF, spady, profile i kolory dodatkowe ustala się według wymagań konkretnej drukarni. Plik po eksporcie przechodzi kontrolę techniczną."],
   ["W jakiej formie dostanę gotową gazetkę?", "Jako plik PDF. Możesz dostać PDF do druku, przygotowany pod wymagania wybranej drukarni, albo wersję cyfrową do publikacji online, na przykład na stronie lub w mediach społecznościowych. Jeśli potrzebujesz obu, ustalamy to na początku, przed składem."],
@@ -99,9 +99,9 @@ export default function PriceGuideDtp() {
           <article><b>06</b><h3>Częstotliwość</h3><p>Czy gazetka będzie jednorazowa, comiesięczna, dwutygodniowa czy cotygodniowa.</p></article>
         </div>
       </section>
-      <section className="section mini-shop-section"><div className="shell mini-shop-grid"><div><span className="section-no">RABATY ZA STAŁĄ WSPÓŁPRACĘ</span><h2>Wycena kolejnych wydań może maleć, jeśli oszczędzamy czas na makiecie.</h2>
+      <section className="section mini-shop-section"><div className="shell mini-shop-grid"><div><span className="section-no">RABATY ZA STAŁĄ WSPÓŁPRACĘ</span><h2>Wycena kolejnych wydań może maleć, jeśli oszczędzam czas na makiecie.</h2>
         <p>Model progresywny premiuje powtarzalność: pierwsze wydanie powstaje z ustaleniem struktury, a późniejsze korzystają z gotowych elementów. Przy niewielkiej liczbie zmian rabat na powtarzalne prace nad składem może rosnąć nawet do 40%. Przy dużych zmianach limit jest niższy.</p>
-        <p>Nie rabatujemy automatycznie pisania nowych tekstów, pilnych prac, zakupu zdjęć czy niestandardowej produkcji. Przed rozpoczęciem ustalamy liczbę wydań i sposób dostarczania materiałów.</p>
+        <p>Nie obniżam automatycznie ceny pisania nowych tekstów, pilnych prac, zakupu zdjęć czy niestandardowej produkcji. Przed rozpoczęciem ustalamy liczbę wydań i sposób dostarczania materiałów.</p>
         <Link className="button" href="/dtp#kalkulator-dtp">Zobacz kolejne ceny w kalkulatorze ↗</Link></div>
         <div><h3>Jak obniżyć koszt pracy?</h3><ul className="check-list">
           <li>Jedna, uporządkowana baza produktów i cen</li>

@@ -477,7 +477,7 @@ const katalog: PortfolioItem[] = [
     "category": "przed-po",
     "industry": "Ogrody i projektowanie",
     "summary": "Pracownia ogrodów po uporządkowaniu strony.",
-    "explanation": "Mniej ozdobników, więcej zdjęć realizacji i prosta droga do wyceny. To projekt demonstracyjny, oba warianty są nasze.",
+    "explanation": "Mniej ozdobników, więcej zdjęć realizacji i prosta droga do wyceny. To projekt demonstracyjny, oba warianty są moje.",
     "features": [
       "Porównanie przed i po",
       "Prezentacja usług"
@@ -492,7 +492,7 @@ const katalog: PortfolioItem[] = [
     "category": "przed-po",
     "industry": "Piekarnia i gastronomia",
     "summary": "Piekarnia OKRUCH w starej i nowej odsłonie.",
-    "explanation": "Zmiana typografii i zdjęć robi tu większą różnicę niż nowe treści. To projekt demonstracyjny, a nie przebudowa cudzej strony: stara i nowa wersja są nasze.",
+    "explanation": "Zmiana typografii i zdjęć robi tu większą różnicę niż nowe treści. To projekt demonstracyjny, a nie przebudowa cudzej strony: stara i nowa wersja są moje.",
     "features": [
       "Układ przed i po",
       "Zdjęcia i typografia",

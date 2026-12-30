@@ -95,7 +95,7 @@ export default async function RootLayout({
         "@type": "ProfessionalService",
     "@id": "https://zielona-marka.pl/#business",
     name: "Zielona Marka",
-    description: "Tworzymy nowoczesne i szybkie strony internetowe dla firm usługowych oraz wdrażamy automatyzacje biznesowe, proste systemy CRM, formularze wyceny i czatboty AI. Pomagamy lokalnym przedsiębiorcom zdobywać więcej klientów z sieci na terenie Marek, Warszawy, Nowego Dworu Mazowieckiego oraz całego województwa mazowieckiego.",
+    description: "Tworzę nowoczesne i szybkie strony internetowe dla firm usługowych oraz wdrażam automatyzacje biznesowe, proste systemy CRM, formularze wyceny i czatboty AI. Pomagam lokalnym przedsiębiorcom zdobywać więcej klientów z sieci na terenie Marek, Warszawy, Nowego Dworu Mazowieckiego oraz całego województwa mazowieckiego.",
     url: "https://zielona-marka.pl",
     logo: "https://zielona-marka.pl/logo-zielona-marka-transparent-v1.webp",
     image: "https://zielona-marka.pl/og.jpg",

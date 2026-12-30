@@ -119,7 +119,7 @@ export default function ServiceBusinessGuidePage() {
       <section className="section guide-cta"><div className="shell">
         <span className="section-no">CHCESZ LEPSZE ZAPYTANIA?</span>
         <h2>Połącz ofertę, obszar działania i formularz w jedną prostą ścieżkę.</h2>
-        <p>Najpierw ustalamy, jakie dane są potrzebne przed wyceną. Potem dopiero projektujemy stronę i formularz, zamiast dokładać pola bez celu.</p>
+        <p>Najpierw ustalamy, jakie dane są potrzebne przed wyceną. Potem dopiero projektuję stronę i formularz, zamiast dokładać pola bez celu.</p>
         <Link className="button" href="/strony-dla-firm-uslugowych">Strony dla firm usługowych <span>↗</span></Link>
       </div></section>
     </article>

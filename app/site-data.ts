@@ -110,7 +110,7 @@ export const corePackages: CorePackage[] = [
       "podłączenie domeny i publikacja",
       "jedna runda poprawek",
     ],
-    texts: "Teksty i zdjęcia dostarczasz Ty, a my poprawiamy je i układamy na stronie.",
+    texts: "Teksty i zdjęcia dostarczasz Ty, a ja poprawiam je i układam na stronie.",
     limits: "Pakiet nie obejmuje formularza kontaktowego ani pisania tekstów od zera. Oba można dobrać jako dodatek.",
   },
   {
@@ -131,7 +131,7 @@ export const corePackages: CorePackage[] = [
       "indywidualnie dobrany układ, zamiast gotowego szablonu",
       "dwie rundy poprawek",
     ],
-    texts: "Teksty piszemy my, na podstawie krótkiej ankiety o Twojej firmie.",
+    texts: "Teksty piszę ja, na podstawie krótkiej ankiety o Twojej firmie.",
     limits: "Wszystko mieści się na jednej przewijanej stronie. Osobne podstrony dla każdej usługi są dostępne od poziomu 3.",
   },
   {
@@ -155,8 +155,8 @@ export const corePackages: CorePackage[] = [
       "statystyki odwiedzin",
       "treści i dane strony przygotowane tak, aby Google oraz asystenci AI łatwo rozumieli, czym się zajmujesz i gdzie działasz",
     ],
-    texts: "Teksty przygotowujemy po rozmowie trwającej 15–20 minut albo po wypełnieniu formularza, jeśli wolisz pisemnie.",
-    limits: "Panel do samodzielnej edycji, sklep i integracje z innymi systemami wyceniamy osobno.",
+    texts: "Teksty przygotowuję po rozmowie trwającej 15–20 minut albo po wypełnieniu formularza, jeśli wolisz pisemnie.",
+    limits: "Panel do samodzielnej edycji, sklep i integracje z innymi systemami wyceniam osobno.",
   },
   {
     level: "POZIOM 4 Z 4",
@@ -176,8 +176,8 @@ export const corePackages: CorePackage[] = [
       "dział porad lub aktualności, gotowy na kolejne wpisy",
       "osobne formularze dla różnych usług",
     ],
-    texts: "Teksty przygotowujemy według wcześniej zaakceptowanego planu strony.",
-    limits: "Panel do samodzielnej edycji, integracje oraz zaawansowane funkcje wyceniamy osobno.",
+    texts: "Teksty przygotowuję według wcześniej zaakceptowanego planu strony.",
+    limits: "Panel do samodzielnej edycji, integracje oraz zaawansowane funkcje wyceniam osobno.",
   },
 ];
 
@@ -185,11 +185,11 @@ export const packageStandards = [
   ["Wygląd", "Projekt dopasowany do firmy i branży. Wizytówka korzysta ze sprawdzonego układu, pozostałe poziomy mają układ dobierany indywidualnie."],
   ["Urządzenia", "Wersja na telefon, tablet i komputer w każdym pakiecie."],
   ["Podstawy SEO", "Tytuły stron, opisy, nagłówki, czytelne adresy, mapa witryny i ustawienia indeksowania, odpowiednio do zakresu."],
-  ["Hosting", "Na start bez opłat miesięcznych, na naszej infrastrukturze, wraz z certyfikatem SSL."],
+  ["Hosting", "Na start bez opłat miesięcznych, na mojej infrastrukturze, wraz z certyfikatem SSL."],
   ["Domena", "Rejestrowana na Ciebie, Ty jesteś jej właścicielem. Koszt domeny pokrywasz według cennika rejestratora."],
   ["Publikacja", "Podłączenie uzgodnionej domeny, uruchomienie HTTPS i testy działania przed startem."],
   ["Poprawki", "Jedna runda w Wizytówce, dwie rundy w pozostałych pakietach."],
-  ["Po publikacji", "30 dni drobnych poprawek oraz 3 miesiące bezpłatnego usuwania błędów w naszym wykonaniu."],
+  ["Po publikacji", "30 dni drobnych poprawek oraz 3 miesiące bezpłatnego usuwania błędów w moim wykonaniu."],
   ["Przekazanie", "Dostępy, krótka instrukcja i przeniesienie praw do projektu po zapłacie całości."],
 ] as const;
 
@@ -215,7 +215,7 @@ export const monthlyServices = [
     price: "od 499 zł",
     unit: "miesięcznie netto",
     lead: "4 wpisy w Profilu Firmy Google, jeden tekst na stronę (400–600 słów), publikacja treści i raport z komentarzem.",
-    note: "Nie gwarantujemy konkretnych pozycji w wynikach wyszukiwania, bo decyduje o nich Google.",
+    note: "Nie gwarantuję konkretnych pozycji w wynikach wyszukiwania, bo decyduje o nich Google.",
     href: "/kontakt?usluga=Lokalna%20widoczno%C5%9B%C4%87",
   },
 ];
@@ -237,17 +237,17 @@ export const socialLinks = {
 
 export const processSteps = [
   ["01", "Brief i cel", "Krótka rozmowa, najważniejszy problem i ustalenie zakresu."],
-  ["02", "Struktura i treści", "Porządkujemy ofertę oraz decydujemy, co klient ma zrobić na stronie."],
+  ["02", "Struktura i treści", "Porządkuję ofertę i wspólnie decydujemy, co klient ma zrobić na stronie."],
   ["03", "Jeden kierunek projektu", "Otrzymujesz konkretny układ strony i widok mobilny do akceptacji."],
   ["04", "Wdrożenie", "Powstaje działająca strona, formularze, kontakt i uzgodnione funkcje."],
   ["05", "Testy jakości", "Sprawdzam telefon, komputer, linki, formularze, szybkość i podstawy SEO."],
-  ["06", "Odbiór, 70% i publikacja", "Po akceptacji i rozliczeniu pozostałych 70% publikujemy stronę, przekazujemy dostępy i instrukcję. Przez 30 dni wprowadzamy drobne poprawki, a przez 3 miesiące usuwamy błędy."],
+  ["06", "Odbiór, 70% i publikacja", "Po akceptacji i rozliczeniu pozostałych 70% publikuję stronę, przekazuję dostępy i instrukcję. Przez 30 dni wprowadzam drobne poprawki, a przez 3 miesiące usuwam błędy."],
 ] as const;
 
 export type AddOn = { title: string; scope: string; price: string; text: string; featured?: boolean };
 
 export const addOns: AddOn[] = [
-  { title: "Teksty po rozmowie lub mailu", scope: "Wizytówka", price: "+249 zł", text: "Piszemy teksty na podstawie krótkiej rozmowy albo maila o Twojej firmie. W wyższych pakietach teksty są już w cenie.", featured: true },
+  { title: "Teksty po rozmowie lub mailu", scope: "Wizytówka", price: "+249 zł", text: "Piszę teksty na podstawie krótkiej rozmowy albo maila o Twojej firmie. W wyższych pakietach teksty są już w cenie.", featured: true },
   { title: "Formularz kontaktowy", scope: "Wizytówka", price: "+149 zł", text: "Formularz z powiadomieniem na e-mail. Od Strony jednostronicowej jest w cenie pakietu.", featured: true },
   { title: "Dodatkowa sekcja", scope: "Wizytówka, Jednostronicowa", price: "+149 zł", text: "Kolejna sekcja na stronie, na przykład realizacje, opinie albo pytania i odpowiedzi.", featured: true },
   { title: "Teksty pod Google i asystentów AI", scope: "Wizytówka, Jednostronicowa", price: "+290 zł", text: "Treści, nagłówki i dane strony ułożone tak, aby Google i asystenci AI łatwo rozumieli, czym się zajmujesz i gdzie działasz. W Stronie firmowej i rozbudowanej jest w cenie.", featured: true },
@@ -257,11 +257,11 @@ export const addOns: AddOn[] = [
   { title: "Założenie lub uporządkowanie Profilu Firmy Google", scope: "Wszystkie pakiety", price: "od 390 zł", text: "Weryfikacja, kategorie, opis, usługi i zdjęcia. Wykonywane jednorazowo, niezależnie od pakietu." },
   { title: "Panel do samodzielnej edycji", scope: "Firmowa, Rozbudowana", price: "od 990 zł", text: "Możesz sam zmieniać teksty, zdjęcia i ofertę bez udziału wykonawcy. Zakres zależy od liczby edytowanych elementów." },
   { title: "Wersja w innym języku", scope: "Wszystkie pakiety", price: "od 30% ceny pakietu", text: "Pełna wersja strony w drugim języku wraz z przełącznikiem." },
-  { title: "Realizacja ekspresowa", scope: "Wszystkie pakiety", price: "+25%", text: "Skrócony termin wykonania, jeśli kalendarz na to pozwala. Potwierdzamy go przed startem." },
+  { title: "Realizacja ekspresowa", scope: "Wszystkie pakiety", price: "+25%", text: "Skrócony termin wykonania, jeśli kalendarz na to pozwala. Potwierdzam go przed startem." },
   { title: "Przypomnienia SMS", scope: "Wszystkie pakiety", price: "od 690 zł + koszt SMS", text: "Konfiguracja przypomnień o terminie oraz szablonu wiadomości. Koszt wiadomości rozlicza bramka SMS." },
   { title: "Kopia zapasowa na dysku klienta", scope: "Wszystkie pakiety", price: "od 990 zł + 49 zł/mies.", text: "Automatyczna kopia danych na Twoim dysku Google lub w innym uzgodnionym magazynie, wraz z kontrolą działania." },
   { title: "Asystent odpowiadający na pytania", scope: "Wszystkie pakiety", price: "od 2 500 zł + od 199 zł/mies.", text: "Odpowiedzi z zatwierdzonej bazy wiedzy i przekazanie kontaktu człowiekowi. Miesięczna część obejmuje obsługę techniczną." },
   { title: "Mini sklep (3–10 produktów)", scope: "Osobny projekt", price: "3 499–5 499 zł", text: "Koszyk, jeden operator płatności i proste formy dostawy. Sprzedawcą pozostaje firma klienta." },
   { title: "Mały CRM", scope: "Osobny projekt", price: "od 4 900 zł", text: "Klienci, zapytania, statusy, terminy, eksport danych i wersja na telefon." },
-  { title: "Materiały do druku (DTP)", scope: "Osobna usługa", price: "od 79 zł", text: "Wizytówki, ulotki i pliki do druku. Druk jest rozliczany osobno." },
+  { title: "Materiały do druku (DTP)", scope: "Osobna usługa", price: "od 79 zł", text: "Wizytówki, ulotki i pliki pod każdą drukarnię. Druk zamawiasz osobno w drukarni." },
 ];

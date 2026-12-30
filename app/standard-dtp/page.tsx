@@ -42,17 +42,17 @@ export default function DtpStandardPage() {
     <QaLocalNav active="/standard-dtp" />
 
     <section className="section shell qa-section" id="dokumenty">
-      <div className="section-head"><div><span className="section-no">DOKUMENTACJA / DRUK I STRONY WWW</span><h2>Pobierz standard do wykorzystania przy zleceniu.</h2></div><p>Materiały pozwalają ustalić, co będzie sprawdzane i w jaki sposób dokumentujemy wyniki. PDF-y są bezpłatne i dostępne bez formularza.</p></div>
+      <div className="section-head"><div><span className="section-no">DOKUMENTACJA / DRUK I STRONY WWW</span><h2>Pobierz standard do wykorzystania przy zleceniu.</h2></div><p>Materiały pozwalają ustalić, co będzie sprawdzane i w jaki sposób dokumentuję wyniki. PDF-y są bezpłatne i dostępne bez formularza.</p></div>
       <QaDocumentCards />
     </section>
 
     <section className="section shell qa-section" id="lista">
-      <div className="section-head"><div><span className="section-no">PREPRESS / 12 OBSZARÓW</span><h2>Co dokładnie sprawdzamy przed produkcją?</h2></div><p>Dobór kryteriów zależy od podłoża, technologii, uszlachetnień, sposobu introligatorni i zaakceptowanej specyfikacji drukarni.</p></div>
+      <div className="section-head"><div><span className="section-no">PREPRESS / 12 OBSZARÓW</span><h2>Co dokładnie sprawdzam przed produkcją?</h2></div><p>Dobór kryteriów zależy od podłoża, technologii, uszlachetnień, sposobu introligatorni i zaakceptowanej specyfikacji drukarni.</p></div>
       <div className="qa-cards qa-cards--three">{checks.map(item => <article className="qa-card" key={item.n}><span className="qa-kicker">KONTROLA / {item.n}</span><h3>{item.title}</h3><ul>{item.items.map(text => <li key={text}>{text}</li>)}</ul></article>)}</div>
     </section>
 
     <section className="section shell qa-section" id="odbior">
-      <div className="section-head"><div><span className="section-no">ODSTĘPSTWA / WYNIK KONTROLI</span><h2>Co robimy, gdy znajdziemy błąd?</h2></div><p>Znaleziony błąd trzeba poprawić, a plik sprawdzić ponownie. Zapisuję wynik dla konkretnej wersji, żeby było jasne, co zostało zatwierdzone.</p></div>
+      <div className="section-head"><div><span className="section-no">ODSTĘPSTWA / WYNIK KONTROLI</span><h2>Co robię, gdy znajdę błąd?</h2></div><p>Znaleziony błąd trzeba poprawić, a plik sprawdzić ponownie. Zapisuję wynik dla konkretnej wersji, żeby było jasne, co zostało zatwierdzone.</p></div>
       <div className="qa-statuses">
         <div><strong>PASS</strong><p>Przeprowadzono test, wynik spełnia kryterium i został udokumentowany.</p></div>
         <div><strong>REWORK</strong><p>Plik wymaga korekty oraz ponownego sprawdzenia.</p></div>
@@ -62,17 +62,17 @@ export default function DtpStandardPage() {
     </section>
 
     <section className="section shell qa-section" id="normy-iso">
-      <div className="section-head"><div><span className="section-no">NORMY I TECHNOLOGIE DRUKU</span><h2>Punkty odniesienia ISO w prepress.</h2></div><p>Normy nie zastępują specyfikacji zakładu produkcyjnego. Wybieramy te, które rzeczywiście dotyczą danego materiału i procesu.</p></div>
+      <div className="section-head"><div><span className="section-no">NORMY I TECHNOLOGIE DRUKU</span><h2>Punkty odniesienia ISO w prepress.</h2></div><p>Normy nie zastępują specyfikacji zakładu produkcyjnego. Wybieram te, które rzeczywiście dotyczą danego materiału i procesu.</p></div>
       <div className="qa-cards">
         <article className="qa-card"><span className="qa-kicker">PDF/X</span><h3>ISO 15930-7</h3><p>Zasady przekazywania danych w formatach PDF/X-4 i PDF/X-4p.</p></article>
         <article className="qa-card"><span className="qa-kicker">OFFSET / PROOF</span><h3>ISO 12647-2 i 12647-7</h3><p>Parametry procesów drukarskich i określone wymagania dla cyfrowych proofów.</p></article>
         <article className="qa-card"><span className="qa-kicker">BARWA / WARUNKI OCENY</span><h3>ISO 13655 oraz ISO 3664</h3><p>Pomiary barwy i warunki wizualnej oceny odbitek w przewidzianych zastosowaniach.</p></article>
         <article className="qa-card"><span className="qa-kicker">OPAKOWANIA / ETYKIETY</span><h3>ISO 19593-1</h3><p>Struktura danych technologicznych PDF, np. dla wykrojników, bieli i lakierów.</p></article>
       </div>
-      <div className="qa-standards-note"><strong>Bez mylenia pojęć:</strong> powyższe normy są technicznymi punktami odniesienia dla naszych procedur. Zielona Marka nie deklaruje certyfikacji ISO, akredytacji ani sprawdzenia każdej realizacji według wszystkich przywołanych standardów.</div>
-      <div className="qa-link-stack"><Link href="/standardy-jakosci#iso">Jak opisujemy korzystanie z norm ISO ↗</Link><Link href="/standard-jakosci">Zasady sprawdzania stron i CRM ↗</Link></div>
+      <div className="qa-standards-note"><strong>Bez mylenia pojęć:</strong> powyższe normy są technicznymi punktami odniesienia dla moich procedur. Zielona Marka nie deklaruje certyfikacji ISO, akredytacji ani sprawdzenia każdej realizacji według wszystkich przywołanych standardów.</div>
+      <div className="qa-link-stack"><Link href="/standardy-jakosci#iso">Jak opisuję korzystanie z norm ISO ↗</Link><Link href="/standard-jakosci">Zasady sprawdzania stron i CRM ↗</Link></div>
     </section>
 
-    <section className="section shell qa-section"><div className="qa-ending"><span className="section-no">DTP / WYDAJEMY PLIK PO KONTROLI</span><h2>Masz projekt do sprawdzenia przed drukiem?</h2><p>Przygotujemy zakres kontroli i plik produkcyjny według specyfikacji Twojej drukarni.</p><div className="hero-actions"><Link className="button" href="/kontakt?pakiet=DTP%20i%20przygotowanie%20do%20druku">Zapytaj o kontrolę DTP <span aria-hidden="true">↗</span></Link><Link className="text-link" href="/dtp">Zobacz ofertę DTP <span aria-hidden="true">↗</span></Link></div></div></section>
+    <section className="section shell qa-section"><div className="qa-ending"><span className="section-no">DTP / WYDAJĘ PLIK PO KONTROLI</span><h2>Masz projekt do sprawdzenia przed drukiem?</h2><p>Przygotuję zakres kontroli i plik produkcyjny według specyfikacji Twojej drukarni.</p><div className="hero-actions"><Link className="button" href="/kontakt?pakiet=DTP%20i%20przygotowanie%20do%20druku">Zapytaj o kontrolę DTP <span aria-hidden="true">↗</span></Link><Link className="text-link" href="/dtp">Zobacz ofertę DTP <span aria-hidden="true">↗</span></Link></div></div></section>
   </main><QuickWhatsApp /><SiteFooter /></>;
 }

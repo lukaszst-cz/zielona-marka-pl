@@ -24,7 +24,7 @@ const slides = [
     name: "Mapa Szans",
     title: "Od pierwszego wejścia",
     accent: "do dobrej rozmowy.",
-    description: "Bezpłatna Mapa Szans. przyjrzymy się drodze klienta od oferty, przez formularz, aż po odpowiedź na wiadomość. Otrzymasz czytelny plan pierwszych usprawnień.",
+    description: "Bezpłatna Mapa Szans. Przyjrzę się drodze klienta od oferty, przez formularz, aż po odpowiedź na wiadomość. Otrzymasz czytelny plan pierwszych usprawnień.",
     action: "Odbierz bezpłatną Mapę Szans",
     href: "/kontakt",
     benefits: "Strona · Zapytanie · Kolejny krok",

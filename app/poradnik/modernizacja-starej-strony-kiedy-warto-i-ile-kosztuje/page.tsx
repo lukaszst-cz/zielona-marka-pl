@@ -32,7 +32,7 @@ const criteria = [
   ],
   [
     "Jak nie stracić dotychczasowej pozycji w Google",
-    "Zawsze zachowujemy tę samą domenę, przenosimy najważniejsze adresy podstron albo ustawiamy czyste przekierowania 301 oraz zachowujemy tytuły i treści, na które strona już się wyświetla.",
+    "Zawsze zachowuję tę samą domenę, przenoszę najważniejsze adresy podstron albo ustawiam czyste przekierowania 301 oraz zachowuję tytuły i treści, na które strona już się wyświetla.",
   ],
   [
     "Co daje największy skok zapytań po modernizacji",
@@ -47,11 +47,11 @@ const criteria = [
 const faq = [
   [
     "Czy podczas modernizacji moja stara strona przestanie działać?",
-    "Nie. Nową lub odświeżoną wersję przygotowujemy na osobnym adresie testowym. Dopiero po Twojej pełnej akceptacji przełączamy domenę, dzięki czemu strona i poczta działają bez przerwy.",
+    "Nie. Nową lub odświeżoną wersję przygotowuję na osobnym adresie testowym. Dopiero po Twojej pełnej akceptacji przełączam domenę, dzięki czemu strona i poczta działają bez przerwy.",
   ],
   [
     "Czy przy modernizacji stracę firmowe adresy e-mail?",
-    "Nie. Konfiguracja rekordów pocztowych (MX, SPF, DMARC) pozostaje nienaruszona, a dodatkowo sprawdzamy jej poprawność automatycznym monitoringiem poczty.",
+    "Nie. Konfiguracja rekordów pocztowych (MX, SPF, DMARC) pozostaje nienaruszona, a dodatkowo sprawdzam jej poprawność automatycznym monitoringiem poczty.",
   ],
   [
     "Jak sprawdzić przed podjęciem decyzji, co dokładnie wymaga poprawy?",
@@ -133,7 +133,7 @@ export default function ModernizationGuidePage() {
               <h2>Zanim zdecydujesz, sprawdź twarde liczby.</h2>
             </div>
             <p>
-              W naszym zestawieniu <Link href="/raport-kondycji-stron">raport kondycji stron małych firm w Polsce</Link> widać, że ponad połowa starszych witryn traci klientów nie przez sam wygląd, ale przez wolne działanie na telefonie, braki SEO oraz brak przygotowania pod wyszukiwarki AI (więcej w poradniku{" "}
+              W moim zestawieniu <Link href="/raport-kondycji-stron">raport kondycji stron małych firm w Polsce</Link> widać, że ponad połowa starszych witryn traci klientów nie przez sam wygląd, ale przez wolne działanie na telefonie, braki SEO oraz brak przygotowania pod wyszukiwarki AI (więcej w poradniku{" "}
               <Link href="/poradnik/jak-pojawic-sie-w-chatgpt-i-ai-google">jak pojawić się w ChatGPT i Google AI</Link>).
             </p>
           </section>
@@ -145,7 +145,7 @@ export default function ModernizationGuidePage() {
                   <span className="section-no">5 KRYTERIÓW DECYZJI</span>
                   <h2>Jak podjąć rozsądną decyzję bez przepłacania.</h2>
                 </div>
-                <p>Każdą modernizację w Zielona Marka planujemy tak, aby zachować domenę, pocztę i historię w Google.</p>
+                <p>Każdą modernizację planuję tak, aby zachować domenę, pocztę i historię w Google.</p>
               </div>
               <ol>
                 {criteria.map(([title, text], index) => (

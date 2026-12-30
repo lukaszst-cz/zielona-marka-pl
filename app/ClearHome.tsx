@@ -14,11 +14,11 @@ const facts = [
   ["0 zł", "za podgląd pierwszego ekranu"],
   ["od 899 zł netto", "za stronę wizytówkę"],
   ["2 do 4 dni", "robocze na wizytówkę od przekazania materiałów"],
-  ["1 kontakt", "od pierwszej rozmowy do publikacji"],
+  ["30 dni", "drobnych poprawek po publikacji, bez dopłat"],
 ] as const;
 
 const benefits = [
-  ["Cała oferta w jednym miejscu", "Każda usługa ma swój opis i zdjęcia, a jeśli chcesz, także cenę. Układamy to tak, żeby najważniejsze było na początku."],
+  ["Cała oferta w jednym miejscu", "Każda usługa ma swój opis i zdjęcia, a jeśli chcesz, także cenę. Najważniejsze jest na początku, reszta zawsze pod ręką."],
   ["Twoja praca z bliska", "Pokazujesz realizacje, sposób pracy i to, czym się wyróżniasz. Klient wie, czego się spodziewać."],
   ["Jeden link do wszystkiego", "Podajesz go w wizytówce Google, na Facebooku, Instagramie, w wiadomości i na samochodzie."],
   ["Prosta droga do kontaktu", "Klient czyta, ogląda i od razu dzwoni albo pisze. Telefon jest zawsze pod ręką."],
@@ -26,45 +26,52 @@ const benefits = [
 
 const reasons = [
   ["Efekt zobaczysz, zanim zapłacisz", "Pierwszy ekran projektuję za darmo, na podstawie Twojej oferty. Nie podoba Ci się? Nie płacisz ani złotówki."],
-  ["Cenę znasz, zanim zacznę", "Zakres, koszt i termin ustalamy przed startem. Nic nie trafia do internetu bez Twojej zgody."],
-  ["Hosting na start bez opłat", "Nie obiecuję, że na zawsze. Jeśli to się zmieni, uprzedzę Cię 30 dni wcześniej i bezpłatnie przeniosę stronę tam, gdzie wskażesz."],
+  ["Nic bez Twojej zgody", "Zakres i termin ustalamy przed startem, a strona trafia do internetu dopiero, gdy ją zaakceptujesz."],
+  ["Hosting na start bez opłat", "Na start nie płacisz za hosting. Gdyby to się zmieniło, uprzedzę Cię 30 dni wcześniej i bezpłatnie przeniosę stronę tam, gdzie wskażesz."],
   ["Masz mnie, nie infolinię", "Rozmawiasz z osobą, która odpowiada za Twoją stronę. Odpowiadam najpóźniej następnego dnia roboczego."],
 ] as const;
 
 const services = [
-  ["Pierwsza strona", "Zbieramy Twoją ofertę w jednym miejscu: usługi, zdjęcia, telefon i dojazd. Ty mówisz, co jest ważne, ja układam to na stronie.", "Zobacz pakiety", "/oferta#pakiety"],
+  ["Pierwsza strona", "Zbieram Twoją ofertę w jednym miejscu: usługi, zdjęcia, telefon i dojazd. Ty mówisz, co jest ważne, ja układam to na stronie.", "Zobacz pakiety", "/oferta#pakiety"],
   ["Nowe życie obecnej strony", "Odświeżam wygląd, porządkuję ofertę i ułatwiam kontakt. Adres strony i wszystko, co działa, zostaje.", "Zobacz, jak to wygląda", "/modernizacja-strony"],
-  ["Materiały do druku", "Wizytówki, ulotki i gazetki w tym samym stylu co strona. Dostajesz pliki gotowe do drukarni.", "Zobacz zakres i ceny", "/dtp"],
+  ["Materiały do druku", "Wizytówki, ulotki i gazetki w stylu Twojej strony. Sam nie drukuję, ale przygotuję pliki pod każdą drukarnię i mogę jakąś polecić.", "Zobacz zakres i ceny", "/dtp"],
 ] as const;
 
 const projects = [
+  { title: "SOLIDOM", branch: "Firma budowlana", text: "Czytelna oferta i galeria realizacji.", image: "solidom-ekran", width: 1600, height: 1200, href: "/portfolio/solidom" },
   { title: "UVSET 360°", branch: "Drukarnia", text: "Porównanie technologii, galeria druku i kalkulator dla firm.", image: "uvset-360-ekran", width: 1200, height: 750, href: "/portfolio/uvset-360" },
   { title: "KORDON Barber Studio", branch: "Barber", text: "Usługi z cennikiem, kosmetyki i pokazowa rezerwacja wizyty.", image: "kordon-barber-studio-ekran", width: 1374, height: 773, href: "/portfolio/kordon-barber-studio" },
-  { title: "SOLIDOM", branch: "Firma budowlana", text: "Czytelna oferta i galeria realizacji.", image: "solidom-ekran", width: 1600, height: 1200, href: "/portfolio/solidom" },
   { title: "NAVORO HURT", branch: "Hurtownia", text: "Katalog produktów, gazetka i lista do wyceny.", image: "navoro-hurt-ekran", width: 1600, height: 1200, href: "/portfolio/navoro-hurt" },
   { title: "Black Harbor", branch: "Detailing i auta", text: "Duże zdjęcia i pakiety usług.", image: "black-harbor-ekran", width: 1600, height: 1200, href: "/portfolio/black-harbor" },
   { title: "ELTRAVIA", branch: "Elektryk", text: "Zakres usług i narzędzia dla wykonawców.", image: "eltravia", width: 1600, height: 1200, href: "/portfolio/eltravia" },
 ] as const;
 
 const steps = [
-  ["Opowiadasz o ofercie", "Co robisz, dla kogo i z czego jesteś dumny. Wystarczy kilka zdań albo krótka rozmowa."],
+  ["Opowiadasz o ofercie", "Co robisz, dla kogo i co wychodzi Ci najlepiej. Wystarczy kilka zdań albo krótka rozmowa."],
   ["Dostajesz makietę", "Widzisz, jak może wyglądać pierwszy ekran Twojej strony."],
-  ["Ustalamy zakres i cenę", "Decydujesz, czy robimy dalej i w którym pakiecie."],
+  ["Ustalamy zakres i cenę", "Ty decydujesz, czy idziemy dalej i w którym pakiecie."],
   ["Akceptujesz i publikuję", "Sprawdzasz gotową stronę, a ja uruchamiam ją pod Twoim adresem."],
 ] as const;
 
 const included = [
   ["Każdy ekran", "Strona działa na telefonie, tablecie i komputerze."],
-  ["Hosting i SSL na start", "Bez miesięcznych opłat, z 30-dniowym uprzedzeniem, gdyby to się zmieniło."],
+  ["Hosting i SSL na start", "W cenie pakietu, bez miesięcznych opłat."],
   ["Domena na Ciebie", "Jesteś jej właścicielem i opłacasz ją u rejestratora."],
   ["Ustawienia pod Google", "Tytuł, opis, nagłówki i mapa witryny."],
-  ["30 dni poprawek", "Drobne zmiany po publikacji robię bez dopłat."],
-  ["Błędy naprawiam za darmo", "Przez 3 miesiące od publikacji, jeśli wynikły z naszej pracy."],
+  ["30 dni poprawek", "Drobne zmiany po publikacji, łącznie do godziny pracy."],
+  ["Błędy naprawiam za darmo", "Przez 3 miesiące od publikacji, jeśli wynikły z mojej pracy."],
+] as const;
+
+const aftercare = [
+  ["Pilnuję, czy strona działa", "Dostępność kontroluję automatycznie co minutę, a formularz kilka razy na dobę. Gdy coś przestanie działać, dowiesz się ode mnie."],
+  ["Raport co miesiąc", "Dostajesz link, pod którym widzisz dostępność i szybkość strony, wykonane prace i to, co warto poprawić."],
+  ["Od 79 zł netto miesięcznie", "Opieka jest dobrowolna. Możesz zacząć w dowolnym momencie i zrezygnować z końcem miesiąca."],
+  ["Zmiany bez abonamentu", "Nowe zdjęcie, cena albo tekst? Zlecasz je osobno, 150 zł netto za godzinę pracy."],
 ] as const;
 
 const packages = [
   ["Wizytówka", "Jedna strona, 3 sekcje: oferta, o firmie i kontakt. Teksty i zdjęcia dostarczasz Ty.", "899 zł", "2 do 4 dni robocze od przekazania materiałów", "Wizytówka"],
-  ["Strona jednostronicowa", "6 lub 7 sekcji z formularzem i WhatsAppem. Teksty piszemy na podstawie ankiety.", "1 449 zł", "7 do 14 dni roboczych", "Strona jednostronicowa"],
+  ["Strona jednostronicowa", "6 lub 7 sekcji z formularzem i WhatsAppem. Teksty piszę na podstawie ankiety.", "1 449 zł", "7 do 14 dni roboczych", "Strona jednostronicowa"],
   ["Strona firmowa", "Do 6 podstron, osobny opis każdej usługi i galeria realizacji.", "2 999 zł", "10 do 14 dni roboczych", "Strona firmowa"],
   ["Strona rozbudowana", "Do 12 podstron, także dla miast i dzielnic, w których działasz.", "4 499 zł", "3 do 4 tygodnie", "Strona rozbudowana"],
 ] as const;
@@ -107,7 +114,7 @@ export function ClearHome() {
       </section>
 
       <section className="zc-section zc-wrap" id="jak-to-dziala" aria-labelledby="kroki-title">
-        <p className="zc-kicker">Jak pracujemy</p>
+        <p className="zc-kicker">Krok po kroku</p>
         <h2 id="kroki-title">Od pierwszej wiadomości <em>do gotowej strony</em></h2>
         <ol className="zc-steps">{steps.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
       </section>
@@ -132,13 +139,20 @@ export function ClearHome() {
         </div>
       </section>
 
+      <section className="zc-section zc-wrap" id="po-publikacji" aria-labelledby="po-publikacji-title">
+        <p className="zc-kicker">Po publikacji</p>
+        <h2 id="po-publikacji-title">Wiesz, co dzieje się <em>z&nbsp;Twoją stroną</em></h2>
+        <div className="zc-reasons">{aftercare.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
+        <Link className="zc-link" href="/opieka-nad-strona#przykladowy-raport">Zobacz przykładowy raport <Arrow /></Link>
+      </section>
+
       <section className="zc-section zc-wrap" id="o-mnie" aria-labelledby="o-mnie-title">
         <div className="zc-about">
           <figure><StaticImage src="/lukasz-zielona-marka-o-mnie-20261230.webp" width={640} height={800} alt="Łukasz Staniewicz, Zielona Marka" /></figure>
           <div>
             <p className="zc-kicker">Kto za tym stoi</p>
             <h2 id="o-mnie-title">Cześć, jestem Łukasz. <em>To&nbsp;ja&nbsp;poprowadzę Twój&nbsp;projekt.</em></h2>
-            <p>Prowadzę w Markach studio stron internetowych Zielona Marka. Najpierw pytam, co oferujesz i komu, a potem układam to tak, żeby klient łatwo zrozumiał, dlaczego warto do Ciebie przyjść. Rozmawiasz ze mną od początku do końca. Pracuję dla firm z <Link href="/strony-internetowe-marki">Marek</Link>, <Link href="/strony-internetowe/zabki">Ząbek</Link>, <Link href="/strony-internetowe">Warszawy i okolic</Link>, a zdalnie w całej Polsce.</p>
+            <p>Prowadzę w Markach studio stron internetowych Zielona Marka. Najpierw pytam, co oferujesz i komu, a potem układam to tak, żeby klient łatwo zrozumiał, dlaczego warto do Ciebie przyjść. Pracuję dla firm z <Link href="/strony-internetowe-marki">Marek</Link>, <Link href="/strony-internetowe/zabki">Ząbek</Link>, <Link href="/strony-internetowe">Warszawy i okolic</Link>, a zdalnie w całej Polsce.</p>
             <Link className="zc-link" href="/jak-pracuje">Zobacz, jak pracuję <Arrow /></Link>
           </div>
         </div>

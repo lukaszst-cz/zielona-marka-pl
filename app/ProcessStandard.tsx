@@ -55,7 +55,7 @@ const content: Record<Variant, {
     steps: [
       ["01", "Specyfikacja drukarni", "Sprawdzam format, liczbę stron, spady, marginesy i wymagania produkcyjne."],
       ["02", "Kontrola techniczna", "Weryfikuję obrazy, fonty, kolory i ustawienia PDF w zakresie zlecenia."],
-      ["03", "Plik i akceptacja", "Przygotowuję uzgodnioną wersję, a przed wysyłką do druku potwierdzamy treść i zakres."],
+      ["03", "Plik i akceptacja", "Przygotowuję uzgodnioną wersję, a przed wysyłką do drukarni zatwierdzasz treść i zakres."],
     ],
     note: "Ostateczne parametry zależą od technologii i specyfikacji wybranej drukarni; projekt nie zastępuje proofa kolorystycznego.",
     href: "/jak-pracuje", cta: "Jak przebiega współpraca",
@@ -65,9 +65,9 @@ const content: Record<Variant, {
     title: "Najpierw proces firmy. Dopiero potem system.",
     intro: "W narzędziach wewnętrznych ważne są nie tylko ekrany, ale też porządek danych i przewidywalne działanie.",
     steps: [
-      ["01", "Mapa procesu", "Opisujemy zgłoszenia, statusy, role użytkowników i najważniejsze zadania."],
-      ["02", "Wdrożenie etapami", "Pokazuję działającą wersję i weryfikujemy ją na uzgodnionych przypadkach."],
-      ["03", "Testy i przekazanie", "Sprawdzamy dostęp, uprawnienia, przepływ informacji i obsługę błędów."],
+      ["01", "Mapa procesu", "Opisuję zgłoszenia, statusy, role użytkowników i najważniejsze zadania."],
+      ["02", "Wdrożenie etapami", "Pokazuję działającą wersję i sprawdzamy ją razem na uzgodnionych przypadkach."],
+      ["03", "Testy i przekazanie", "Sprawdzam dostęp, uprawnienia, przepływ informacji i obsługę błędów."],
     ],
     note: "Przechowywanie danych, integracje, kopie zapasowe i bezpieczeństwo są dobierane do wymagań konkretnego systemu.",
     href: "/jak-pracuje", cta: "Poznaj standard realizacji",
