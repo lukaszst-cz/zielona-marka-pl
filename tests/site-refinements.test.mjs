@@ -771,12 +771,14 @@ test("consent-gated analytics stays protected in browser QA", async () => {
   const qa = await readFile(new URL("../tests/live-browser-qa.mjs", import.meta.url), "utf8");
   assert.ok(qa.includes("analyticsRequestsWithoutConsent"));
   assert.ok(qa.includes("no analytics requests without consent"));
-  assert.ok(qa.includes("privacyProtections.blockedCloudflareAnalytics"));
+  assert.ok(qa.includes("result.cookielessBeacons"));
   const response = await fetchPage("/");
   const csp = response.headers.get("content-security-policy") || "";
   const scriptDirective = csp.split(";").find(item => item.trim().startsWith("script-src ")) || "";
   assert.ok(scriptDirective.includes("www.googletagmanager.com"));
-  assert.ok(!scriptDirective.includes("static.cloudflareinsights.com"));
+  assert.ok(scriptDirective.includes("static.cloudflareinsights.com"));
+  const policy = await (await fetchPage("/polityka-prywatnosci")).text();
+  assert.match(policy, /Cloudflare Web Analytics/);
 });
 
 test("failed client navigation has a usable recovery screen and asset health guard", async () => {

@@ -7,7 +7,7 @@ const { chromium } = await import(process.env.BROWSER_QA_PLAYWRIGHT_ENTRY || "pl
 const base = (process.env.BROWSER_QA_URL || "https://zielona-marka.pl").replace(/\/$/, "");
 const dir = "browser-qa-artifacts";
 mkdirSync(dir, { recursive: true });
-const result = { base, checkedAt: new Date().toISOString(), checks: [], screenshots: [], warnings: [], assetFailures: [], privacyProtections: { blockedCloudflareAnalytics: 0 } };
+const result = { base, checkedAt: new Date().toISOString(), checks: [], screenshots: [], warnings: [], assetFailures: [], cookielessBeacons: 0 };
 const routes = [
   ["/", "home"], ["/oferta", "offer"], ["/dtp", "dtp"],
   ["/opieka-nad-strona", "care"], ["/poradnik", "blog"],
@@ -81,16 +81,15 @@ try {
         analyticsRequestsWithoutConsent.push(address.origin + address.pathname);
       }
     });
+    page.on("requestfinished", request => {
+      if (request.url().startsWith("https://static.cloudflareinsights.com/")) result.cookielessBeacons += 1;
+    });
     page.on("pageerror", error => {
       if (result.warnings.length < 50) result.warnings.push({ viewport: size.name, javascript: String(error.message).slice(0, 320) });
     });
     page.on("console", msg => {
       if (msg.type() !== "error") return;
       const message = msg.text();
-      if (message.includes("Refused to load the script") && message.includes("static.cloudflareinsights.com/beacon.min.js") && message.includes("Content Security Policy")) {
-        result.privacyProtections.blockedCloudflareAnalytics += 1;
-        return;
-      }
       if (result.warnings.length < 50) result.warnings.push({ viewport: size.name, consoleError: message.slice(0, 320) });
     });
     for (const [route, key] of routes) {
@@ -797,7 +796,7 @@ try {
   writeFileSync(dir + "/report.json", JSON.stringify(result, null, 2));
 }
 const failed = result.checks.filter(item => item.status === "fail");
-process.stdout.write("Browser QA: " + (result.checks.length - failed.length) + "/" + result.checks.length + " checks passed; " + result.warnings.length + " unexpected warnings; " + result.assetFailures.length + " failed first-party assets; " + result.privacyProtections.blockedCloudflareAnalytics + " privacy beacons blocked by CSP.\n");
+process.stdout.write("Browser QA: " + (result.checks.length - failed.length) + "/" + result.checks.length + " checks passed; " + result.warnings.length + " unexpected warnings; " + result.assetFailures.length + " failed first-party assets; " + result.cookielessBeacons + " cookieless analytics beacons loaded.\n");
 if (result.assetFailures.length) {
   process.stdout.write("Failed first-party assets: " + JSON.stringify(result.assetFailures.slice(0, 15)) + "\n");
 }

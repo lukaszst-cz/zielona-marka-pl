@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function Privacy() {
   return (
     <><SiteHeader /><main className="zm-public legal shell">
-      <span className="section-no">INFORMACJE PRAWNE · AKTUALIZACJA 29.10.2026</span>
+      <span className="section-no">INFORMACJE PRAWNE · AKTUALIZACJA 30.12.2026</span>
       <h1>Polityka prywatności</h1>
       <p className="legal-lead">
         Krótko i konkretnie: zbieram tylko dane potrzebne do odpowiedzi na
@@ -81,6 +81,15 @@ export default function Privacy() {
           e-mail, imienia ani wiadomości. Pomiar nie służy do reklam ani
           profilowania użytkowników. Zgoda jest dobrowolna i można ją zmienić
           w każdej chwili.
+        </p>
+        <p>
+          Niezależnie od tej zgody strona korzysta z Cloudflare Web Analytics,
+          które pokazuje ogólne statystyki: liczbę wizyt, oglądane podstrony,
+          stronę, z której nastąpiło wejście, kraj, rodzaj przeglądarki
+          i urządzenia oraz szybkość ładowania. To narzędzie nie używa plików
+          cookie, nie zapisuje niczego w przeglądarce i nie śledzi konkretnych
+          osób. Statystyki służą mi do sprawdzania, czy strona działa i czy jest
+          przydatna.
         </p>
         <p>
           Decyzja o zgodzie na analitykę jest zapisywana lokalnie w przeglądarce.
