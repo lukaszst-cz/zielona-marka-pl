@@ -22,9 +22,9 @@ const factors = [
 ] as const;
 
 const faq = [
-  ["Czy domena i hosting są w cenie strony?", "Hosting i certyfikat SSL są w cenie pakietu, bez opłat miesięcznych. Domenę rejestrujemy na Ciebie, a jej koszt płacisz rejestratorowi według jego cennika."],
+  ["Czy domena i hosting są w cenie strony?", "Hosting na start i certyfikat SSL są w cenie pakietu, bez opłat miesięcznych. Domenę rejestrujemy na Ciebie, a jej koszt płacisz rejestratorowi według jego cennika."],
   ["Czy można zacząć od jednej strony?", "Tak. Wizytówka to jedna strona z trzema sekcjami. Strona jednostronicowa ma sześć lub siedem sekcji i formularz. Na wyższy poziom możesz przejść w każdej chwili, dopłacając różnicę."],
-  ["Ile kosztuje domena i hosting po pierwszym roku?", "Cena odnowienia domeny może być znacznie wyższa niż promocja na start, dlatego warto sprawdzić cennik rejestratora. Hosting u nas nie ma opłat miesięcznych."],
+  ["Ile kosztuje domena i hosting po pierwszym roku?", "Cena odnowienia domeny może być znacznie wyższa niż promocja na start, dlatego warto sprawdzić cennik rejestratora. Hosting u nas na start nie ma opłat miesięcznych."],
   ["Czy cena obejmuje telefon, tablet i komputer?", "Tak. Każdy wskazany wariant strony jest przygotowywany oraz sprawdzany na podstawowych szerokościach telefonu, tabletu i komputera."],
   ["Ile kosztuje późniejsza rozbudowa?", "Koszt zależy od nowego zakresu. Dodatkowa usługa, sklep, formularz, CRM albo integracja są wyceniane przed rozpoczęciem kolejnego etapu."],
   ["Czy mogę wykorzystać posiadaną domenę?", "Tak. Jeżeli firma jest właścicielem domeny i ma dostęp do jej ustawień, można ją podłączyć do nowej lub zmodernizowanej strony."],
@@ -50,7 +50,7 @@ export default function WebsiteCostGuidePage() {
       <aside className="shell zm-guide-highlights" aria-label="Najważniejsze informacje z artykułu">
         <div><span>01 / W PIGUŁCE</span><h2>Wizytówka</h2><p>Od 899 zł netto: 3 sekcje, materiały klienta, bez formularza.</p></div>
         <div><span>02 / W PIGUŁCE</span><h2>Strona jednostronicowa</h2><p>Od 1 449 zł netto: 6–7 sekcji, formularz i teksty po ankiecie.</p></div>
-        <div><span>03 / W PIGUŁCE</span><h2>Koszty dodatkowe</h2><p>Domena (płacona rejestratorowi), opieka i indywidualne funkcje są rozliczane osobno. Hosting jest w cenie.</p></div>
+        <div><span>03 / W PIGUŁCE</span><h2>Koszty dodatkowe</h2><p>Domena (płacona rejestratorowi), opieka i indywidualne funkcje są rozliczane osobno. Hosting na start jest w cenie.</p></div>
       </aside>
       <section className="section shell guide-intro"><div><span className="section-no">CENA BEZ NIEDOMÓWIEŃ</span><h2>Nie płacisz za liczbę pikseli. Płacisz za zakres pracy i odpowiedzialność.</h2></div><p>Dobra wycena obejmuje nie tylko wygląd. Trzeba ułożyć ofertę, zaprojektować drogę klienta, przygotować telefon, tablet i komputer, sprawdzić formularze, zadbać o podstawy Google, opublikować stronę i skontrolować ją przed odbiorem.</p></section>
       <section className="section guide-reasons"><div className="shell"><div className="section-head"><div><span className="section-no">CO ZMIENIA CENĘ</span><h2>Sześć elementów, które naprawdę wpływają na koszt.</h2></div><p>Dwie wyceny mogą wyglądać podobnie, dopóki nie sprawdzisz szczegółów. Zapytaj o poprawki, formularze, testy i pomoc przy publikacji; nie tylko o cenę pierwszego projektu.</p></div><ol>{factors.map(([title, text], index) => <li key={title}><b>{String(index + 1).padStart(2, "0")}</b><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol></div></section>

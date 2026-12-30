@@ -188,9 +188,13 @@ try {
           const style = (el) => el ? getComputedStyle(el).position : "missing";
           return { exists: true, assistant: style(assistant), whatsapp: style(whatsapp) };
         });
-        assert.equal(contactDockState.exists, true, route + " contact dock missing");
-        assert.notEqual(contactDockState.assistant, "fixed", route + " assistant obstructs reading");
-        assert.notEqual(contactDockState.whatsapp, "fixed", route + " WhatsApp obstructs reading");
+        if (route === "/") {
+          assert.equal(await page.locator(".zc-whatsapp-float").count(), 1, "Homepage WhatsApp button missing");
+        } else {
+          assert.equal(contactDockState.exists, true, route + " contact dock missing");
+          assert.notEqual(contactDockState.assistant, "fixed", route + " assistant obstructs reading");
+          assert.notEqual(contactDockState.whatsapp, "fixed", route + " WhatsApp obstructs reading");
+        }
         const oversizedCtas = await page.evaluate(() => [...document.querySelectorAll(".hero-actions > a")]
           .filter(link => {
             const rect = link.getBoundingClientRect();
@@ -317,62 +321,47 @@ try {
       return colors;
     });
     if (["desktop", "laptop"].includes(size.name)) {
-      await check(size.name + ": Opening to process section spacing", async () => {
+      await check(size.name + ": Opening to benefits section spacing", async () => {
         await page.goto(base + "/", { waitUntil: "domcontentloaded", timeout: 45000 });
         const gap = await page.evaluate(() => {
           const opening = document.querySelector(".zmh-opening");
-          const heading = document.querySelector(".zmh-assembly-heading");
+          const heading = document.querySelector("#dlaczego .zc-kicker");
           if (!opening || !heading) return null;
           return Math.round(heading.getBoundingClientRect().top - opening.getBoundingClientRect().bottom);
         });
-        assert.ok(Number.isFinite(gap), "Homepage opening or process heading missing");
-        assert.ok(gap >= -10 && gap <= 300, "Oversized blank seam between the opening and process section: " + gap + "px");
+        assert.ok(Number.isFinite(gap), "Homepage opening or benefits heading missing");
+        assert.ok(gap >= -10 && gap <= 300, "Oversized blank seam between the opening and benefits section: " + gap + "px");
         return { distancePx: gap };
       });
     }
     if (["desktop", "mobile", "compact"].includes(size.name)) {
-      await check(size.name + ": Restored afternoon homepage layout", async () => {
+      await check(size.name + ": Homepage sections, stream and showcase", async () => {
         const response = await page.goto(base + "/", { waitUntil: "domcontentloaded", timeout: 45000 });
         assert.ok(response?.ok(), "Home did not load");
-        await page.locator(".zmh-assembly-board .zmh-piece-web").first().waitFor({ state: "attached", timeout: 20000 });
+        await page.locator(".zc-showcase li button").first().waitFor({ state: "visible", timeout: 20000 });
         const info = await page.evaluate(() => {
-          const assembly = document.querySelector(".zmh-assembly");
-          const board = document.querySelector(".zmh-assembly-board");
-          const hero = document.querySelector(".zmh-opening");
-          const carousel = document.querySelector(".inspiration-services");
-          const social = document.querySelector(".zmh-social-panel");
-          const brief = document.querySelector(".zmh-quick-brief");
-          const cinema = document.querySelector(".zmh-cinema");
-          const contact = document.querySelector(".zmh-contact");
-          const rect = e => e?.getBoundingClientRect().width ?? 0;
+          const parts = [".zmh-opening", ".zc-facts", "#dlaczego", "#oferta", ".zc-showcase", ".zc-steps", ".zc-packages", ".zc-included", ".zc-about", ".zc-form"];
           return {
-            originalBoard: !!board?.querySelector(".zmh-piece-web .zmh-piece-concept")
-              && !!board?.querySelector(".zmh-piece-order"),
-            experimentalBoard: !!document.querySelector(".zmh-assembly-board--premium"),
-            experimentalMagazine: !!document.querySelector(".zmh-scroll-content"),
-            videoCount: document.querySelectorAll(".zmh-opening video").length,
-            lowerStreamVideos: document.querySelectorAll(".zmh-assembly video,.zm-home-offers video,.zmh-contact video").length,
-            slideCount: document.querySelectorAll(".inspiration-service-card").length,
-            chapterCount: document.querySelectorAll(".zmh-cinema-chapters > .zmh-story").length,
-            hasForm: !!document.querySelector(".zmh-quick-brief form"),
-            primaryOrder: !!(carousel && social && carousel.compareDocumentPosition(social) & Node.DOCUMENT_POSITION_FOLLOWING),
-            dimensions: [assembly, board, hero, carousel, social, brief, cinema, contact].map(rect),
+            missing: parts.filter(selector => !(document.querySelector(selector)?.getBoundingClientRect().width > 0)),
+            openingVideos: document.querySelectorAll(".zmh-opening video").length,
+            videos: document.querySelectorAll("main video").length,
+            projects: document.querySelectorAll(".zc-showcase li button").length,
+            packages: document.querySelectorAll(".zc-packages article").length,
             viewport: innerWidth,
             scrollWidth: document.documentElement.scrollWidth,
           };
         });
-        assert.equal(info.originalBoard, true, "Previous illustrated process board not restored");
-        assert.equal(info.experimentalBoard, false, "Recent premium preview still replaces the original board");
-        assert.equal(info.experimentalMagazine, false, "Experimental scroll magazine still active");
-        assert.equal(info.videoCount, 1, "Stream film must remain in opening");
-        assert.equal(info.lowerStreamVideos, 0, "Stream must not repeat below opening");
-        assert.equal(info.slideCount, 3, "Three free-offer slides must remain");
-        assert.equal(info.chapterCount, 5, "Five original story chapters must remain");
-        assert.equal(info.hasForm, true, "Contact form was removed");
-        assert.equal(info.primaryOrder, true, "Offer cards should appear before secondary social links");
-        assert.ok(info.dimensions.every(n => n > 0), "A homepage section is missing or hidden");
+        assert.deepEqual(info.missing, [], "A homepage section is missing or hidden");
+        assert.equal(info.openingVideos, 1, "Stream film must remain in opening");
+        assert.equal(info.videos, 1, "Stream must not repeat below opening");
+        assert.equal(info.projects, 6, "Six showcase projects must remain");
+        assert.equal(info.packages, 4, "Four packages must remain");
         assert.ok(info.scrollWidth <= info.viewport + 8,
           "Horizontal overflow: " + info.scrollWidth + " / " + info.viewport);
+        const barber = page.locator(".zc-showcase li button", { hasText: "Barber" });
+        await barber.click();
+        assert.equal(await barber.getAttribute("aria-pressed"), "true");
+        assert.match(await page.locator(".zc-showcase h3").innerText(), /KORDON/);
         return info;
       });
     }
@@ -545,31 +534,19 @@ try {
         return { layouts: layoutVariants.length, screenshots: layoutVariants.length };
       });
     }
-    await check(size.name + ": homepage service cards and concept links", async () => {
+    await check(size.name + ": homepage service cards and mockup links", async () => {
       const response = await page.goto(base + "/", { waitUntil: "domcontentloaded", timeout: 45000 });
       assert.ok(response?.ok());
-      const cards = page.locator(".inspiration-service-card");
-      assert.equal(await cards.count(), 3, "Missing homepage service categories");
-      for (const category of ["www", "logo", "gazetki"]) {
-        assert.ok(await cards.locator('a[href="/portfolio?kategoria=' + category + '"]').count()
-          || await page.locator('.inspiration-service-card[href="/portfolio?kategoria=' + category + '"]').count(),
-          "Missing portfolio category: " + category);
+      const services = page.locator(".zc-services a");
+      assert.equal(await services.count(), 3, "Missing homepage services");
+      for (const href of ["/oferta#pakiety", "/modernizacja-strony", "/dtp"]) {
+        assert.equal(await page.locator('.zc-services a[href="' + href + '"]').count(), 1, "Missing service link: " + href);
       }
-
-      const story = page.locator(".inspiration-story");
-      await story.waitFor({ state: "attached", timeout: 15000 });
-      assert.ok(await story.locator('a[href="/bezplatna-koncepcja-strony#zgloszenie"]').count(),
-        "Missing free concept call to action");
-      assert.ok(await story.locator('a[href="/portfolio"]').count(), "Missing portfolio link");
-
-      const audit = page.locator('.client-journey-grid a[href="/modernizacja-strony#miniaudyt"]');
-      assert.equal(await audit.count(), 1, "Mini audit entry missing from client journeys");
-      await audit.click();
-      await page.waitForURL("**/modernizacja-strony#miniaudyt");
-      assert.ok(await page.locator("section#miniaudyt form.contact-form").isVisible(),
-        "Mini audit form did not open");
-
-      return { serviceCards: 3, conceptCta: true, auditAnchor: true };
+      assert.ok(await page.locator('#przyklady a[href="/portfolio"]').count(), "Missing portfolio link");
+      await page.locator('.zmh-hero a[href="#makieta"]').click();
+      await page.waitForURL("**/#makieta");
+      assert.ok(await page.locator("#makieta form").isVisible(), "Mockup form did not open");
+      return { services: 3, mockupCta: true };
     });
     if (size.name === "desktop") {
       await check("Desktop: Oferta opens and closes with Escape", async () => {

@@ -227,7 +227,7 @@ export default function GbpTop3GuidePage() {
             {
               href: "/oferta",
               label: "Strony internetowe: cennik",
-              text: "Zobacz 4 pakiety stron WWW z powiązaniem z Profilem Firmy Google i hostingiem w cenie.",
+              text: "Zobacz 4 pakiety stron WWW z powiązaniem z Profilem Firmy Google i hostingiem na start w cenie.",
             },
             {
               href: "/poradnik/jak-pojawic-sie-w-chatgpt-i-ai-google",

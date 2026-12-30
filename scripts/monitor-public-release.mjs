@@ -20,7 +20,7 @@ export async function probeInquiryReadiness({ origin = "https://zielona-marka.pl
 /* Public contract: these HTML markers must be returned by the server.
    Client-rendered assembly parts are verified in browser QA after hydration. */
 export const releasePages = [
-  { path: "/", markers: ["inspiration-services", "inspiration-story", "zm-approved-concept-scene", "zmh-piece-concept", "zmh-contact-concepts", "Zobacz swoją firmę"] },
+  { path: "/", markers: ["zmh-opening", "zc-facts", "zc-showcase", "zc-packages", "krotki-brief", "Zamów bezpłatną makietę"] },
   { path: "/bezplatna-koncepcja-strony", markers: ["zm-concept-gallery", "okruch-before-after-1280.webp", "zmp-teaser-bottom", "zm-editorial-art", "Twoja firma.", "existing-1280.webp", "Gdzie przesłać propozycję?"] },
   { path: "/opieka-nad-strona", markers: ["care-plans", "care-plan-benefit", "care-plan-difference", "Co zyskujesz?"] },
   { path: "/strony-internetowe", markers: ["Wybierz miasto lub dzielnicę."] },
@@ -35,7 +35,7 @@ export function missingPageMarkers(html, markers) {
 export function missingUiStyles(css) {
   // Unlike general file availability checks, these tokens identify the
   // actual Oct 2026 shared layout changes in the served CSS bundle.
-  return ["--zm-ui-card", ".care-plans", ".zm-dtp-prices", ".local-related nav a", ".inspiration-services", ".inspiration-story", ".zm-generated-sample", ".zmh-contact-concepts", ".zmh-assembly-board", ".zmh-piece-concept", ".zmh-cinema", ".zmh-flow-item", ".zm-concept-lightbox", ".zv5-preview-stage", ".zm-public.zm-concept .page-hero.zm-concept-hero"].filter(
+  return ["--zm-ui-card", ".care-plans", ".zm-dtp-prices", ".local-related nav a", ".zc-facts", ".zc-showcase", ".zc-packages", ".zmh-living-forest", ".zm-generated-sample", ".zm-concept-lightbox", ".zv5-preview-stage", ".zm-public.zm-concept .page-hero.zm-concept-hero"].filter(
     (marker) => !css.includes(marker),
   );
 }

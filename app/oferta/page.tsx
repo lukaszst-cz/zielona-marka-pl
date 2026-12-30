@@ -7,7 +7,7 @@ import ProcessStandard from "../ProcessStandard";
 import "../total-cost.css";
 import "../offer-page.css";
 
-const description = "Cztery pakiety stron: Wizytówka od 899 zł, Jednostronicowa od 1 449 zł, Firmowa od 2 999 zł i Rozbudowana od 4 499 zł netto. Bez opłat za hosting.";
+const description = "Cztery pakiety stron: Wizytówka od 899 zł, Jednostronicowa od 1 449 zł, Firmowa od 2 999 zł i Rozbudowana od 4 499 zł netto. Hosting na start bez opłat.";
 
 export const metadata: Metadata = { title: "Strony internetowe: cennik i zakres pakietów", description, alternates: { canonical: "/oferta" },
   openGraph: { type: "website", url: "/oferta", title: "Strony internetowe: cennik i zakres pakietów | Zielona Marka", description, images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Zielona Marka: strony internetowe, DTP i rozwiązania dla firm" }] },
@@ -18,7 +18,7 @@ const featuredAddOns = addOns.filter((item) => item.featured);
 const faq = [
   ["Czy muszę mieć gotowe teksty?", "Nie. W Wizytówce teksty dostarczasz Ty, a my je poprawiamy. Od Strony jednostronicowej piszemy je za Ciebie, na podstawie ankiety albo rozmowy, a Ty zatwierdzasz ich prawdziwość. Teksty do Wizytówki możemy też napisać jako dodatek."],
   ["Ile kosztuje domena i czy będzie moja?", "Domena jest zawsze rejestrowana na Ciebie, więc jesteś jej właścicielem. Jej koszt płacisz rejestratorowi według jego cennika, zwykle kilkanaście do kilkudziesięciu złotych rocznie."],
-  ["Czy za hosting trzeba płacić co miesiąc?", "Nie. Strony stoją na naszej infrastrukturze i w pakiecie nie ma opłat miesięcznych za hosting ani certyfikat SSL. Szczegóły są w warunkach współpracy."],
+  ["Czy za hosting trzeba płacić co miesiąc?", "Na start nie. Strony stoją na naszej infrastrukturze i w pakiecie nie ma opłat miesięcznych za hosting ani certyfikat SSL. Jeśli warunki hostingu się zmienią, uprzedzimy Cię 30 dni wcześniej i bezpłatnie przeniesiemy stronę. Szczegóły są w warunkach współpracy."],
   ["Czy strona będzie moja?", "Tak. Po zapłacie całości przenosimy na Ciebie autorskie prawa majątkowe do projektu, kodu i tekstów. Na życzenie przekazujemy pliki strony i przenosimy ją na Twoje konto u dostawcy hostingu."],
   ["Kto wystawia fakturę?", "Faktury VAT wystawia Bizky sp. z o.o., czyli platforma, przez którą rozliczamy usługi marki Zielona Marka. To zwykła faktura VAT, którą możesz zaliczyć do kosztów firmy. Dane są w stopce i w warunkach współpracy."],
   ["Co dzieje się po publikacji?", "Przez 30 dni wprowadzamy drobne poprawki, a przez 3 miesiące bezpłatnie usuwamy błędy w naszym wykonaniu. Potem możesz zamówić opiekę od 79 zł miesięcznie albo pojedyncze zmiany."],
@@ -66,7 +66,7 @@ const spaced = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0
 
 export default function OfferPage() {
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([offerStructuredData, offerFaqStructuredData, offerBreadcrumbs]) }} /><SiteHeader /><main className="zm-public">
-    <section className="page-hero shell"><span className="eyebrow"><i />STRONY DLA FIRM Z MAREK I OKOLIC</span><h1>Wybierz poziom strony, <em>którego potrzebujesz teraz.</em></h1><p>Cztery pakiety, jasne ceny i dokładny opis tego, co dostajesz. Wszystkie kwoty są netto, a przy każdej podajemy też cenę brutto. Hosting jest w cenie, bez opłat miesięcznych.</p><div className="hero-actions"><Link className="button" href="/kontakt">Poproś o dokładną wycenę <span>↗</span></Link><Link className="text-link" href="/cennik-dodatkow">Cennik dodatków ↗</Link><Link className="text-link" href="/portfolio?kategoria=www">Zobacz portfolio stron ↗</Link></div></section>
+    <section className="page-hero shell"><span className="eyebrow"><i />STRONY DLA FIRM Z MAREK I OKOLIC</span><h1>Wybierz poziom strony, <em>którego potrzebujesz teraz.</em></h1><p>Cztery pakiety, jasne ceny i dokładny opis tego, co dostajesz. Wszystkie kwoty są netto, a przy każdej podajemy też cenę brutto. Hosting na start jest w cenie, bez opłat miesięcznych.</p><div className="hero-actions"><Link className="button" href="/kontakt">Poproś o dokładną wycenę <span>↗</span></Link><Link className="text-link" href="/cennik-dodatkow">Cennik dodatków ↗</Link><Link className="text-link" href="/portfolio?kategoria=www">Zobacz portfolio stron ↗</Link></div></section>
 
     <section className="section shell" id="pakiety" aria-labelledby="levels-title"><div className="zm-levels-intro"><span className="section-no">CZTERY POZIOMY</span><h2 id="levels-title">Strona rośnie razem z firmą.</h2><p>Wybierasz poziom, którego potrzebujesz teraz, a na wyższy przechodzisz w każdej chwili, dopłacając różnicę. Każdy kolejny pakiet zawiera wszystko z poprzedniego.</p></div>
       <div className="zm-levels">{corePackages.map((item, index) => <article id={item.slug} key={item.slug} className={"zm-level" + (index === 2 ? " is-featured" : "")}>

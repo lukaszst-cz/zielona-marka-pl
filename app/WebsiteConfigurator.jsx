@@ -231,7 +231,7 @@ export default function WebsiteConfigurator() {
             {careOptions.map((x) => <option key={x.id} value={x.id}>{x.amount ? x.label + ", od " + pln(x.amount) + " netto/mies." : x.label}</option>)}
           </select>
         </label>
-        <p className="zm-creator-note">Hosting i certyfikat SSL są w cenie pakietu, bez opłat miesięcznych. Domena jest rejestrowana na Ciebie, a jej koszt płacisz rejestratorowi. Opieka obejmuje monitoring, a zmiany wyceniamy osobno.</p>
+        <p className="zm-creator-note">Hosting na start i certyfikat SSL są w cenie pakietu, bez opłat miesięcznych. Domena jest rejestrowana na Ciebie, a jej koszt płacisz rejestratorowi. Opieka obejmuje monitoring, a zmiany wyceniamy osobno.</p>
       </div>
       <aside className="zm-creator-quote" aria-live="polite" aria-label="Orientacyjna wycena projektu i utrzymania">
         <span className="section-no">TWÓJ BUDŻET / NA BIEŻĄCO</span>

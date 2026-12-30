@@ -74,7 +74,7 @@ export default function TotalCostCalculator() {
         <select id="zm-cost-site" value={pack} onChange={(event) => setPack(event.target.value as PackageId)}>
           {packages.map((item) => <option value={item.id} key={item.id}>{item.name}: od {pln(item.price)} netto</option>)}
         </select>
-        <small>Hosting i certyfikat SSL są w cenie pakietu. Domena jest rejestrowana na Ciebie, a jej koszt płacisz rejestratorowi.</small>
+        <small>Hosting na start i certyfikat SSL są w cenie pakietu. Domena jest rejestrowana na Ciebie, a jej koszt płacisz rejestratorowi.</small>
       </div>
       <fieldset className="zm-cost-extras"><legend>2. Opcje po publikacji</legend>
         <label><input type="checkbox" checked={care} onChange={(e) => setCare(e.target.checked)} /> Opieka nad stroną: od 79 zł netto/mies.</label>

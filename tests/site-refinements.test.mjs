@@ -120,25 +120,19 @@ test("v1.0.1 defers non-critical home media and caches hashed assets",async()=>{
   assert.match(refinements,/\.zmh-opening::after\{content:none!important\}/, "Remove the overlay that darkened the middle of the first scene");
   assert.match(refinements,/\.zmh-assembly::before\{[^}]*background:radial-gradient\(/, "The first scrolling scene uses abstract botanical lighting");
 });
-test("homepage free offers are real slides and the stream ends with the hero",async()=>{
-  const [page,source,slides,styles]=await Promise.all([
-    (await fetchPage("/")).text(),
+test("archived free-offer slides stay real slides and the stream ends with the hero",async()=>{
+  const [source,slides,styles]=await Promise.all([
     readFile(new URL("../app/OrganicHome.tsx",import.meta.url),"utf8"),
     readFile(new URL("../app/HomeOffersCarousel.tsx",import.meta.url),"utf8"),
     readFile(new URL("../app/home-carousel.css",import.meta.url),"utf8"),
   ]);
   assert.match(source,/HomeOffersCarousel/);
   assert.doesNotMatch(source,/zmh-concept-feature/, "Legacy static concept card should no longer be rendered");
-  assert.match(page,/Zobacz swoją firmę/);
-  assert.match(page,/Chcę zobaczyć swój podgląd/);
   for(const name of ["Mini audyt","Mapa Szans","Bezpłatna koncepcja"]) assert.ok(slides.includes(name),name);
-  assert.match(page,/inspiration-service-grid/);
-  assert.match(page,/Obejrzyj pełne portfolio/);
   assert.match(slides,/aria-pressed=\{index === active\}/);
   assert.match(slides,/onTouchStart=/);
   assert.match(slides,/onTouchEnd=/);
   assert.match(slides,/Math\.abs\(deltaX\) > Math\.abs\(deltaY\) \* 1\.3/);
-  assert.match(page,/zmh-contact-preview/);
   assert.match(styles,/\.zm-home-slide\[hidden\]\{display:none!important\}/);
   assert.equal((styles.match(/stream-water-bottom\.webp/g)||[]).length,1,"The water fallback image belongs only to the opening");
   assert.match(styles,/\.zmh-assembly::before\{[^}]*background:radial-gradient/);
@@ -958,21 +952,37 @@ test("homepage restores the accepted afternoon layout without later experimental
   assert.doesNotMatch(carousel, /html body \.zm-v5 \.zmh-forest/);
 });
 
-test("restored homepage keeps basic scroll and mobile behavior", async () => {
-  const [home, story, css, html] = await Promise.all([
+test("archived homepage keeps basic scroll and mobile behavior", async () => {
+  const [home, story, css] = await Promise.all([
     readFile(new URL("../app/OrganicHome.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/HomeStoryMotion.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/home-offers-restored.css", import.meta.url), "utf8"),
-    (await fetchPage("/")).text(),
   ]);
   assert.match(home, /<HomeOffersCarousel \/>/);
   assert.match(home, /<HomeContactForm \/>/);
   assert.match(home, /<HomeStoryMotion \/>/);
-  assert.match(html, /zmh-cinema/);
-  assert.match(html, /zmh-assembly-board/);
   assert.match(story, /document\.createDocumentFragment\(\)/);
   assert.match(story, /visual\.cloneNode\(true\)/);
   assert.doesNotMatch(story, /innerHTML\s*=/);
   assert.match(css, /@media\(max-width:520px\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
+});
+
+
+test("homepage uses the shared header, one stream film and accessible motion", async () => {
+  const [html, css, showcase] = await Promise.all([
+    (await fetchPage("/")).text(),
+    readFile(new URL("../app/clear-home.css", import.meta.url), "utf8"),
+    readFile(new URL("../app/HomeShowcase.tsx", import.meta.url), "utf8"),
+  ]);
+  assert.equal((html.match(/<h1/g) || []).length, 1);
+  assert.equal((html.match(/<video/g) || []).length, 1, "The stream belongs only to the opening");
+  assert.match(html, /class="zm-header"/);
+  assert.match(html, /zc-facts/);
+  assert.match(html, /zc-showcase/);
+  assert.match(css, /prefers-reduced-motion:no-preference/);
+  assert.match(css, /@supports \(animation-timeline:view\(\)\)/);
+  assert.match(showcase, /aria-pressed=\{index === active\}/);
+  assert.match(showcase, /Zatrzymaj pokaz/);
+  assert.match(showcase, /prefers-reduced-motion: reduce/);
 });
