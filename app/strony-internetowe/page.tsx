@@ -28,9 +28,9 @@ const structuredData = [
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Strony internetowe dla firm. Marki, Ząbki i okolice",
+    name: "Strony internetowe dla firm. Marki i okolice",
     url: "https://zielona-marka.pl/strony-internetowe",
-    description: "Lokalne strony internetowe i modernizacja dla firm z Marek, Ząbek i okolic Warszawy.",
+    description: "Lokalne strony internetowe i modernizacja dla firm z Marek i okolic Warszawy.",
     mainEntity: {
       "@type": "ItemList",
       itemListElement: areas.map(([name, href], index) => ({
@@ -55,8 +55,8 @@ export default function LocalWebsitesHubPage() {
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><SiteHeader /><main className="zm-public">
     <section className="page-hero shell">
       <span className="eyebrow"><i />MARKI, ZĄBKI I OKOLICE · STRONY DLA FIRM</span>
-      <h1>Strony internetowe w Markach, Ząbkach i okolicach, <em>dopasowane do potrzeb firmy.</em></h1>
-      <p>Projektuję nowe strony i odświeżam istniejące witryny firm z Marek, Ząbek i sąsiednich miejscowości. Pomagam uporządkować ofertę, pokazać zakres usług i ułatwić klientowi pierwszy kontakt.</p>
+      <h1>Strony internetowe w Markach i okolicach, <em>dopasowane do potrzeb firmy.</em></h1>
+      <p>Projektuję nowe strony i odświeżam istniejące witryny firm z Marek i sąsiednich miejscowości. Pomagam uporządkować ofertę, pokazać zakres usług i ułatwić klientowi pierwszy kontakt.</p>
       <div className="hero-actions"><Link className="button" href="/kontakt">Porozmawiajmy o stronie <span>↗</span></Link><a className="text-link" href="#lokalizacje">Wybierz lokalizację <span>↓</span></a></div>
     </section>
 
