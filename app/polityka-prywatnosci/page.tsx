@@ -16,8 +16,8 @@ export default function Privacy() {
       <span className="section-no">INFORMACJE PRAWNE · AKTUALIZACJA 29.10.2026</span>
       <h1>Polityka prywatności</h1>
       <p className="legal-lead">
-        Krótko i konkretnie: zbieramy tylko dane potrzebne do odpowiedzi na
-        zapytanie lub realizacji projektu. Nie sprzedajemy danych i nie używamy
+        Krótko i konkretnie: zbieram tylko dane potrzebne do odpowiedzi na
+        zapytanie lub realizacji projektu. Nie sprzedaję danych i nie używam
         reklamowych plików cookie.
       </p>
       <section>
@@ -29,7 +29,7 @@ export default function Privacy() {
           {" lub zadzwoń pod "}
           <a href="tel:+48450458466">+48 450 458 466</a>.
         </p>
-        <h2>2. Jakie dane zbieramy</h2>
+        <h2>2. Jakie dane zbieram</h2>
         <p>
           Formularze mogą zawierać imię, adres e-mail oraz wiadomość. Opcjonalnie
           możesz podać także numer telefonu, nazwę firmy, adres obecnej strony,
