@@ -49,8 +49,8 @@ const projects = [
 ] as const;
 
 const offerScope = [
-  "6 lub 7 sekcji: oferta, realizacje, o firmie, opinie, kontakt",
-  "Formularz, WhatsApp i mapa dojazdu",
+  "6 lub 7 sekcji, na przykład usługi, realizacje, o firmie i kontakt",
+  "Formularz z powiadomieniem na e-mail, WhatsApp i klikalny telefon",
   "Teksty piszę ja, na podstawie krótkiej ankiety",
   "Widok na telefon, hosting i SSL na start",
 ] as const;
