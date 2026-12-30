@@ -123,7 +123,7 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
           {item.image
             ? <ZoomableProjectCover slug={item.slug} title={item.title} image={item.image} alt={item.alt} />
             : <div className="zmp-detail-placeholder"><span>Zielona Marka / portfolio</span><strong>{item.title}</strong><small>{item.industry}</small></div>}
-          <figcaption>{item.image ? `Kadr z projektu ${item.title}. Kliknij obraz, aby go powiększyć.` : "Tej pracy nie pokazujemy na zrzucie"}</figcaption>
+          <figcaption>{item.image ? `Kadr z projektu ${item.title}. Kliknij obraz, aby go powiększyć.` : "Tej pracy nie pokazuję na zrzucie"}</figcaption>
         </figure>
       </section>
       {!item.pwaUrl && <WorkbookDownloads item={item} />}
@@ -156,9 +156,9 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
       </section>}
       {item.pwaUrl && <><ProjectSuite item={item} /><WorkbookDownloads item={item} /></>}
       {item.category === "gazetki" && <section className="shell zmp-related zmx-reveal" aria-label="Cena projektu gazetki"><span className="zmp-overline">PLANUJESZ WŁASNĄ GAZETKĘ?</span><h2>Sprawdź, od czego zależy cena</h2><div><Link href="/poradnik/ile-kosztuje-projekt-gazetki"><strong>Ile kosztuje projekt gazetki</strong><span>Cena, rabaty przy cyklicznych wydaniach i przygotowanie materiałów ↗</span></Link></div></section>}
-      <section className="shell zmp-disclaimer zmx-reveal"><strong>Szczerze o tej pracy</strong><p>{caseStudy?.honest ?? "To nasz własny projekt, a nie wdrożenie zamówione przez firmę o tej nazwie. Nazwy, ceny, produkty i dostępność są wymyślone na potrzeby pokazu."}</p>{caseStudy?.variant && <p className="zmp-story-variant">{caseStudy.variant}</p>}</section>
+      <section className="shell zmp-disclaimer zmx-reveal"><strong>Szczerze o tej pracy</strong><p>{caseStudy?.honest ?? "To mój własny projekt, a nie wdrożenie zamówione przez firmę o tej nazwie. Nazwy, ceny, produkty i dostępność są wymyślone na potrzeby pokazu."}</p>{caseStudy?.variant && <p className="zmp-story-variant">{caseStudy.variant}</p>}</section>
       {other.length > 0 && <section className="shell zmp-related zmx-reveal"><span className="zmp-overline">PODOBNE PRACE</span><h2>W tej samej kategorii</h2><div>{other.map(project=><Link key={project.slug} href={`/portfolio/${project.slug}`}><strong>{project.title}</strong><span>{project.industry} ↗</span></Link>)}</div></section>}
-      <section className="shell zmp-bottom-cta zmx-reveal"><div><span className="zmp-overline">KOLEJNY PROJEKT</span><h2>Zróbmy to dla Twojej firmy.</h2><p>Twoja strona dostanie własne treści, zdjęcia i zakres. To, co widzisz obok, pokazuje kierunek i poziom wykonania.</p></div><Link href="/kontakt" className="zmp-btn zmp-btn-strong">Napisz do nas ↗</Link></section>
+      <section className="shell zmp-bottom-cta zmx-reveal"><div><span className="zmp-overline">KOLEJNY PROJEKT</span><h2>Zróbmy to dla Twojej firmy.</h2><p>Twoja strona dostanie własne treści, zdjęcia i zakres. To, co widzisz obok, pokazuje kierunek i poziom wykonania.</p></div><Link href="/kontakt" className="zmp-btn zmp-btn-strong">Napisz do mnie ↗</Link></section>
     </main>
     <QuickWhatsApp />
     <SiteFooter />

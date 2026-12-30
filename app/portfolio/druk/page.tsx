@@ -55,7 +55,7 @@ export default async function PortfolioPrintPage({ searchParams }: { searchParam
       <section className="zmp-print-end">
         <div className="zmp-print-brand"><img src="/portfolio/logo-oryginal-biale.svg" alt="" width="85" height="85" /><strong>ZIELONA<br/>MARKA</strong></div>
         <h2>Masz podobny projekt?</h2>
-        <p>Opisz swoją firmę, a przygotujemy propozycję dopasowaną do zakresu i celu.</p>
+        <p>Opisz swoją firmę, a przygotuję propozycję dopasowaną do zakresu i celu.</p>
         <a href="https://zielona-marka.pl/kontakt">zielona-marka.pl/kontakt</a>
         <a href="mailto:kontakt@zielona-marka.pl">kontakt@zielona-marka.pl</a>
         <p className="zmp-print-end-note">Materiały w dokumencie pokazują własne demonstracje i koncepcje. Nie są potwierdzeniem współpracy z firmami ani osiągniętych wyników sprzedaży.</p>

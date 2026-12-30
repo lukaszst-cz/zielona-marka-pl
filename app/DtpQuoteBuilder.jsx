@@ -77,10 +77,10 @@ export default function DtpQuoteBuilder() {
       <div className="zm-total-fields">
         <span className="section-no">KROK {step + 1} Z 4</span>
         {step === 0 && <>
-          <h3>Jaki materiał przygotowujemy?</h3>
+          <h3>Jaki materiał przygotować?</h3>
           <div className="zm-field"><label htmlFor="dtp-kind-change">Zmiana rodzaju materiału</label><select id="dtp-kind-change" value={state.kind} onChange={(event) => updateKind(event.target.value)}>
             {dtpKinds.map((kind) => <option key={kind.id} value={kind.id}>{kind.name}</option>)}
-          </select><small>Wybranie innego materiału ustawi typową liczbę stron. Dla niestandardowych układów potwierdzimy produkcję.</small></div>
+          </select><small>Wybranie innego materiału ustawi typową liczbę stron. Dla niestandardowych układów potwierdzę produkcję.</small></div>
           {select("dtp-format", "Format docelowy", "format", dtpFormats.map((item) => [item.id, item.name]))}
           <div className="zm-cost-pair">
             {numeric("dtp-pages", state.kind === "folder" ? "Panele / strony" : "Liczba stron", "pages", 64, (dtpKinds.find((item) => item.id === state.kind) ?? dtpKinds[0]).minPages, state.kind === "wizytowka")}

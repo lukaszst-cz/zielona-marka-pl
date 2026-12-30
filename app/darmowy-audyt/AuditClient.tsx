@@ -212,7 +212,7 @@ export default function AuditClient() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Zobacz nasz żywy raport na przykładzie zielona-marka.pl ↗
+                Zobacz mój żywy raport na przykładzie zielona-marka.pl ↗
               </a>
             </div>
             <p style={{ margin: 0, fontSize: "13px", opacity: 0.85 }}>
@@ -273,7 +273,7 @@ export default function AuditClient() {
               </ul>
             ) : (
               <p style={{ margin: 0 }}>
-                Podstawowe parametry techniczne wyglądają dobrze. Możemy wykonać pogłębiony audyt SEO, szybkości i konwersji.
+                Podstawowe parametry techniczne wyglądają dobrze. Mogę wykonać pogłębiony audyt SEO, szybkości i konwersji.
               </p>
             )}
           </div>

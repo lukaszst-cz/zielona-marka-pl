@@ -55,7 +55,7 @@ const faq = [
   ],
   [
     "Jak sprawdzić, czy moja obecna strona ma ukryte awarie?",
-    "Możesz uruchomić nasz bezpłatny skaner na stronie darmowego audytu. W 3 sekundy sprawdzisz dostępność, certyfikat SSL, szybkość, błędy SEO i gotowość pod RODO.",
+    "Możesz uruchomić mój bezpłatny skaner na stronie darmowego audytu. W 3 sekundy sprawdzisz dostępność, certyfikat SSL, szybkość, błędy SEO i gotowość pod RODO.",
   ],
 ] as const;
 
@@ -174,7 +174,7 @@ export default function WebsiteCareCostGuidePage() {
               <span className="section-no">POLICZ KOSZT NA 3 LATA</span>
               <h2>Nie przepłacaj za utrzymanie wolnej strony.</h2>
               <p>
-                Sprawdź nasz pełny cennik <Link href="/opieka-nad-strona">opieki nad stroną i kosztów utrzymania</Link>,
+                Sprawdź mój pełny cennik <Link href="/opieka-nad-strona">opieki nad stroną i kosztów utrzymania</Link>,
                 porównaj opcje <Link href="/modernizacja-strony">modernizacji istniejącej witryny</Link>, przetestuj
                 nowy układ w <Link href="/projektuj-strone">kreatorze ZM Studio</Link> albo zobacz{" "}
                 <Link href="/oferta#kalkulator-pelnego-kosztu">kalkulator pełnego kosztu strony</Link>.
@@ -198,7 +198,7 @@ export default function WebsiteCareCostGuidePage() {
               <span className="section-no">BEZPŁATNY AUDYT W 3 SEKUNDY</span>
               <h2>Sprawdź, w jakiej kondycji jest dziś Twoja strona.</h2>
               <p>
-                Uruchom nasz darmowy skaner i od razu zobacz wynik bezpieczeństwa, szybkości, SEO oraz gotowości pod AI
+                Uruchom mój darmowy skaner i od razu zobacz wynik bezpieczeństwa, szybkości, SEO oraz gotowości pod AI
                 wobec standardu 100/100 marki Zielona Marka.
               </p>
               <Link className="button" href="/darmowy-audyt">

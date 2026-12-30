@@ -70,7 +70,7 @@ export default function GuidesPage() {
     <section className="section shell" id="artykuly"><BlogExplorer /></section>
     <section className="section shell zm-blog-service-links">
       <div className="section-head">
-        <div><span className="section-no">OD INFORMACJI DO DZIAŁANIA</span><h2>Możemy też zająć się tym za Ciebie.</h2></div>
+        <div><span className="section-no">OD INFORMACJI DO DZIAŁANIA</span><h2>Mogę też zająć się tym za Ciebie.</h2></div>
         <p>Jeśli wiesz już, co warto poprawić, możesz przejść do usługi albo po prostu do mnie napisać.</p>
       </div>
       <div className="zm-blog-service-grid">

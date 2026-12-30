@@ -7,7 +7,7 @@ const scenes = [
   ["02 / PORZĄDKUJĘ", "Mapa Twojej firmy.", "Oferta, odbiorcy, sposób wyceny i obsługa po sprzedaży. Każdy krok ma swoje miejsce.", "BRIEF → PLAN"],
   ["03 / PROJEKTUJĘ", "Charakter staje się stroną.", "Własna grafika, czytelne teksty i układ dopasowany do tego, jak wybiera Twój klient.", "PLAN → PROTOTYP"],
   ["04 / ŁĄCZĘ", "Strona zaczyna pracować.", "Formularz przekazuje zapytanie do CRM. Sklep może przyjąć płatność za produkt lub voucher.", "FORMULARZ → CRM → PŁATNOŚĆ"],
-  ["05 / SPRAWDZAM", "Gotowe na pierwszy kontakt.", "Sprawdzamy telefon, formularze i drogę klienta. Oglądasz całość przed publikacją.", "TESTY → TWÓJ ODBIÓR"],
+  ["05 / SPRAWDZAM", "Gotowe na pierwszy kontakt.", "Sprawdzam telefon, formularze i drogę klienta. Oglądasz całość przed publikacją.", "TESTY → TWÓJ ODBIÓR"],
   ["06 / OPIEKUJĘ SIĘ", "Dalej też jesteśmy w kontakcie.", "Uzgodniona opieka, kopie, poprawki i kolejne usprawnienia, gdy firma ich potrzebuje.", "START → OBSŁUGA → ROZWÓJ"],
 ];
 

@@ -85,7 +85,7 @@ export default function TotalCostCalculator() {
       </fieldset>
       <div className="zm-field"><label htmlFor="zm-cost-wish">Potrzebuję też (sklep, rezerwacje, panel klientów, inne)</label>
         <textarea id="zm-cost-wish" rows={3} maxLength={400} value={wish} onChange={(e) => setWish(e.target.value)} placeholder="Na przykład: rezerwacje terminów online" />
-        <small>Takie funkcje wyceniamy indywidualnie, więc nie wliczamy ich do kwoty obok.</small>
+        <small>Takie funkcje wyceniam indywidualnie, więc nie wliczam ich do kwoty obok.</small>
       </div>
     </div>
     <div className="zm-total-results" aria-live="polite">
@@ -94,7 +94,7 @@ export default function TotalCostCalculator() {
       <div className="zm-cost-total"><span>Jednorazowo</span><strong>od {pln(result.oneTime)} netto</strong></div>
       <div className="zm-cost-next"><span>Brutto z 23% VAT</span><strong>{plnGross(result.oneTime)}</strong></div>
       <div className="zm-cost-next"><span>Miesięcznie (opcjonalnie)</span><strong>{result.monthly ? "od " + pln(result.monthly) + " netto" : "0 zł"}</strong></div>
-      <p>Kwoty są orientacyjne i nie stanowią wiążącej oferty. Dokładny zakres, termin i cenę potwierdzamy w ofercie po rozmowie. Płatność jest rozliczana w układzie 30/70. Domena jest rejestrowana na Ciebie, a jej koszt płacisz rejestratorowi.</p>
+      <p>Kwoty są orientacyjne i nie stanowią wiążącej oferty. Dokładny zakres, termin i cenę potwierdzam w ofercie po rozmowie. Płatność jest rozliczana w układzie 30/70. Domena jest rejestrowana na Ciebie, a jej koszt płacisz rejestratorowi.</p>
       <a className="button" href={url} onClick={() => { saveQuoteTransfer(selectedPack.name, summary); trackAnalyticsEvent("website_quote_to_contact", { package_id: pack, care_plan: care ? "yes" : "no", seo_plan: seo }); }}>Wyślij zapytanie <span aria-hidden="true">↗</span></a>
       <a className="zm-cost-link" href="/cennik-dodatkow">Zobacz pełny cennik dodatków ↗</a>
     </div>

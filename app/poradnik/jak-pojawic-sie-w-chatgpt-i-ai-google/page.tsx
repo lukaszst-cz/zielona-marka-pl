@@ -51,7 +51,7 @@ const steps = [
   ],
   [
     "Publikuj własne dane i łącz podstrony linkami wewnętrznymi",
-    "Modele AI najchętniej cytują strony z oryginalnymi liczbami, przykładami i przejrzystą strukturą. Dobrym przykładem jest nasz żywy raport kondycji stron małych firm, połączony z podstronami branżowymi i lokalnymi.",
+    "Modele AI najchętniej cytują strony z oryginalnymi liczbami, przykładami i przejrzystą strukturą. Dobrym przykładem jest mój żywy raport kondycji stron małych firm, połączony z podstronami branżowymi i lokalnymi.",
   ],
 ] as const;
 
@@ -66,7 +66,7 @@ const faq = [
   ],
   [
     "Jak sprawdzić, czy moja obecna strona jest gotowa pod wyszukiwarki AI?",
-    "Możesz to przetestować bezpłatnie w 3 sekundy w naszym skanerze na stronie zielona-marka.pl/darmowy-audyt. Otrzymasz osobną ocenę Widoczności AI oraz listę konkretnych braków.",
+    "Możesz to przetestować bezpłatnie w 3 sekundy w moim skanerze na stronie zielona-marka.pl/darmowy-audyt. Otrzymasz osobną ocenę Widoczności AI oraz listę konkretnych braków.",
   ],
   [
     "Czy lokalna firma z Marek, Ząbek lub Warszawy ma szansę wyprzedzić duże portale w AI?",
@@ -130,7 +130,7 @@ export default function AiSeoGuidePage() {
               Jak sprawić, żeby <em>ChatGPT i Google AI</em> polecały Twoją firmę?
             </h1>
             <p>
-              Coraz więcej klientów zamiast klikać w 10 linków w Google pyta wprost ChatGPT, Perplexity lub podsumowania AI o polecanego specjalistę z okolicy. Z naszego zestawienia{" "}
+              Coraz więcej klientów zamiast klikać w 10 linków w Google pyta wprost ChatGPT, Perplexity lub podsumowania AI o polecanego specjalistę z okolicy. Z mojego zestawienia{" "}
               <Link href="/raport-kondycji-stron">raport kondycji stron w Polsce</Link> wynika, że ponad 85% stron małych firm nadal nie jest na to przygotowanych.
             </p>
             <div className="hero-actions">
@@ -161,7 +161,7 @@ export default function AiSeoGuidePage() {
                   <span className="section-no">6 KONKRETNYCH KROKÓW</span>
                   <h2>Co wdrożyć na stronie, żeby boty AI rozumiały Twoją ofertę.</h2>
                 </div>
-                <p>Wszystkie poniższe elementy wdrażamy w standardzie 100/100 marki Zielona Marka.</p>
+                <p>Wszystkie poniższe elementy wdrażam w standardzie 100/100 marki Zielona Marka.</p>
               </div>
               <ol>
                 {steps.map(([title, text], index) => (

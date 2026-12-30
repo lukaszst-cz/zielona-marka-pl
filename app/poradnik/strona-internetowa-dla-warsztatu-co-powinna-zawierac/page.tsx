@@ -118,7 +118,7 @@ export default function WorkshopWebsiteGuidePage() {
       <section className="section guide-cta"><div className="shell">
         <span className="section-no">CHCESZ SPRAWDZIĆ SWOJĄ STRONĘ?</span>
         <h2>Zacznij od najważniejszej przeszkody.</h2>
-        <p>Jeżeli warsztat ma już stronę, sprawdzimy najpierw wersję mobilną, zakres usług, kontakt i drogę klienta do zgłoszenia. Jeżeli strony jeszcze nie ma, ustalimy prosty zakres startowy.</p>
+        <p>Jeżeli warsztat ma już stronę, sprawdzę najpierw wersję mobilną, zakres usług, kontakt i drogę klienta do zgłoszenia. Jeżeli strony jeszcze nie ma, ustalimy prosty zakres startowy.</p>
         <Link className="button" href="/strony-dla-warsztatow">Strony dla warsztatów <span>↗</span></Link>
       </div></section>
     </article>
