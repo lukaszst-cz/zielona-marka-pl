@@ -1192,7 +1192,7 @@ html body .zm-public.zm-concept .zv5-demo-sign{color:#173b2a!important}
 html body .zm-public.zm-concept .zv5-preview-stage :is(.zv5-demo-paper>span,.zv5-demo-products span){color:#173b2a!important}
 html body .zm-public.zm-concept .zv5-tabs .zv5-tab:is(:hover,:focus-visible,:active,[aria-selected=true]){background:#17432c!important;color:#f5f8f1!important;border-color:#b0f36c!important}
 html body .zm-public.zm-concept .zv5-tabs .zv5-tab:is(:hover,:focus-visible,:active,[aria-selected=true]) :is(b,span,small,i){color:#f5f8f1!important}
-html body .zm-public.zm-concept .zm-concept-form :is(input:not([type=checkbox]):not([type=radio]),textarea,select){background:#08281b!important;color:#f5f8f1!important;color-scheme:dark}
+html body .zm-public.zm-concept .zm-concept-form :is(input:not([type=checkbox]):not([type=radio]),textarea,select){background:var(--zm-ds-field)!important;color:#f5f8f1!important;color-scheme:dark}
 html body .zm-public.zm-concept .zm-concept-form :is(input,textarea)::placeholder{color:#bccfba!important;opacity:1}
 html body .zm-public.zm-concept .zm-concept-choice label span{color:#f5f8f1!important}
 html body .zm-public.zm-concept .zm-concept-choice label:is(:hover,:focus-within,.is-selected){background:#17432c!important;color:#f5f8f1!important;border-color:#b0f36c!important}

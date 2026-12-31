@@ -17,6 +17,8 @@
   --zm-ds-shadow:0 15px 38px rgba(25,54,35,.10);
   --zm-ds-content:1180px;
   --zm-ds-radius:12px;
+  --zm-ds-field:rgba(230,242,234,.1);
+  --zm-ds-field-active:rgba(230,242,234,.16);
   --zm-ds-space:clamp(68px,7vw,104px);
 }
 .zm-public{
@@ -107,11 +109,11 @@ html body main.zm-public .hero-actions a.button{position:relative;display:inline
 html body main.zm-public .hero-actions a.button>span{position:absolute;right:17px;top:50%;transform:translateY(-50%);line-height:1}
 
 /* Keep foreground and surface paired in every form state, including native menus. */
-html body :is(.zm-public,.zm-v5) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),textarea,select){background:#08281b!important;color:#f5f8f1!important;caret-color:#b0f36c;border:1px solid #789981!important;color-scheme:dark}
+html body :is(.zm-public,.zm-v5) :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),textarea,select){background:var(--zm-ds-field)!important;color:#f5f8f1!important;caret-color:#b0f36c;border:1px solid rgba(225,238,228,.5)!important;color-scheme:dark}
 html body :is(.zm-public,.zm-v5) :is(input,textarea)::placeholder{color:#bccfba!important;opacity:1}
-html body :is(.zm-public,.zm-v5) :is(input,textarea,select):is(:hover,:focus){background:#103628!important;color:#f5f8f1!important;border-color:#b0f36c!important}
+html body :is(.zm-public,.zm-v5) :is(input,textarea,select):is(:hover,:focus){background:var(--zm-ds-field-active)!important;color:#f5f8f1!important;border-color:#b0f36c!important}
 html body :is(.zm-public,.zm-v5) select option{background:#08281b;color:#f5f8f1}
-html body :is(.zm-public,.zm-v5) input:autofill{box-shadow:0 0 0 1000px #08281b inset!important;-webkit-text-fill-color:#f5f8f1!important}
+html body :is(.zm-public,.zm-v5) input:autofill{transition:background-color 86400s;-webkit-text-fill-color:#f5f8f1!important}
 html body :is(.zm-public,.zm-v5) ::selection{background:#b0f36c;color:#082112;text-shadow:none}
 html body .zm-public :is(a.button,button.button):is(:hover,:focus-visible,:active){background:#c3f791!important;color:#09291d!important}
 html body .zm-public :is(a.button,button.button):is(:hover,:focus-visible,:active)>:is(span,i){color:#09291d!important}
@@ -237,7 +239,7 @@ html body .zm-editorial-art>p{color:#dce8d5;font:13px/1.65 var(--zm-font);margin
 @media(prefers-reduced-motion:reduce){html body .zm-public li:is(:hover,:focus-within){transform:none!important;transition:none!important}}
 
 /* One form frame: the forest shows through, while editable fields stay opaque. */
-:root{--zm-form-surface:rgba(5,32,21,.30);--zm-form-edge:rgba(197,222,186,.32);--zm-form-field:#08281b;--zm-form-pad:clamp(20px,2.5vw,30px)}
+:root{--zm-form-surface:rgba(5,32,21,.30);--zm-form-edge:rgba(197,222,186,.32);--zm-form-field:var(--zm-ds-field);--zm-form-pad:clamp(20px,2.5vw,30px)}
 html body main.zm-public form.contact-form,
 html body main.zm-public.zm-concept form.zm-concept-form,
 html body main.zm-v5 .zmh-form-surface form,
@@ -254,7 +256,7 @@ html body main.zm-public .leadflow-demo{background:transparent!important;border:
 html body main.studio-denied>div{background:transparent!important;border:0!important;box-shadow:none!important}
 html body :is(.zm-public,.zm-v5,.studio-denied,.demo-assistant-panel) form label{font:500 14px/1.5 var(--zm-font)!important;letter-spacing:0!important;text-transform:none!important;color:#f5f8f1!important;gap:8px;margin:0!important}
 html body :is(.zm-public,.zm-v5,.studio-denied,.demo-assistant-panel) form :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea){
- background:var(--zm-form-field)!important;color:#f5f8f1!important;border:1px solid #789981!important;border-radius:4px!important;
+ background:var(--zm-form-field)!important;color:#f5f8f1!important;border:1px solid rgba(225,238,228,.5)!important;border-radius:4px!important;
  min-height:48px!important;width:100%;padding:12px 14px!important;font:400 16px/1.5 var(--zm-font)!important;box-sizing:border-box;color-scheme:dark;
 }
 html body :is(.zm-public,.zm-v5,.studio-denied,.demo-assistant-panel) form :is(input,textarea)::placeholder{color:#bccfba!important;opacity:1}

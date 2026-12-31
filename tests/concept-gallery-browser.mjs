@@ -99,7 +99,7 @@ try {
       await openPage(page, "/bezplatna-koncepcja-strony?fbclid=gallery-qa", ".zm-concept-form");
     }
     const conceptField = await page.locator('.zm-concept-form input[name="email"]').evaluate(el => {const s=getComputedStyle(el);return {background:s.backgroundColor,color:s.color,radius:s.borderRadius,fontSize:s.fontSize};});
-    assert.equal(conceptField.background, "rgb(8, 40, 27)", "Concept fields must use the shared dark surface");
+    assert.equal(conceptField.background, "rgba(230, 242, 234, 0.1)", "Concept fields must use the shared translucent surface");
     assert.equal(conceptField.fontSize, "16px");
     await openPage(page, "/", "#krotki-brief input[name=email]");
     const homeField = await page.locator('#krotki-brief input[name="email"]').evaluate(el => {const s=getComputedStyle(el);return {background:s.backgroundColor,color:s.color,radius:s.borderRadius,fontSize:s.fontSize};});

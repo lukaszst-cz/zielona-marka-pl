@@ -137,7 +137,7 @@ html body .zm-v5 .zmh-social-panel-links a:hover{background:#1b5437;border-color
 html body .zm-v5 .zmh-social-panel-links img{display:block;object-fit:contain;width:27px;height:27px;flex:none}
 html body .zm-v5 .zmh-form-surface :is(label,.zmh-extra-fields summary){font-size:16px!important;line-height:1.5!important;color:#f5fbef!important}
 html body .zm-v5 .zmh-form-surface label span{font-size:14px!important;color:#e0eed8!important}
-html body .zm-v5 .zmh-form-surface :is(input:not([type=checkbox]),textarea,select){min-height:50px;font-size:16px!important;border:1px solid #b1cf9d!important;color:#fff!important;background:#041e14!important}
+html body .zm-v5 .zmh-form-surface :is(input:not([type=checkbox]),textarea,select){min-height:50px;font-size:16px!important;border:1px solid rgba(225,238,228,.5)!important;color:#fff!important;background:var(--zm-ds-field)!important}
 html body .zm-v5 .zmh-form-surface :is(input,textarea)::placeholder{color:#d1e3ca!important;opacity:1}
 html body .zm-v5 .zmh-form-surface .zmh-privacy-check{font-size:14px!important;line-height:1.5!important}
 html body .zm-v5 .zmh-form-surface .zmh-privacy-check span{font-size:14px!important;line-height:1.55}
