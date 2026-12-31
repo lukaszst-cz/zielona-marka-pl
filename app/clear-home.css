@@ -245,31 +245,18 @@ html body .zm-v5.zc-home .zc-offer-price>small{font-size:14px;line-height:1.55;c
 html body .zm-v5.zc-home .zc-price-note{align-self:flex-start;margin:-2px 0 10px;padding:5px 12px;border-radius:999px;background:var(--zm-ds-leaf);color:#082112;font-size:14px;font-weight:700;line-height:1.5}
 @media(max-width:900px){html body .zm-v5.zc-home .zc-offer{grid-template-columns:minmax(0,1fr)}}
 
-/* Układ z 31.12.2026: jedna czcionka, jasne sekcje z ofertą i cennikiem, mniej powtarzalnych kolumn. */
+/* Układ z 31.12.2026: jedna czcionka, ciemna zieleń z lasem w tle, mniej powtarzalnych kolumn. */
 html body .zm-v5.zc-home .zc-section{padding-block:clamp(60px,7vw,108px)}
 html body .zm-v5.zc-home section h1{font-size:clamp(38px,4.7vw,66px)!important;font-weight:600;line-height:1.04!important;letter-spacing:-.035em}
 html body .zm-v5.zc-home section h2{max-width:18em;font-size:clamp(29px,3.4vw,46px);font-weight:600;line-height:1.1;letter-spacing:-.03em}
 html body .zm-v5.zc-home section h3{font-size:21px;font-weight:600;letter-spacing:-.015em}
-html body .zm-v5.zc-home section h1 .zc-kicker{font-size:15px;font-weight:500;letter-spacing:0;text-transform:none;line-height:1.5;color:#e6f2dc}
 html body .zm-v5.zc-home .zc-button{font-size:16px;font-weight:600}
 html body .zm-v5.zc-home .zc-link{font-size:16px;font-weight:600}
 html body .zm-v5.zc-home .zc-facts{margin-bottom:64px}
 html body .zm-v5.zc-home .zc-facts dd{font-weight:600}
 html body .zm-v5.zc-home .zmh-opening{min-height:min(980px,100svh)!important}
-html body .zm-v5.zc-home .zmh-opening .zmh-living-forest:after{height:120px;background:linear-gradient(transparent,#04190fb3)}
-html body .zm-v5.zc-home #dlaczego:before{display:none}
+html body .zm-v5.zc-home .zmh-opening .zmh-living-forest:after{height:150px}
 
-html body .zm-v5.zc-home .zc-light{--zm-ds-ink:#10261a;--zm-ds-muted:#41574a;--zm-ds-leaf:#17733a;--zc-line:#d3ddcf;--zc-glass:#fff;position:relative;background:#f3f6ee;color:var(--zm-ds-ink)}
-html body .zm-v5.zc-home .zc-light section :is(p,li,dd,span,small){color:var(--zm-ds-muted);text-shadow:none}
-html body .zm-v5.zc-home .zc-light section :is(h2,h3,dt,strong){color:var(--zm-ds-ink)}
-html body .zm-v5.zc-home .zc-light section+section{padding-top:0}
-html body .zm-v5.zc-home .zc-light :is(.zc-link,.zc-services a>span,.zc-link span,.zc-services a>span span){color:var(--zm-ds-leaf)}
-html body .zm-v5.zc-home .zc-light section p>a:not(.zc-link){color:var(--zm-ds-ink);text-decoration-color:#17733a80}
-html body .zm-v5.zc-home .zc-light .zc-card{padding:28px;box-shadow:0 1px 2px rgba(16,38,26,.05)}
-html body .zm-v5.zc-home .zc-light .zc-packages strong{font-size:30px;font-weight:600;color:var(--zm-ds-ink)}
-html body .zm-v5.zc-home .zc-light .zc-price-note{background:#b0f36c;color:#082112;text-decoration:none}
-html body .zm-v5.zc-home .zc-light .zc-included{background:transparent;padding:34px 0 0;border:0;border-top:1px solid var(--zc-line);border-radius:0;margin-top:44px}
-@media(hover:hover){html body .zm-v5.zc-home .zc-light :is(a.zc-card,.zc-packages .zc-card):hover{background:#fff;border-color:#17733a99;box-shadow:0 14px 34px rgba(16,38,26,.1)}}
 
 html body .zm-v5.zc-home .zc-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px clamp(36px,6vw,90px);align-items:start}
 html body .zm-v5.zc-home .zc-benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 40px;margin:0}
@@ -306,7 +293,6 @@ html body .zm-v5.zc-home .zc-offer-price strong{font-weight:600}
 }
 html body .zm-v5.zc-home section h1 em{font-weight:inherit}
 html body .zm-v5.zc-home .zc-packages h3{font-size:19px}
-html body .zm-v5.zc-home .zc-light section p>a:not(.zc-link){text-decoration:underline;text-decoration-color:#17733a;text-decoration-thickness:1px;text-underline-offset:4px}
 html body .zm-v5.zc-home .zc-showcase-info h3{font-size:22px}
 @media(min-width:1001px) and (max-height:790px){
   html body .zm-v5.zc-home section h1{font-size:clamp(38px,3.9vw,50px)!important}
@@ -316,3 +302,7 @@ html body .zm-v5.zc-home .zc-showcase-info h3{font-size:22px}
   html body .zm-v5.zc-home .zmh-opening>.zmh-hero{padding-top:24px!important;padding-bottom:16px!important}
   html body .zm-v5.zc-home .zc-facts{margin-bottom:28px}
 }
+html body .zm-v5.zc-home #oferta{padding-top:0}
+html body .zm-v5.zc-home .zc-card{padding:28px}
+html body .zm-v5.zc-home .zc-packages strong{font-size:30px;font-weight:600}
+html body .zm-v5.zc-home :is(.zc-section,.zc-offer) h2 em{font-weight:inherit}
