@@ -982,8 +982,8 @@ test("homepage uses the shared header, one stream film and accessible motion", a
   assert.match(html, /class="zm-header"/);
   assert.match(html, /zc-facts/);
   assert.match(html, /zc-showcase/);
-  assert.match(css, /prefers-reduced-motion:no-preference/);
-  assert.match(css, /@supports \(animation-timeline:view\(\)\)/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
+  assert.doesNotMatch(css, /animation-timeline/, "Headings and cards must be readable without scroll effects");
   assert.match(showcase, /aria-pressed=\{index === active\}/);
   assert.match(showcase, /Zatrzymaj pokaz/);
   assert.match(showcase, /prefers-reduced-motion: reduce/);

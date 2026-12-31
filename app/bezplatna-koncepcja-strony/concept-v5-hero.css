@@ -44,7 +44,7 @@
 .zm-concept .zv5-fern-two{top:27%;left:20%;transform:rotate(-35deg) scale(.9)}
 .zm-concept .zv5-phone{position:absolute;z-index:3;right:0;bottom:29px;width:28%;min-width:114px;max-width:152px;background:#faf9f2;border:5px solid #254733;border-radius:19px;color:#1e4130;box-shadow:0 18px 30px #1037205e;transform:none;overflow:hidden}
 .zm-concept .zv5-phone-notch{display:block;width:48px;height:12px;border-radius:0 0 9px 9px;background:#254733;margin:0 auto 7px}
-.zm-concept .zv5-phone-head{display:flex;gap:2px;align-items:center;padding:0 10px 7px;font:400 18px Georgia,serif}.zm-concept .zv5-phone-head span{color:#87a764}.zm-concept .zv5-phone-head i{margin-left:auto;font:400 12px Arial,sans-serif}
+.zm-concept .zv5-phone-head{display:flex;gap:2px;align-items:center;padding:0 10px 7px;font:400 18px Georgia,serif}.zm-concept .zv5-phone-head span{color:#87a764}.zm-concept .zv5-phone-head i{margin-left:auto;font:400 12px var(--zm-font)}
 .zm-concept .zv5-phone-photo{position:relative;overflow:hidden;height:110px;background:radial-gradient(circle,#cfe2b9,#649476)}.zm-concept .zv5-fern-phone{left:11px;top:-10px;transform:rotate(19deg) scale(.8)}
 .zm-concept .zv5-phone-body{display:flex;flex-direction:column;gap:9px;padding:12px 9px 16px}.zm-concept .zv5-phone-body small{font-size:8px;font-weight:800;letter-spacing:.1em;color:#5e826b}.zm-concept .zv5-phone-body b{font:400 19px/1.07 Georgia,serif}.zm-concept .zv5-phone-body>span{font-size:9px;color:#fff;background:#1f563a;padding:8px 6px}
 .zm-concept .zv5-hero-note{position:absolute;z-index:4;bottom:27px;left:0;display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid #dbe5d5;border-radius:5px;background:#f8faf0;color:#294931;box-shadow:0 8px 16px #153e2925}

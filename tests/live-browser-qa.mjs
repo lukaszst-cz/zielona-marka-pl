@@ -324,7 +324,7 @@ try {
         await page.goto(base + "/", { waitUntil: "domcontentloaded", timeout: 45000 });
         const gap = await page.evaluate(() => {
           const opening = document.querySelector(".zmh-opening");
-          const heading = document.querySelector("#dlaczego .zc-kicker");
+          const heading = document.querySelector("#dlaczego h2");
           if (!opening || !heading) return null;
           return Math.round(heading.getBoundingClientRect().top - opening.getBoundingClientRect().bottom);
         });

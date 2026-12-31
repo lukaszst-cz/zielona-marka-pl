@@ -181,7 +181,7 @@
 .zm-contact-dock .demo-assistant-trigger {
   display:flex!important;align-items:center;justify-content:center;
   gap:10px;min-width:232px;min-height:52px;padding:8px 18px!important;
-  font-family:Arial,sans-serif!important;
+  font-family:var(--zm-font)!important;
 }
 .zm-contact-dock .demo-assistant-trigger>span { flex:none;grid-row:auto; }
 .zm-contact-dock .demo-assistant-trigger b {

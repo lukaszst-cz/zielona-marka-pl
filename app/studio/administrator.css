@@ -1,16 +1,16 @@
 .studio-entry,.studio-admin,.studio-archive-page{background:var(--zm-ds-paper);color:var(--zm-ds-ink)}
 .studio-entry .status-intro{min-height: min(680px,75vh);padding-block:clamp(48px,7vw,100px)}
-.studio-entry .status-intro h1,.studio-archive-page h1,.studio-admin .studio-content>header h1{font-family:Arial,Helvetica,sans-serif;font-weight:400;line-height:1.08;letter-spacing:-.035em;color:var(--zm-ds-ink)}
+.studio-entry .status-intro h1,.studio-archive-page h1,.studio-admin .studio-content>header h1{font-family:var(--zm-font);font-weight:400;line-height:1.08;letter-spacing:-.035em;color:var(--zm-ds-ink)}
 .studio-entry .status-intro>div>p,.studio-archive-page p{color:var(--zm-ds-muted);line-height:1.7}
 .studio-entry .status-intro>div>a,.studio-archive-page .studio-back{color:var(--zm-ds-leaf);text-decoration:underline;text-underline-offset:4px}
 .studio-entry .studio-login-form{background:var(--zm-ds-card);color:var(--zm-ds-ink);border:1px solid var(--zm-ds-border);box-shadow:none;border-radius:var(--zm-ds-radius);padding:clamp(24px,4vw,40px);margin:0}
-.studio-entry .studio-login-form h2{margin:0;font:400 28px/1.2 Arial,sans-serif;color:var(--zm-ds-ink)}
+.studio-entry .studio-login-form h2{margin:0;font:400 28px/1.2 var(--zm-font);color:var(--zm-ds-ink)}
 .studio-entry .studio-login-form label{color:var(--zm-ds-muted);font-size:13px}
 .studio-entry .studio-login-form input{background:var(--zm-ds-paper);color:var(--zm-ds-ink);border:1px solid var(--zm-ds-border);padding:12px;min-height:48px}
 .studio-admin.studio-app{width:min(1440px,100%);margin:auto;min-height:65vh;display:grid;grid-template-columns: minmax(210px,250px) minmax(0,1fr);gap:24px;padding:clamp(24px,4vw,56px);background:var(--zm-ds-paper)}
 .studio-admin .studio-sidebar{position:static;height:auto;align-self:start;padding:22px;background:var(--zm-ds-card);border:1px solid var(--zm-ds-border);border-radius:var(--zm-ds-radius);color:var(--zm-ds-ink)}
 .studio-panel-name{display:grid;gap:12px;margin-bottom:24px}
-.studio-panel-name strong{font:400 24px/1.2 Arial,sans-serif;letter-spacing:-.03em}
+.studio-panel-name strong{font:400 24px/1.2 var(--zm-font);letter-spacing:-.03em}
 .studio-admin .studio-sidebar nav button,.studio-admin .studio-archive-nav{font-size:13px;color:var(--zm-ds-muted);min-height:44px}
 .studio-admin .studio-archive-nav{display:grid;grid-template-columns:28px 1fr;align-items:center;padding:12px;border-radius:7px;text-decoration:none}
 .studio-admin .studio-archive-nav span{color:var(--zm-ds-leaf)}
@@ -23,7 +23,7 @@
 .studio-admin .studio-header-links{flex-wrap:wrap;gap:12px}
 .studio-admin .studio-header-links a{color:var(--zm-ds-leaf);font-size:12px}
 .studio-admin .admin-card,.studio-admin .admin-kpis article,.studio-admin .project-admin-card,.studio-admin .inquiry-grid article{background:var(--zm-ds-card);color:var(--zm-ds-ink);border-color:var(--zm-ds-border);border-radius:var(--zm-ds-radius)}
-.studio-admin .admin-head h2,.studio-admin .project-admin-card h3,.studio-admin .admin-kpis article>b{font-family:Arial,Helvetica,sans-serif}
+.studio-admin .admin-head h2,.studio-admin .project-admin-card h3,.studio-admin .admin-kpis article>b{font-family:var(--zm-font)}
 .studio-admin .admin-kpis article>span,.studio-admin .admin-kpis article small,.studio-admin .dash-row small,.studio-admin .admin-table-row small,.studio-admin .admin-table-head,.studio-admin .task-list small,.studio-admin .project-admin-card>p,.studio-admin .project-admin-top,.studio-admin .admin-empty,.studio-admin .studio-workflow>p,.studio-admin .studio-workflow button small,.studio-admin .inquiry-grid footer{color:var(--zm-ds-muted)}
 .studio-admin .admin-head>button,.studio-admin .admin-kpis article button,.studio-admin .studio-workflow button,.studio-admin .project-admin-card footer{color:var(--zm-ds-ink)}
 .studio-admin .studio-workflow button:hover{background:var(--zm-ds-sage)}

@@ -111,22 +111,20 @@ export function ClearHome() {
         <dl className="zc-facts zc-wrap">{facts.map(([value, label]) => <div key={value}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       </div>
 
-      <section className="zc-section zc-wrap" id="dlaczego" aria-labelledby="dlaczego-title">
-        <p className="zc-kicker">Po co Ci strona</p>
-        <h2 id="dlaczego-title">Google i Facebook przyprowadzają klienta. <em>Strona pokazuje mu całą ofertę.</em></h2>
-        <div className="zc-reasons">{benefits.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
-      </section>
-
-      <section className="zc-section zc-wrap" id="oferta" aria-labelledby="oferta-title">
-        <p className="zc-kicker">Jak mogę pomóc</p>
-        <h2 id="oferta-title">Zaczynamy od tego, <em>czego dziś potrzebujesz</em></h2>
-        <div className="zc-services">{services.map(([title, text, action, href]) => <Link className="zc-card" key={title} href={href}><h3>{title}</h3><p>{text}</p><span>{action} <Arrow /></span></Link>)}</div>
-        <p className="zc-note">Stronę można rozbudować o <Link href="/oferta#wiecej">sklep i płatności</Link> albo <Link href="/maly-crm-dla-firm">prosty system do obsługi klientów (CRM)</Link>.</p>
-      </section>
+      <div className="zc-light">
+        <section className="zc-section zc-wrap zc-split" id="dlaczego" aria-labelledby="dlaczego-title">
+          <h2 id="dlaczego-title">Google i Facebook przyprowadzają klienta. Strona pokazuje mu całą ofertę.</h2>
+          <dl className="zc-benefits">{benefits.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+        </section>
+        <section className="zc-section zc-wrap" id="oferta" aria-labelledby="oferta-title">
+          <h2 id="oferta-title">Zaczynamy od tego, czego dziś potrzebujesz</h2>
+          <div className="zc-services">{services.map(([title, text, action, href]) => <Link className="zc-card" key={title} href={href}><h3>{title}</h3><p>{text}</p><span>{action} <Arrow /></span></Link>)}</div>
+          <p className="zc-note">Stronę można rozbudować o <Link href="/oferta#wiecej">sklep i płatności</Link> albo <Link href="/maly-crm-dla-firm">prosty system do obsługi klientów (CRM)</Link>.</p>
+        </section>
+      </div>
 
       <section className="zc-section zc-wrap" id="przyklady" aria-labelledby="przyklady-title">
-        <p className="zc-kicker">Przykłady</p>
-        <div className="zc-heading"><h2 id="przyklady-title">Tak można pokazać ofertę <em>w&nbsp;Twojej branży</em></h2><p>To moje projekty pokazowe dla różnych branż, a nie zlecenia klientów. Każdy pokazuje ofertę inaczej, bo każda firma ma inne atuty.</p></div>
+        <div className="zc-heading"><h2 id="przyklady-title">Tak można pokazać ofertę w&nbsp;Twojej branży</h2><p>To moje projekty pokazowe dla różnych branż, a nie zlecenia klientów. Każdy pokazuje ofertę inaczej, bo każda firma ma inne atuty.</p></div>
         <HomeShowcase projects={projects} />
         <Link className="zc-link" href="/portfolio">Zobacz wszystkie projekty <Arrow /></Link>
       </section>
@@ -135,7 +133,7 @@ export function ClearHome() {
         <div className="zc-offer">
           <div>
             <p className="zc-kicker">Oferta na start, do {launchOffer.until}</p>
-            <h2 id="oferta-na-start-title">Większa strona <em>w&nbsp;cenie wizytówki</em></h2>
+            <h2 id="oferta-na-start-title">Większa strona w&nbsp;cenie wizytówki</h2>
             <p>Buduję portfolio realizacji dla prawdziwych firm, dlatego trzy pierwsze strony jednostronicowe robię taniej. Zakres jest pełny, taki sam jak w&nbsp;zwykłej cenie.</p>
             <p>W&nbsp;zamian proszę o&nbsp;jedno: zgodę na pokazanie Twojej strony w&nbsp;moim portfolio.</p>
             <ul>{offerScope.map((item) => <li key={item}>{item}</li>)}</ul>
@@ -151,20 +149,12 @@ export function ClearHome() {
       </section></LaunchOfferGate>
 
       <section className="zc-section zc-wrap" id="jak-to-dziala" aria-labelledby="kroki-title">
-        <p className="zc-kicker">Krok po kroku</p>
-        <h2 id="kroki-title">Od pierwszej wiadomości <em>do gotowej strony</em></h2>
+        <h2 id="kroki-title">Od pierwszej wiadomości do gotowej strony</h2>
         <ol className="zc-steps">{steps.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
       </section>
 
-      <section className="zc-section zc-wrap" id="zasady" aria-labelledby="zasady-title">
-        <p className="zc-kicker">Uczciwe zasady</p>
-        <h2 id="zasady-title">Najpierw widzisz, <em>potem decydujesz</em></h2>
-        <div className="zc-reasons">{reasons.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
-      </section>
-
-      <section className="zc-section zc-wrap" id="cennik" aria-labelledby="cennik-title">
-        <p className="zc-kicker">Cennik</p>
-        <div className="zc-heading"><h2 id="cennik-title">Ceny poznajesz, <em>zanim zadzwonisz</em></h2><p>Ceny netto za opisany zakres. Na wyższy pakiet możesz przejść później, dopłacając różnicę.</p></div>
+      <div className="zc-light"><section className="zc-section zc-wrap" id="cennik" aria-labelledby="cennik-title">
+        <div className="zc-heading"><h2 id="cennik-title">Ceny poznajesz, zanim zadzwonisz</h2><p>Ceny netto za opisany zakres. Na wyższy pakiet możesz przejść później, dopłacając różnicę.</p></div>
         <div className="zc-packages">{packages.map(([title, scope, price, time, query]) => <article className="zc-card" key={title}>
           <h3>{title}</h3><strong>od {price}</strong>{query === "Strona jednostronicowa" && <LaunchOfferGate><a className="zc-price-note" href="#oferta-na-start">Do 31&nbsp;stycznia: {launchOffer.price}</a></LaunchOfferGate>}<p>{scope}</p><small>{time}</small>
           <Link className="zc-link" href={`/kontakt?pakiet=${encodeURIComponent(query)}`} aria-label={`Zapytaj o pakiet ${title}`}>Zapytaj o ten pakiet <Arrow /></Link>
@@ -174,21 +164,25 @@ export function ClearHome() {
           <ul>{included.map(([title, text]) => <li key={title}><strong>{title}</strong><span>{text}</span></li>)}</ul>
           <p>Odświeżenie obecnej strony wyceniam po bezpłatnej ocenie. <Link href="/oferta#pakiety">Porównaj pakiety</Link></p>
         </div>
-      </section>
+      </section></div>
 
-      <section className="zc-section zc-wrap" id="po-publikacji" aria-labelledby="po-publikacji-title">
-        <p className="zc-kicker">Po publikacji</p>
-        <h2 id="po-publikacji-title">Wiesz, co dzieje się <em>z&nbsp;Twoją stroną</em></h2>
-        <div className="zc-reasons">{aftercare.map(([title, text]) => <article key={title}><h3>{title}</h3><p>{text}</p></article>)}</div>
-        <Link className="zc-link" href="/opieka-nad-strona#przykladowy-raport">Zobacz przykładowy raport <Arrow /></Link>
+      <section className="zc-section zc-wrap zc-trust" id="zasady" aria-labelledby="zasady-title">
+        <div>
+          <h2 id="zasady-title">Najpierw widzisz, potem decydujesz</h2>
+          <dl className="zc-benefits">{reasons.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+        </div>
+        <aside className="zc-aftercare" id="po-publikacji" aria-labelledby="po-publikacji-title">
+          <h2 id="po-publikacji-title">Po publikacji wiesz, co się dzieje z&nbsp;Twoją stroną</h2>
+          <dl>{aftercare.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+          <Link className="zc-link" href="/opieka-nad-strona#przykladowy-raport">Zobacz przykładowy raport <Arrow /></Link>
+        </aside>
       </section>
 
       <section className="zc-section zc-wrap" id="o-mnie" aria-labelledby="o-mnie-title">
         <div className="zc-about">
           <figure><StaticImage src="/lukasz-zielona-marka-o-mnie-20261230.webp" width={640} height={800} alt="Łukasz Staniewicz, Zielona Marka" /></figure>
           <div>
-            <p className="zc-kicker">Kto za tym stoi</p>
-            <h2 id="o-mnie-title">Cześć, jestem Łukasz. <em>To&nbsp;ja&nbsp;poprowadzę Twój&nbsp;projekt.</em></h2>
+            <h2 id="o-mnie-title">Cześć, jestem Łukasz. To&nbsp;ja&nbsp;poprowadzę Twój&nbsp;projekt.</h2>
             <p>Prowadzę w Markach studio stron internetowych Zielona Marka. Najpierw pytam, co oferujesz i komu, a potem układam to tak, żeby klient łatwo zrozumiał, dlaczego warto do Ciebie przyjść. Pracuję dla firm z <Link href="/strony-internetowe-marki">Marek</Link>, <Link href="/strony-internetowe/zabki">Ząbek</Link>, <Link href="/strony-internetowe">Warszawy i okolic</Link>, a zdalnie w całej Polsce.</p>
             <Link className="zc-link" href="/jak-pracuje">Zobacz, jak pracuję <Arrow /></Link>
           </div>
@@ -197,8 +191,7 @@ export function ClearHome() {
 
       <section className="zc-section zc-wrap zc-contact" id="makieta" aria-labelledby="makieta-title">
         <div id="kontakt">
-          <p className="zc-kicker">Bezpłatna makieta</p>
-          <h2 id="makieta-title">Opowiedz, co robisz. <em>Pokażę Ci pierwszy ekran.</em></h2>
+          <h2 id="makieta-title">Opowiedz, co robisz. Pokażę Ci pierwszy ekran.</h2>
           <p>Napisz w kilku zdaniach, co oferujesz. Odpiszę najpóźniej następnego dnia roboczego i powiem, kiedy zobaczysz pierwszy ekran swojej strony.</p>
           <p>To bezpłatny podgląd, a nie gotowa strona. Do niczego Cię nie zobowiązuje.</p>
           <p className="zc-direct">Wolisz zadzwonić albo napisać?<a href="tel:+48450458466">+48 450 458 466</a><a className="zc-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />WhatsApp: 603 806 833</a></p>

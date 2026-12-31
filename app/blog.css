@@ -33,7 +33,7 @@
   background: #0b2e20;
   padding: 9px 15px;
   border-radius: 24px;
-  font: 700 13px/1.4 Arial,sans-serif;
+  font: 700 13px/1.4 var(--zm-font);
   cursor: pointer;
 }
 .zm-public.zm-blog-page .zm-blog-filters button.selected {

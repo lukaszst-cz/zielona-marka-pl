@@ -21,14 +21,14 @@ html body .zm-public.zm-concept{
     url("/brand-review-v3/forest-continuous.webp") center top/cover;
   background-color:#03170e;
   min-height:70vh;
-  font-family:Arial,Helvetica,sans-serif;
+  font-family:var(--zm-font);
 }
 html body .zm-public.zm-concept :is(.shell,.zm-ui-container){
   width:min(1180px,calc(100% - 48px));
   margin-inline:auto;
 }
 html body .zm-public.zm-concept :is(h1,h2,h3){
-  font-family:Arial,Helvetica,sans-serif;
+  font-family:var(--zm-font);
   font-style:normal;
   font-weight:600;
   color:var(--concept-ink);
@@ -48,7 +48,7 @@ html body .zm-public.zm-concept .page-hero.zm-concept-hero{
 }
 html body .zm-public.zm-concept .page-hero h1{
   color:var(--concept-ink);
-  font:600 clamp(38px,5.3vw,74px)/1.08 Arial,Helvetica,sans-serif;
+  font:600 clamp(38px,5.3vw,74px)/1.08 var(--zm-font);
   max-width:13ch;
   letter-spacing:-.035em;
   margin:25px 0;
@@ -102,10 +102,10 @@ html body .zm-public.zm-concept .section:not(.dark-section) :is(h2,h3){
   color:var(--concept-ink);
 }
 html body .zm-public.zm-concept .section h2{
-  font:600 clamp(29px,3.4vw,46px)/1.15 Arial,Helvetica,sans-serif;
+  font:600 clamp(29px,3.4vw,46px)/1.15 var(--zm-font);
 }
 html body .zm-public.zm-concept .section h3{
-  font:600 clamp(20px,2.2vw,24px)/1.2 Arial,Helvetica,sans-serif;
+  font:600 clamp(20px,2.2vw,24px)/1.2 var(--zm-font);
 }
 html body .zm-public.zm-concept .section:not(.dark-section) p{
   color:var(--concept-muted);
@@ -164,7 +164,7 @@ html body .zm-public.zm-concept .zv5-tabs .zv5-tab{
 }
 html body .zm-public.zm-concept .zv5-tab b{
   color:var(--concept-ink);
-  font:600 20px/1.23 Arial,Helvetica,sans-serif;
+  font:600 20px/1.23 var(--zm-font);
 }
 html body .zm-public.zm-concept .zv5-tab :is(span,small,i){color:#cdddc6}
 html body .zm-public.zm-concept .zv5-tab:hover,
