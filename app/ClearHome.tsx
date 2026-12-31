@@ -137,7 +137,7 @@ export function ClearHome() {
           <div className="zc-offer-price">
             <p>{launchOffer.onePage.name}</p>
             <strong>{launchOffer.onePage.price} <small>netto</small></strong>
-            <p>zamiast <s>{launchOffer.onePage.regularPrice}</s>, zostaje Ci {launchOffer.onePage.saving}. Dla trzech pierwszych firm.</p>
+            <p>zamiast <s>{launchOffer.onePage.regularPrice}</s>, zostaje Ci {launchOffer.onePage.saving}</p>
             <Link className="zc-button" href={launchOffer.onePage.contactHref}>Biorę tę ofertę <Arrow /></Link>
             <div className="zc-offer-card">
               <p>{launchOffer.card.name}: <b>{launchOffer.card.price} netto</b> zamiast <s>{launchOffer.card.regularPrice}</s></p>
