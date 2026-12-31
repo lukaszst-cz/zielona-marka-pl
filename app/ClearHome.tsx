@@ -14,7 +14,7 @@ const whatsappUrl = "https://wa.me/48603806833?text=Dzie%C5%84%20dobry%2C%20chc%
 
 const facts = [
   ["0 zł", "za podgląd pierwszego ekranu"],
-  ["od 899 zł netto", "za stronę wizytówkę"],
+  [<LaunchOfferGate key="cena" fallback="od 899 zł netto">{launchOffer.card.price} netto</LaunchOfferGate>, "za stronę wizytówkę"],
   ["2 do 4 dni", "robocze na wizytówkę od przekazania materiałów"],
   ["30 dni", "drobnych poprawek po publikacji, bez dopłat"],
 ] as const;
@@ -85,6 +85,8 @@ const packages = [
   ["Strona rozbudowana", "Do 12 podstron, także dla miast i dzielnic, w których działasz.", "4 499 zł", "3 do 4 tygodnie", "Strona rozbudowana"],
 ] as const;
 
+const promo: Record<string, string | undefined> = { [launchOffer.card.name]: launchOffer.card.price, [launchOffer.onePage.name]: launchOffer.onePage.price };
+
 function Arrow() {
   return <span aria-hidden="true">↗</span>;
 }
@@ -98,10 +100,10 @@ export function ClearHome() {
           <h1 id="hero-title"><span className="zc-kicker">Strony internetowe dla małych firm z&nbsp;Marek, Warszawy i&nbsp;okolic</span>{" "}Masz dobrą firmę. <em>Pokażmy ją z&nbsp;dobrej strony.</em></h1>
           <p className="zc-lead">Klient trafia na Ciebie w&nbsp;Google, na Facebooku albo Instagramie. Zrobię Ci stronę, na której zobaczy wszystko, co oferujesz: usługi, realizacje, ceny i&nbsp;prosty kontakt.</p>
           <div className="zc-actions"><Link className="zc-button" href="#makieta">Zamów bezpłatną makietę <Arrow /></Link><Link className="zc-button zc-button-outline" href="#przyklady">Zobacz przykłady</Link></div>
-          <LaunchOfferGate><Link className="zc-hero-offer" href="#oferta-na-start"><b>{launchOffer.price} netto zamiast {launchOffer.regularPrice}</b> <span>za stronę jednostronicową, do 31&nbsp;stycznia</span></Link></LaunchOfferGate>
+          <LaunchOfferGate><Link className="zc-hero-offer" href="#oferta-na-start"><b>{launchOffer.onePage.price} netto zamiast {launchOffer.onePage.regularPrice}</b> <span>za stronę jednostronicową, do 31&nbsp;stycznia</span></Link></LaunchOfferGate>
         </div>
         </section>
-        <dl className="zc-facts zc-wrap">{facts.map(([value, label]) => <div key={value}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        <dl className="zc-facts zc-wrap">{facts.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       </div>
 
         <section className="zc-section zc-wrap zc-split" id="dlaczego" aria-labelledby="dlaczego-title">
@@ -127,16 +129,20 @@ export function ClearHome() {
         <div className="zc-offer">
           <div>
             <p className="zc-kicker">Oferta na start, do {launchOffer.until}</p>
-            <h2 id="oferta-na-start-title">Większa strona <em>w&nbsp;cenie wizytówki</em></h2>
-            <p>Buduję portfolio realizacji dla prawdziwych firm, dlatego trzy pierwsze strony jednostronicowe robię taniej. Zakres jest pełny, taki sam jak w&nbsp;zwykłej cenie.</p>
-            <p>W&nbsp;zamian proszę o&nbsp;jedno: zgodę na pokazanie Twojej strony w&nbsp;moim portfolio.</p>
+            <h2 id="oferta-na-start-title">Niższa cena <em>za miejsce w&nbsp;moim portfolio</em></h2>
+            <p>Skąd taka cena? Buduję portfolio realizacji dla prawdziwych firm. Ty płacisz mniej, a&nbsp;w&nbsp;zamian proszę o&nbsp;jedno: zgodę na pokazanie Twojej strony w&nbsp;moim portfolio.</p>
+            <p>Zakres pozostaje pełny, taki sam jak w&nbsp;zwykłej cenie. W&nbsp;stronie jednostronicowej dostajesz:</p>
             <ul>{offerScope.map((item) => <li key={item}>{item}</li>)}</ul>
           </div>
           <div className="zc-offer-price">
-            <p>Strona jednostronicowa</p>
-            <strong>{launchOffer.price} <small>netto</small></strong>
-            <p>zamiast <s>{launchOffer.regularPrice}</s>, zostaje Ci {launchOffer.saving}</p>
-            <Link className="zc-button" href={launchOffer.contactHref}>Biorę tę ofertę <Arrow /></Link>
+            <p>{launchOffer.onePage.name}</p>
+            <strong>{launchOffer.onePage.price} <small>netto</small></strong>
+            <p>zamiast <s>{launchOffer.onePage.regularPrice}</s>, zostaje Ci {launchOffer.onePage.saving}. Dla trzech pierwszych firm.</p>
+            <Link className="zc-button" href={launchOffer.onePage.contactHref}>Biorę tę ofertę <Arrow /></Link>
+            <div className="zc-offer-card">
+              <p>{launchOffer.card.name}: <b>{launchOffer.card.price} netto</b> zamiast <s>{launchOffer.card.regularPrice}</s></p>
+              <Link className="zc-link" href={launchOffer.card.contactHref}>Wybieram wizytówkę <Arrow /></Link>
+            </div>
             <small>Liczy się zamówienie potwierdzone do {launchOffer.until}. Bezpłatną makietę zobaczysz przed decyzją.</small>
           </div>
         </div>
@@ -152,7 +158,7 @@ export function ClearHome() {
         <p className="zc-kicker">Cennik</p>
         <div className="zc-heading"><h2 id="cennik-title">Ceny poznajesz, <em>zanim zadzwonisz</em></h2><p>Ceny netto za opisany zakres. Na wyższy pakiet możesz przejść później, dopłacając różnicę.</p></div>
         <div className="zc-packages">{packages.map(([title, scope, price, time, query]) => <article className="zc-card" key={title}>
-          <h3>{title}</h3><strong>od {price}</strong>{query === "Strona jednostronicowa" && <LaunchOfferGate><a className="zc-price-note" href="#oferta-na-start">Do 31&nbsp;stycznia: {launchOffer.price}</a></LaunchOfferGate>}<p>{scope}</p><small>{time}</small>
+          <h3>{title}</h3><strong>od {price}</strong>{promo[query] && <LaunchOfferGate><a className="zc-price-note" href="#oferta-na-start">Do 31&nbsp;stycznia: {promo[query]}</a></LaunchOfferGate>}<p>{scope}</p><small>{time}</small>
           <Link className="zc-link" href={`/kontakt?pakiet=${encodeURIComponent(query)}`} aria-label={`Zapytaj o pakiet ${title}`}>Zapytaj o ten pakiet <Arrow /></Link>
         </article>)}</div>
         <div className="zc-included">

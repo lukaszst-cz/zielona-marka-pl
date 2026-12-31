@@ -2,6 +2,8 @@ import Link from "./SafeLink";
 import StaticImage from "./StaticImage";
 import BrandSignature from "./BrandSignature";
 import DemoAssistant from "./DemoAssistant";
+import LaunchOfferGate from "./LaunchOfferGate";
+import { launchOffer } from "./launch-offer";
 import SiteNavigationBehavior from "./SiteNavigationBehavior";
 import { socialLinks } from "./site-data";
 import { CookieSettingsLink } from "./CookieConsent";
@@ -68,7 +70,7 @@ export function SiteHeader({ english = false }: { english?: boolean }) {
         ? <Link href="/en#services">Services</Link>
         : <details className="zm-offer-menu"><summary>Oferta <span aria-hidden="true">⌄</span></summary>
             <div className="zm-mega-menu">
-              <div className="zm-mega-intro"><strong>W czym mogę Ci pomóc?</strong><p>Zajrzyj do usług i przykładów, łatwiej będzie wybrać, od czego zacząć.</p><div className="zm-mega-quick-actions"><Link className="zm-mega-price" href="/oferta"><span>Porównaj pakiety i ceny ↗</span><small>strony od 899 zł netto</small></Link><Link href="/projektuj-strone">Zaprojektuj własną stronę ↗</Link><Link href="/dtp">Projekt do druku ↗</Link></div></div>
+              <div className="zm-mega-intro"><strong>W czym mogę Ci pomóc?</strong><p>Zajrzyj do usług i przykładów, łatwiej będzie wybrać, od czego zacząć.</p><div className="zm-mega-quick-actions"><Link className="zm-mega-price" href="/oferta"><span>Porównaj pakiety i ceny ↗</span><small>strony od <LaunchOfferGate fallback="899 zł">{launchOffer.card.price}</LaunchOfferGate> netto</small></Link><Link href="/projektuj-strone">Zaprojektuj własną stronę ↗</Link><Link href="/dtp">Projekt do druku ↗</Link></div></div>
               <div className="zm-mega-groups">{offerGroups.map((group) => <section key={group.title} className="zm-mega-group" aria-label={group.title}>
                 <h2>{group.title}</h2><p>{group.description}</p>
                 {group.links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
