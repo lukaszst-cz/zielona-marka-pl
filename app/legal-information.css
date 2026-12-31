@@ -1,15 +1,15 @@
 .zm-footer .zm-footer-identity{display:grid;gap:8px;border-left:2px solid #b0f36c;padding-left:20px;margin-top:12px}
 .zm-footer .zm-footer-identity p{margin:0;max-width:560px;font-size:18px;line-height:1.5;color:#f3f8ee}
-.zm-footer .zm-footer-identity>span{font:14px/1.6 Arial,sans-serif;color:#d5e1cc}
+.zm-footer .zm-footer-identity>span{font:14px/1.6 var(--zm-font);color:#d5e1cc}
 .zm-footer .zm-footer-identity>a{width:fit-content;color:#b0f36c}
-.zm-footer .zm-footer-identity>small{font:13px/1.6 Arial,sans-serif;color:#d5e1cc}
+.zm-footer .zm-footer-identity>small{font:13px/1.6 var(--zm-font);color:#d5e1cc}
 .zm-footer .zm-footer-billing{grid-column:1/-1;border-top:1px solid #d4e7c62e;padding-top:22px;gap:0}
 .zm-footer .zm-footer-billing h2{font-size:14px!important;color:#d5e1cc!important;margin:0 0 8px!important}
 .zm-footer .zm-footer-billing p{max-width:none;margin:0;font-size:14px;line-height:1.8;color:#d5e1cc}
 .zm-footer .zm-footer-billing strong{color:#f3f8ee}
 .zm-footer .zm-footer-billing p>span{white-space:normal}
 .zm-footer-billing{scroll-margin-top:100px}
-.zm-footer .zm-footer-identity .zm-footer-identity-label{font:700 12px/1.6 Arial,sans-serif;letter-spacing:.08em;color:#b0f36c}
+.zm-footer .zm-footer-identity .zm-footer-identity-label{font:700 12px/1.6 var(--zm-font);letter-spacing:.08em;color:#b0f36c}
 .zm-footer .zm-footer-identity h2{font-size:24px!important;line-height:1.25!important;color:#f3f8ee!important;margin:4px 0 6px!important}
 .zm-footer .zm-footer-identity-links{display:grid;gap:6px;margin-top:8px}
 .zm-footer .zm-footer-identity-links a{color:#b0f36c;width:fit-content}

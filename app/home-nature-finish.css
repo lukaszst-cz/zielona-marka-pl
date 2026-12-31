@@ -94,7 +94,7 @@ html body .zm-v5 .zmh-assembly-board--premium>.zmh-piece-web{
   box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;
   gap:8px;padding:11px 15px;
   background:#f7f9f4;color:#557361;border-bottom:1px solid #cbdcc7;
-  font:500 11px/1.4 Arial,sans-serif;
+  font:500 11px/1.4 var(--zm-font);
 }
 .zm-v5 .zmh-preview-dots{display:flex;gap:5px;align-items:center}
 .zm-v5 .zmh-preview-dots i{display:block;width:7px;height:7px;background:#9bbca0;border-radius:50%}
@@ -111,18 +111,18 @@ html body .zm-v5 .zmh-assembly-board--premium>.zmh-piece-web{
   display:flex;flex-direction:column;align-items:flex-start;gap:11px;min-width:0;
 }
 .zm-v5 .zmh-assembly-board--premium .zmh-preview-site-copy small{
-  display:block;color:#c8f29c;font:700 9px/1.4 Arial,sans-serif;letter-spacing:.095em;
+  display:block;color:#c8f29c;font:700 9px/1.4 var(--zm-font);letter-spacing:.095em;
 }
 html body .zm-v5 .zmh-assembly-board--premium .zmh-preview-site-copy strong{
   display:block;margin:0;color:#f6f9f0;
   font:400 clamp(25px,2.65vw,35px)/1.08 Georgia,serif;letter-spacing:-.045em;
 }
 .zm-v5 .zmh-preview-site-copy>span:not(.zmh-preview-button){
-  font:11px/1.5 Arial,sans-serif;color:#d5e7cf;
+  font:11px/1.5 var(--zm-font);color:#d5e7cf;
 }
 .zm-v5 .zmh-preview-button{
   display:inline-flex;margin-top:auto;padding:10px 13px;border-radius:22px;
-  background:#b0f36c;color:#16331d;font:700 10px Arial,sans-serif;white-space:nowrap;
+  background:#b0f36c;color:#16331d;font:700 10px var(--zm-font);white-space:nowrap;
 }
 html body .zm-v5 .zmh-assembly-board--premium .zmh-piece-photo{
   height:auto!important;min-height:100%;margin:0;border-radius:0;
@@ -134,7 +134,7 @@ html body .zm-v5 .zmh-assembly-board--premium .zmh-piece-photo::after{
 .zm-v5 .zmh-preview-site-foot{
   display:flex;align-items:center;justify-content:space-around;gap:8px;
   padding:13px 16px;color:#44674b;background:#eef3e9;
-  font:700 10px/1.35 Arial,sans-serif;
+  font:700 10px/1.35 var(--zm-font);
 }
 html body .zm-v5 .zmh-assembly-board--premium>.zmh-piece-inquiry{
   box-sizing:border-box;position:absolute;top:46%;right:0;left:auto;bottom:auto;
@@ -149,19 +149,19 @@ html body .zm-v5 .zmh-assembly-board--premium>.zmh-piece-inquiry{
 }
 .zm-v5 .zmh-preview-card-icon{
   flex:0 0 37px;width:37px;height:37px;border-radius:12px;
-  display:grid;place-items:center;background:#c7e7bd;color:#22673d;font:700 21px Arial;
+  display:grid;place-items:center;background:#c7e7bd;color:#22673d;font:700 21px var(--zm-font);
 }
 .zm-v5 .zmh-assembly-board--premium>.zmh-piece-inquiry>div:last-child{
   display:grid;gap:7px;min-width:0;
 }
 html body .zm-v5 .zmh-assembly-board--premium>.zmh-piece-inquiry small{
-  color:#477b51;font:700 9px/1.3 Arial,sans-serif;letter-spacing:.075em;
+  color:#477b51;font:700 9px/1.3 var(--zm-font);letter-spacing:.075em;
 }
 html body .zm-v5 .zmh-assembly-board--premium>.zmh-piece-inquiry b{
-  color:#123f27;font:700 clamp(13px,1.25vw,17px)/1.2 Arial,sans-serif;
+  color:#123f27;font:700 clamp(13px,1.25vw,17px)/1.2 var(--zm-font);
 }
 html body .zm-v5 .zmh-assembly-board--premium>.zmh-piece-inquiry span{
-  color:#506e55;font:10px/1.5 Arial,sans-serif;white-space:normal;
+  color:#506e55;font:10px/1.5 var(--zm-font);white-space:normal;
 }
 html body .zm-v5 .zmh-assembly-board--premium>.zmh-piece-inquiry i{color:#3e9d56;font-style:normal}
 html body .zm-v5 .zmh-assembly-board--premium>.zmh-piece-order{
@@ -176,22 +176,22 @@ html body .zm-v5 .zmh-assembly-board--premium>.zmh-piece-order{
   opacity:calc(.85 + var(--gather,1)*.15);
 }
 html body .zm-v5 .zmh-assembly-board--premium>.zmh-piece-order small{
-  color:#b4ed95;font:700 9px Arial,sans-serif;letter-spacing:.09em;
+  color:#b4ed95;font:700 9px var(--zm-font);letter-spacing:.09em;
 }
 html body .zm-v5 .zmh-assembly-board--premium>.zmh-piece-order b{
-  color:#eef8ec;font:600 clamp(13px,1.5vw,18px)/1.3 Arial,sans-serif;
+  color:#eef8ec;font:600 clamp(13px,1.5vw,18px)/1.3 var(--zm-font);
 }
 .zm-v5 .zmh-preview-statuses{
   display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#e8f6df;
 }
 .zm-v5 .zmh-preview-statuses span{
   border:1px solid rgba(210,237,201,.3);border-radius:24px;
-  padding:6px 9px;font:600 10px/1 Arial,sans-serif;
+  padding:6px 9px;font:600 10px/1 var(--zm-font);
   background:rgba(235,251,221,.07);
 }
 .zm-v5 .zmh-preview-statuses i{color:#b0f36c;font-style:normal;margin-right:4px}
 html body .zm-v5 .zmh-assembly-board--premium .zmh-assembly-note{
-  bottom:-4px;left:1%;font:700 10px/1.4 Arial,sans-serif!important;
+  bottom:-4px;left:1%;font:700 10px/1.4 var(--zm-font)!important;
   letter-spacing:.09em;color:#cde3c6;
 }
 .zm-v5 .zm-home-offers{position:relative;isolation:isolate}

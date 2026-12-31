@@ -113,7 +113,7 @@
 .zmp-page a:focus-visible,.zmp-page button:focus-visible,.zmp-page input:focus-visible{outline:3px solid #c4f28c;outline-offset:3px}
 
 /* Eksport jest pełnym dokumentem A4 drukowanym z przeglądarki. */
-.zmp-print-layout{background:#e8ede8;color:#142a1d;min-height:100vh;padding:25px 15px;font-family:Arial,Helvetica,sans-serif}
+.zmp-print-layout{background:#e8ede8;color:#142a1d;min-height:100vh;padding:25px 15px;font-family:var(--zm-font)}
 .zmp-print-controls{display:flex;justify-content:center;align-items:center;gap:15px;max-width:880px;margin:0 auto 20px;padding:18px;background:#fff;border-radius:12px}
 .zmp-print-controls>div{display:flex;flex-direction:column;gap:4px;flex:1}.zmp-print-controls small{font-size:.73rem;color:#526356}
 .zmp-print-controls button{background:#1e5536;color:white;border:0;border-radius:100px;padding:13px 18px;font:inherit;font-weight:700;cursor:pointer}
@@ -231,7 +231,7 @@
 .zmp-cinematic .zmp-hero:before{display:none}
 .zmp-hero-text{position:relative;z-index:3}
 .zmp-hero-text .zmp-overline{font-size:.77rem;letter-spacing:.24em;color:#b4ff72}
-.zmp-page .zmp-hero-text h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(2.55rem,5.2vw,5.35rem);font-weight:820;letter-spacing:-.055em;line-height:1.08;margin:12px auto 13px;max-width:1030px;text-wrap:balance;color:#f7fbf7}
+.zmp-page .zmp-hero-text h1{font-family:var(--zm-font);font-size:clamp(2.55rem,5.2vw,5.35rem);font-weight:820;letter-spacing:-.055em;line-height:1.08;margin:12px auto 13px;max-width:1030px;text-wrap:balance;color:#f7fbf7}
 .zmp-hero-text h1 em{color:#a5ff73;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
 .zmp-hero-text>p{font-size:clamp(.95rem,1.4vw,1.24rem);max-width:1070px;margin:0 auto;color:#e5f5f3;line-height:1.55}
 .zmp-visual-stage{position:relative;perspective:1450px;isolation:isolate;height:clamp(335px,36vw,550px);width:100%;margin:5px auto -12px;overflow:visible}
@@ -248,7 +248,7 @@
 .zmp-floating-copy{display:flex;align-items:center;justify-content:space-between;gap:9px;flex:0 0 auto;padding:12px 16px 13px;background:linear-gradient(100deg,#082637,#134439)}
 .zmp-floating-copy strong{font-size:clamp(1.2rem,2vw,1.9rem);letter-spacing:-.04em;line-height:1.1;text-align:left}
 .zmp-floating-copy small{font-size:.73rem;line-height:1.25;color:#d6f1e5;text-align:right;max-width:52%}
-.zmp-nav-arrow{position:absolute;top:54%;z-index:25;width:51px;height:51px;display:grid;place-items:center;border-radius:50%;background:rgba(3,25,32,.8);color:#ecfff8;border:2px solid #b3f579;font-family:Arial,sans-serif;font-size:2rem;cursor:pointer;box-shadow:0 8px 18px #0008}
+.zmp-nav-arrow{position:absolute;top:54%;z-index:25;width:51px;height:51px;display:grid;place-items:center;border-radius:50%;background:rgba(3,25,32,.8);color:#ecfff8;border:2px solid #b3f579;font-family:var(--zm-font);font-size:2rem;cursor:pointer;box-shadow:0 8px 18px #0008}
 .zmp-nav-prev{left:5px}.zmp-nav-next{right:5px}
 .zmp-nav-arrow:hover,.zmp-nav-arrow:focus-visible{background:#b6fb73;color:#072b28}
 .zmp-feature-legend{position:relative;z-index:2;margin:6px auto 0;max-width:900px}
@@ -944,7 +944,7 @@
    Zakres ograniczony do portfolio, reszta witryny bez zmian.
    ============================================================ */
 .zmp-page{
-  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',var(--zm-font);
   font-feature-settings:"ss01","cv05";
 }
 .zmp-page :is(h1,h2,h3,h4),
@@ -971,9 +971,9 @@
 .zmp-page .zmp-btn,
 .zmp-page .zmp-project-open,
 .zmp-page .zmp-project-demo,
-.zmp-page .zmp-floating-topline{font-family:'Inter',system-ui,Arial,sans-serif}
+.zmp-page .zmp-floating-topline{font-family:'Inter',system-ui,var(--zm-font)}
 .zmp-page .zmp-overline{letter-spacing:.26em;font-weight:600}
-.zmp-page :is(p,li,small,span,input,select,button){font-family:'Inter',system-ui,-apple-system,Arial,sans-serif}
+.zmp-page :is(p,li,small,span,input,select,button){font-family:'Inter',system-ui,-apple-system,var(--zm-font)}
 .zmp-page .zmp-floating-copy strong{font-family:'Fraunces',Georgia,serif;font-weight:600}
 .zmp-page .zmx-counter b,
 .zmp-page .zmp-result-count{font-variant-numeric:tabular-nums}

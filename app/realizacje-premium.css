@@ -10,7 +10,7 @@
     url('/brand-review-v3/forest-continuous.webp') center center/cover scroll!important;
   background-color:#07241a!important;
   color:#f1f7f2;
-  font-family:'Inter',system-ui,-apple-system,Arial,sans-serif;
+  font-family:'Inter',system-ui,-apple-system,var(--zm-font);
 }
 .zm-case :is(h1,h2,h3),
 .concept-page :is(h1,h2,h3){
@@ -27,7 +27,7 @@
 .concept-page .section-no,
 .concept-page small{
   color:#b6fb73!important;
-  font-family:'Inter',system-ui,Arial,sans-serif!important;
+  font-family:'Inter',system-ui,var(--zm-font)!important;
   letter-spacing:.22em!important;
   font-weight:600!important;
 }

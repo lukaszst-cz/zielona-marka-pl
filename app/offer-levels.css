@@ -1,13 +1,13 @@
 .zm-footer .zm-footer2{width:min(1190px,100%);margin:auto;display:grid;gap:32px}
 .zm-footer2-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px}
 .zm-footer2-col{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
-.zm-footer2-col h2{margin:0 0 4px;font:700 14px/1.4 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b0f36c}
-.zm-footer2-col p{margin:0;font:15px/1.6 Arial,sans-serif;color:#e6efdf}
-.zm-footer2-col a,.zm-footer2-col span{font:15px/1.5 Arial,sans-serif}
-.zm-footer2-bottom{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 28px;padding-top:20px;border-top:1px solid #d4e7c62e;font:14px/1.5 Arial,sans-serif}
+.zm-footer2-col h2{margin:0 0 4px;font:700 14px/1.4 var(--zm-font);letter-spacing:.08em;text-transform:uppercase;color:#b0f36c}
+.zm-footer2-col p{margin:0;font:15px/1.6 var(--zm-font);color:#e6efdf}
+.zm-footer2-col a,.zm-footer2-col span{font:15px/1.5 var(--zm-font)}
+.zm-footer2-bottom{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 28px;padding-top:20px;border-top:1px solid #d4e7c62e;font:14px/1.5 var(--zm-font)}
 .zm-footer2-billing{max-width:520px}
 .zm-footer2-billing summary{cursor:pointer;color:#e6efdf}
-.zm-footer2-billing p{margin:10px 0 0;font:13px/1.6 Arial,sans-serif;color:#d5e1cc}
+.zm-footer2-billing p{margin:10px 0 0;font:13px/1.6 var(--zm-font);color:#d5e1cc}
 @media(max-width:900px){.zm-footer2-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.zm-footer2-grid{grid-template-columns:1fr}}
 
@@ -15,7 +15,7 @@
 .zm-footer2-brand .brand-signature{width:100%;max-width:100%;min-width:0}
 .zm-footer2-brand .brand-wordmark{min-width:0;max-width:100%}
 .zm-footer2-brand .brand-wordmark small{white-space:normal;overflow-wrap:anywhere}
-.zm-footer-quality-stamp{display:inline-flex!important;align-items:center;gap:8px;margin-top:12px;padding:8px 13px;min-height:44px;border-radius:999px;border:1px solid rgba(176,243,108,.45);background:rgba(176,243,108,.1);color:#e9f7dd!important;font:600 13px/1.3 Arial,sans-serif;text-decoration:none!important;width:fit-content;max-width:100%}
+.zm-footer-quality-stamp{display:inline-flex!important;align-items:center;gap:8px;margin-top:12px;padding:8px 13px;min-height:44px;border-radius:999px;border:1px solid rgba(176,243,108,.45);background:rgba(176,243,108,.1);color:#e9f7dd!important;font:600 13px/1.3 var(--zm-font);text-decoration:none!important;width:fit-content;max-width:100%}
 .zm-footer-quality-stamp:hover{background:rgba(176,243,108,.2);border-color:rgba(176,243,108,.75)}
 .zm-footer-quality-dot{width:9px;height:9px;border-radius:999px;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25);flex:0 0 auto}
 .zm-footer2-brand>a{display:block;max-width:100%;overflow:hidden}
@@ -29,7 +29,7 @@ html body .zm-footer .zm-footer2-brand .brand-signature{width:auto;max-width:100
 html body .zm-footer .zm-footer2-brand .brand-wordmark{min-width:0}
 html body .zm-footer .zm-footer2-brand .brand-wordmark small span{white-space:normal!important;overflow-wrap:normal}
 html body .zm-footer .zm-footer2-bottom{align-items:center;gap:12px 28px}
-html body .zm-footer .zm-footer2-bottom :is(small,summary,a,button){font:14px/1.5 Arial,sans-serif!important;letter-spacing:0!important;color:#e6efdf;margin:0}
+html body .zm-footer .zm-footer2-bottom :is(small,summary,a,button){font:14px/1.5 var(--zm-font)!important;letter-spacing:0!important;color:#e6efdf;margin:0}
 html body .zm-footer .zm-footer2-bottom small{margin-right:auto}
 html body .zm-footer .zm-footer2-billing summary{list-style:none;display:inline-flex;gap:6px;align-items:center}
 html body .zm-footer .zm-footer2-billing summary::-webkit-details-marker{display:none}
@@ -47,9 +47,9 @@ html body .zm-contact-dock .whatsapp-float:hover{background:rgba(10,45,29,.7)!im
 
 /* Faktury: widoczny blok, bez rozwijania */
 html body .zm-footer .zm-footer2-billing{order:-1;flex:1 0 100%;max-width:none;padding-bottom:18px;border-bottom:1px solid #d4e7c62e}
-html body .zm-footer .zm-footer2-billing h2{margin:0 0 10px;font:700 14px/1.4 Arial,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#b0f36c}
+html body .zm-footer .zm-footer2-billing h2{margin:0 0 10px;font:700 14px/1.4 var(--zm-font)!important;letter-spacing:.08em;text-transform:uppercase;color:#b0f36c}
 html body .zm-footer .zm-footer2-billing-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px}
-html body .zm-footer .zm-footer2-billing p{margin:0;font:14px/1.6 Arial,sans-serif!important;color:#e6efdf;max-width:none}
+html body .zm-footer .zm-footer2-billing p{margin:0;font:14px/1.6 var(--zm-font)!important;color:#e6efdf;max-width:none}
 html body .zm-footer .zm-footer2-billing>p{margin-top:12px}
 html body .zm-footer .zm-footer2-billing a{color:#d9efbd;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:800px){html body .zm-footer .zm-footer2-billing-grid{grid-template-columns:1fr}}
@@ -57,7 +57,7 @@ html body .zm-footer .zm-footer2-billing a{color:#d9efbd;text-decoration:underli
 /* Menu oferty: półprzezroczyste tło (ok. 88%), wyróżniony cennik */
 html body .zm-header .zm-nav-desktop .zm-offer-menu>.zm-mega-menu,html body .zm-header .zm-mobile-menu>.zm-mobile-menu-panel{background:rgba(4,24,16,.88)!important;backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;border:1px solid rgba(197,222,186,.3)!important}
 html body .zm-header .zm-mega-quick-actions a.zm-mega-price{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:54px;background:#b7f185!important;color:#122916!important;border-color:#b7f185!important;box-shadow:0 0 0 3px rgba(183,241,133,.22)}
-html body .zm-header .zm-mega-quick-actions a.zm-mega-price small{font:600 12px/1.3 Arial,sans-serif;color:#1d4126}
+html body .zm-header .zm-mega-quick-actions a.zm-mega-price small{font:600 12px/1.3 var(--zm-font);color:#1d4126}
 html body .zm-header .zm-mega-quick-actions a.zm-mega-price:is(:hover,:focus-visible){background:#cbfba0!important;color:#0e2412!important}
 html body .zm-header .zm-mega-quick-actions a:not(.zm-mega-price){background:rgba(16,50,34,.7)!important;color:#f2faec!important;border-color:#85ba76!important}
 html body .zm-header .zm-mobile-menu-shortcuts a.zm-mega-price{background:#b7f185;color:#122916;border-radius:5px;font-weight:700}
@@ -66,13 +66,13 @@ html body .zm-header .zm-mega-group a[href="/oferta"],html body .zm-header .zm-m
 /* Usprawnienia firmy: ten sam wygląd kart, znaczników i odnośników co na ofercie */
 html body .improvements-page :is(.situation-grid article,.tool-grid article,.seo-related-grid a){background:rgba(5,32,21,.3)!important;border:1px solid rgba(197,222,186,.32)!important;border-radius:12px!important;box-shadow:0 14px 38px rgba(0,16,9,.2)!important;backdrop-filter:blur(5px)!important;transform:none!important}
 html body .improvements-page :is(.situation-grid article,.tool-grid article,.seo-related-grid a):is(:hover,:focus-visible){background:rgba(10,45,29,.42)!important;border-color:rgba(197,222,186,.5)!important;transform:none!important}
-html body .improvements-page :is(.situation-grid,.tool-grid) h3,html body .improvements-page .seo-related-grid h3{font:400 22px/1.25 Arial,sans-serif!important;color:#f5f8f1!important}
-html body .improvements-page :is(.situation-grid,.tool-grid) p,html body .improvements-page .seo-related-grid p{font:15px/1.6 Arial,sans-serif!important;color:#dcebd4!important}
-html body .improvements-page .seo-related-grid a>span{font:700 13px/1.4 Arial,sans-serif!important;letter-spacing:.08em;color:#b0f36c!important}
-html body .improvements-page .seo-related-grid a>b{font:700 14px/1.5 Arial,sans-serif!important;color:#b0f36c!important;text-transform:none!important;letter-spacing:0!important}
-html body .improvements-page .process-strip span{padding:10px 18px!important;border-radius:999px!important;font:15px/1.4 Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;background:rgba(5,32,21,.3)!important;border:1px solid rgba(197,222,186,.32)!important;color:#f5f8f1!important}
+html body .improvements-page :is(.situation-grid,.tool-grid) h3,html body .improvements-page .seo-related-grid h3{font:400 22px/1.25 var(--zm-font)!important;color:#f5f8f1!important}
+html body .improvements-page :is(.situation-grid,.tool-grid) p,html body .improvements-page .seo-related-grid p{font:15px/1.6 var(--zm-font)!important;color:#dcebd4!important}
+html body .improvements-page .seo-related-grid a>span{font:700 13px/1.4 var(--zm-font)!important;letter-spacing:.08em;color:#b0f36c!important}
+html body .improvements-page .seo-related-grid a>b{font:700 14px/1.5 var(--zm-font)!important;color:#b0f36c!important;text-transform:none!important;letter-spacing:0!important}
+html body .improvements-page .process-strip span{padding:10px 18px!important;border-radius:999px!important;font:15px/1.4 var(--zm-font)!important;letter-spacing:0!important;text-transform:none!important;background:rgba(5,32,21,.3)!important;border:1px solid rgba(197,222,186,.32)!important;color:#f5f8f1!important}
 html body .improvements-page .process-strip i{color:#b0f36c;font-style:normal}
-html body .improvements-page .transport-demo .text-link{font:700 14px/1.5 Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+html body .improvements-page .transport-demo .text-link{font:700 14px/1.5 var(--zm-font)!important;letter-spacing:0!important;text-transform:none!important}
 html body .zm-header .zm-nav-desktop a.zm-nav-price{color:#d9ef9a;font-weight:700}
 html body .zm-header .zm-mega-group,html body .zm-header .zm-mobile-menu-group{background:rgba(12,45,32,.9)!important}
 
@@ -94,7 +94,7 @@ html body .zm-footer .zm-footer2{padding-block:0!important}
 html body .zm-footer{padding-block:32px 20px!important}
 html body .zm-footer .zm-footer2-grid{gap:20px 36px!important;padding-bottom:18px!important}
 html body .zm-footer .zm-footer2-col{gap:0!important}
-html body .zm-footer .zm-footer2-col h2{margin:0 0 6px!important;font:700 11px/1.5 Arial,sans-serif!important;letter-spacing:.08em!important}
+html body .zm-footer .zm-footer2-col h2{margin:0 0 6px!important;font:700 11px/1.5 var(--zm-font)!important;letter-spacing:.08em!important}
 html body .zm-footer .zm-footer2-col :is(p,a,span){font-size:12px!important;line-height:1.5!important}
 html body .zm-footer .zm-footer2-col :is(p,a){margin-block:0!important;padding-block:0!important}
 html body .zm-footer .zm-footer2-col a{min-height:24px!important}
@@ -120,11 +120,11 @@ html body .zm-footer .zm-footer-whatsapp svg{width:17px;height:17px;flex:none;co
 
 html body .zm-footer .zm-footer2-brand>.zm-footer-whatsapp{display:inline-flex;align-items:center;gap:6px}
 html body .cookie-banner{right:0;bottom:0;left:0;width:auto;padding:12px max(20px,calc(50vw - 590px)) max(12px,env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 32px;background:rgba(4,25,15,.96);border:0;border-top:1px solid rgba(197,222,186,.3);border-radius:0;box-shadow:none}
-html body .cookie-banner b{margin:0;font:700 14px/1.4 Arial,Helvetica,sans-serif;color:#f5f8f1}
+html body .cookie-banner b{margin:0;font:700 14px/1.4 var(--zm-font);color:#f5f8f1}
 html body .cookie-banner p{margin:2px 0 0;font-size:13px;line-height:1.45;color:#dce8d5}
 html body .cookie-banner p a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 html body .cookie-actions{flex-direction:row;gap:10px;min-width:0}
-html body .cookie-actions button{min-height:44px;padding:0 20px;border:1px solid #b5f36f;border-radius:999px;background:transparent;font:700 13px/1 Arial,Helvetica,sans-serif;color:#f5f8f1;white-space:nowrap}
+html body .cookie-actions button{min-height:44px;padding:0 20px;border:1px solid #b5f36f;border-radius:999px;background:transparent;font:700 13px/1 var(--zm-font);color:#f5f8f1;white-space:nowrap}
 html body .cookie-actions button:hover{background:#b5f36f;color:#062e19}
 @media(max-width:760px){html body .cookie-banner{grid-template-columns:1fr;padding:12px 16px max(12px,env(safe-area-inset-bottom))}html body .cookie-actions button{flex:1;padding:0 8px}}
 

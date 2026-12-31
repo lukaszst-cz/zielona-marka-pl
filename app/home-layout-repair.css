@@ -23,13 +23,13 @@ html body .zm-v5 .zmh-assembly-heading {
 }
 html body .zm-v5 .zmh-assembly-heading > span {
   color: #b9ed9b;
-  font: 700 13px/1.55 Arial, Helvetica, sans-serif;
+  font: 700 13px/1.55 var(--zm-font);
   letter-spacing: .09em;
 }
 html body .zm-v5 .zmh-assembly-heading h2 {
   margin: 16px 0 22px;
   color: #f5f8f1;
-  font: 600 clamp(39px, 4.1vw, 61px)/1.1 Arial, Helvetica, sans-serif;
+  font: 600 clamp(39px, 4.1vw, 61px)/1.1 var(--zm-font);
   letter-spacing: -.045em;
   text-wrap: balance;
 }
@@ -40,7 +40,7 @@ html body .zm-v5 .zmh-assembly-heading h2 em {
 html body .zm-v5 .zmh-assembly-heading p {
   max-width: 440px;
   color: #e2eedc;
-  font: 400 17px/1.7 Arial, Helvetica, sans-serif;
+  font: 400 17px/1.7 var(--zm-font);
 }
 html body .zm-v5 .zmh-assembly-board {
   width: 100%;
@@ -99,13 +99,13 @@ html body .zm-v5 .zm-home-offers-intro .zmh-eyebrow {
   letter-spacing: .09em;
 }
 html body .zm-v5 .zm-home-offers-intro h2 {
-  font: 600 clamp(38px, 4.1vw, 58px)/1.11 Arial, Helvetica, sans-serif;
+  font: 600 clamp(38px, 4.1vw, 58px)/1.11 var(--zm-font);
   letter-spacing: -.043em;
   text-wrap: balance;
 }
 html body .zm-v5 .zm-home-offers-intro > p {
   max-width: 460px;
-  font: 400 17px/1.7 Arial, Helvetica, sans-serif;
+  font: 400 17px/1.7 var(--zm-font);
 }
 html body .zm-v5 .zm-home-carousel {
   border: 1px solid rgba(211, 239, 194, .35);
@@ -120,11 +120,11 @@ html body .zm-v5 .zm-home-slide {
 }
 html body .zm-v5 .zm-home-slide h3 {
   margin: 20px 0 18px;
-  font: 500 clamp(33px, 3.65vw, 49px)/1.12 Arial, Helvetica, sans-serif;
+  font: 500 clamp(33px, 3.65vw, 49px)/1.12 var(--zm-font);
   letter-spacing: -.045em;
 }
 html body .zm-v5 .zm-home-slide-copy > p {
-  font: 400 16px/1.7 Arial, Helvetica, sans-serif;
+  font: 400 16px/1.7 var(--zm-font);
 }
 html body .zm-v5 .zm-home-slide-benefits,
 html body .zm-v5 .zm-home-slide-links a {

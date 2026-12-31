@@ -271,7 +271,7 @@ test("Customer-first navigation features Studio and keeps older service routes d
     const response = await render(route);
     assert.equal(response.status, 200, route);
     const html = await response.text();
-    assert.match(html, /class="zm-nav-studio"/);
+    assert.match(html, /class="zm-nav-cta"/);
     assert.match(html, /Zaprojektuj własną stronę/);
     assert.match(html, /Porównaj pakiety i ceny/);
     assert.match(html, /Narzędzia bezpłatne/);

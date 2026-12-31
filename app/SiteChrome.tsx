@@ -75,7 +75,7 @@ export function SiteHeader({ english = false }: { english?: boolean }) {
               </section>)}</div>
             </div>
           </details>}
-      <Link href={english ? "/en#projects" : "/portfolio"}>{english ? "Projects" : "Portfolio"}</Link>{!english && <><Link className="zm-nav-studio" href="/projektuj-strone">ZM Studio</Link><Link href="/poradnik">Blog</Link></>}<Link href={english ? "/en#process" : "/jak-pracuje"}>{english ? "Working together" : "Współpraca"}</Link>{!english && <Link className="zm-nav-price" href="/oferta#pakiety">Cennik</Link>}<Link href={english ? "/en#contact" : "/kontakt"}>{english ? "Contact" : "Kontakt"}</Link><Link className="zm-client-link" href="/status" rel="nofollow">{english ? "Client area (PL)" : "Strefa klienta"}</Link>
+      <Link href={english ? "/en#projects" : "/portfolio"}>{english ? "Projects" : "Portfolio"}</Link>{!english && <Link className="zm-nav-price" href="/oferta#pakiety">Cennik</Link>}<Link href={english ? "/en#process" : "/jak-pracuje"}>{english ? "Working together" : "Współpraca"}</Link><Link href={english ? "/en#contact" : "/kontakt"}>{english ? "Contact" : "Kontakt"}</Link>{!english && <Link className="zm-nav-cta" href="/#makieta">Bezpłatna makieta</Link>}
       <LanguageSwitch english={english} />
     </div>
     <details className="zm-mobile-menu"><summary>Menu <span aria-hidden="true">+</span></summary>

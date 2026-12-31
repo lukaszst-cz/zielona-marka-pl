@@ -68,7 +68,7 @@ test("short concept form shares the public field design and keeps consent", asyn
   assert.ok(tokens.includes(".zm-concept-form"));
   assert.ok(tokens.includes(".contact-form"));
   assert.ok(tokens.includes("var(--zm-form-field)!important"));
-  assert.ok(tokens.includes("font:400 16px/1.5 Arial,Helvetica,sans-serif!important"));
+  assert.ok(tokens.includes("font:400 16px/1.5 var(--zm-font)!important"));
 });
 
 test("concept page points to the unified portfolio and keeps an independently selectable form", async () => {

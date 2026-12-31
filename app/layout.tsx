@@ -204,6 +204,8 @@ export default async function RootLayout({
   return (
     <html lang={language}>
       <head>
+        <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/instrument-sans-latin-ext.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="stylesheet" href="/styles/zm-base.css" />
         <script
           dangerouslySetInnerHTML={{
