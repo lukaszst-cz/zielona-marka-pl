@@ -100,13 +100,6 @@ export function ClearHome() {
           <div className="zc-actions"><Link className="zc-button" href="#makieta">Zamów bezpłatną makietę <Arrow /></Link><Link className="zc-button zc-button-outline" href="#przyklady">Zobacz przykłady</Link></div>
           <LaunchOfferGate><Link className="zc-hero-offer" href="#oferta-na-start"><b>{launchOffer.price} netto zamiast {launchOffer.regularPrice}</b> <span>za stronę jednostronicową, do 31&nbsp;stycznia</span></Link></LaunchOfferGate>
         </div>
-          <figure className="zc-hero-preview">
-            <Link href="/portfolio/solidom" aria-label="Zobacz projekt SOLIDOM">
-              <StaticImage className="zc-hero-desktop" src="/portfolio/kadry/solidom-pierwszy-ekran.webp" width={1000} height={514} loading="eager" alt="Strona firmy budowlanej SOLIDOM na komputerze" />
-              <StaticImage className="zc-hero-phone" src="/portfolio/kadry/solidom-telefon.webp" width={484} height={655} loading="eager" alt="Ta sama strona na telefonie" />
-            </Link>
-            <figcaption>SOLIDOM, projekt pokazowy</figcaption>
-          </figure>
         </section>
         <dl className="zc-facts zc-wrap">{facts.map(([value, label]) => <div key={value}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
       </div>
