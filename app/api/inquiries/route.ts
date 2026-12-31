@@ -16,6 +16,8 @@ type NotificationEnv = {
   INQUIRY_NOTIFICATION_TO?: string;
   INQUIRY_NOTIFICATION_FROM?: string;
   INQUIRY_FORM_ENABLED?: string;
+  SCHOOLBOT_ALERT_URL?: string;
+  SCHOOLBOT_ALERT_KEY?: string;
   DB?: unknown;
 };
 
@@ -181,6 +183,30 @@ export async function POST(request: Request) {
       return wantsJson
         ? Response.json({ error, saved: true, reference: inserted.id }, {status:503,headers:{"Cache-Control":"no-store"}})
         : reply(error, 503);
+    }
+    if (!inserted.duplicate && runtime.SCHOOLBOT_ALERT_KEY) {
+      try {
+        const alertUrl = runtime.SCHOOLBOT_ALERT_URL || "https://schoolbot-worker.webcontrol-cloudflare.workers.dev/api/alerts/lead";
+        const contactLine = [email, plain(payload.phone)].filter(Boolean).join(" / ");
+        await fetch(alertUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${runtime.SCHOOLBOT_ALERT_KEY}`,
+          },
+          body: JSON.stringify({
+            source: "zielona-marka.pl",
+            name: company ? `${name} (${company})` : name,
+            contact: contactLine,
+            website: plain(payload.website) || undefined,
+            packageName: plain(payload.formTitle) || plain(payload.projectType) || undefined,
+            message: message.slice(0, 600),
+          }),
+          signal: AbortSignal.timeout(3500),
+        });
+      } catch {
+        // Powiadomienie Telegram jest dodatkiem — nie przerywa potwierdzenia dla klienta.
+      }
     }
     return wantsJson
       ? Response.json({ ok: true, reference: inserted.id }, { status: 201, headers: { "Cache-Control": "no-store" } })
