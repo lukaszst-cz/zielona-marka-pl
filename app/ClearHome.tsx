@@ -129,8 +129,8 @@ export function ClearHome() {
         <div className="zc-offer">
           <div>
             <p className="zc-kicker">Oferta na start, do {launchOffer.until}</p>
-            <h2 id="oferta-na-start-title">Niższa cena <em>za miejsce w&nbsp;moim portfolio</em></h2>
-            <p>Skąd taka cena? Buduję portfolio realizacji dla prawdziwych firm. Ty płacisz mniej, a&nbsp;w&nbsp;zamian proszę o&nbsp;jedno: zgodę na pokazanie Twojej strony w&nbsp;moim portfolio.</p>
+            <h2 id="oferta-na-start-title">Dopłać 100&nbsp;zł do wizytówki <em>i&nbsp;miej większą stronę</em></h2>
+            <p>Skąd taka cena? Buduję portfolio realizacji dla prawdziwych firm. Ty płacisz mniej, a&nbsp;w&nbsp;zamian proszę o&nbsp;zgodę na pokazanie Twojej strony w&nbsp;moim portfolio i&nbsp;krótką, szczerą opinię o&nbsp;współpracy.</p>
             <p>Zakres pozostaje pełny, taki sam jak w&nbsp;zwykłej cenie. W&nbsp;stronie jednostronicowej dostajesz:</p>
             <ul>{offerScope.map((item) => <li key={item}>{item}</li>)}</ul>
           </div>
@@ -143,7 +143,7 @@ export function ClearHome() {
               <p>{launchOffer.card.name}: <b>{launchOffer.card.price} netto</b> zamiast <s>{launchOffer.card.regularPrice}</s></p>
               <Link className="zc-link" href={launchOffer.card.contactHref}>Wybieram wizytówkę <Arrow /></Link>
             </div>
-            <small>Liczy się zamówienie potwierdzone do {launchOffer.until}. Bezpłatną makietę zobaczysz przed decyzją.</small>
+            <small>Liczy się zamówienie potwierdzone do {launchOffer.until}. Termin realizacji ustalamy przy zamówieniu. Bezpłatną makietę zobaczysz przed decyzją.</small>
           </div>
         </div>
       </section></LaunchOfferGate>
